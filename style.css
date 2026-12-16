@@ -542,3 +542,53 @@
     margin-top: 0;
   }
 }
+/* Categorieknoppen */
+.category-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.category-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 85px;
+  padding: 16px;
+  background: #f3f4f6;
+  color: #222222;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 8px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.category-button:hover {
+  background: #f97316;
+  color: #ffffff;
+}
+
+.category-button:active {
+  background: #f97316;
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .category-buttons {
+    gap: 10px;
+    padding: 0 12px;
+    margin: 16px auto;
+  }
+
+  .category-button {
+    min-height: 75px;
+    font-size: 16px;
+  }
+}
