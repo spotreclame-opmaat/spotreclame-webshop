@@ -799,3 +799,34 @@ body {
     justify-content: center;
   }
 }
+/* Desktopheader centreren */
+@media (min-width: 601px) {
+
+  .header-logo-row {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .header-tools-row {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .header-search {
+    flex: 1;
+    max-width: 650px;
+  }
+
+  .desktop-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+}
