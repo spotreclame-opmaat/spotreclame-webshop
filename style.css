@@ -995,3 +995,85 @@ body {
     margin: 22px 10px 20px;
   }
 }
+/* Visitekaartjes productoverzicht */
+.vk-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.vk-product {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.vk-product img {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  padding: 16px;
+  background: #ffffff;
+}
+
+.vk-product-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+}
+
+.vk-product-content h2 {
+  font-size: 19px;
+  margin: 0 0 6px;
+  color: #292929;
+}
+
+.vk-product-content p {
+  margin: 0;
+  font-size: 13px;
+  color: #666666;
+}
+
+.vk-product-content strong {
+  margin-top: 8px;
+  font-size: 18px;
+  color: #222222;
+}
+
+.vk-product-button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  background: #f97316;
+  color: #ffffff;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.vk-product-button:hover {
+  background: #ea580c;
+}
+
+@media (max-width: 600px) {
+  .vk-products {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 0 12px;
+  }
+
+  .vk-product img {
+    height: 220px;
+  }
+}
