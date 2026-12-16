@@ -744,3 +744,58 @@ body {
     font-size: 13px;
   }
 }
+/* Algemene uitlijning */
+html,
+body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.home-main,
+.category-page {
+  width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home-image {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home-image img {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.category-buttons,
+.product-buttons {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.footer-inner {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Desktopuitlijning */
+@media (min-width: 601px) {
+  .header-tools-row {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .desktop-nav {
+    justify-content: center;
+  }
+}
