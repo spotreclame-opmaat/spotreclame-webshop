@@ -382,3 +382,50 @@
     width: 30px;
   }
 }
+/* HEADER BACKGROUND UPDATE */
+
+/* Logo satırı turuncu */
+.site-header {
+  background: #ffffff;
+  padding: 0 16px 12px;
+}
+
+.header-logo-row {
+  background: #f97316;
+  width: calc(100% + 32px);
+  margin-left: -16px;
+  padding: 14px 16px 18px;
+}
+
+/* İkinci satır beyaz */
+.header-tools-row {
+  background: #ffffff;
+  padding: 10px 0;
+}
+
+/* Arama alanı */
+.header-search {
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+}
+
+/* Arama butonu turuncu */
+.header-search button {
+  background: #f97316;
+  color: #ffffff;
+}
+
+/* Account ve winkelwagen ikonları */
+.header-icons a,
+.header-icons button {
+  color: #f97316;
+}
+
+/* Masaüstü navigasyon */
+.desktop-nav {
+  background: #ffffff;
+}
+
+.desktop-nav a {
+  color: #333333;
+}
