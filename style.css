@@ -966,3 +966,32 @@ body {
     font-size: 11px;
   }
 }
+/* Titel van de categoriepagina */
+.category-page h1 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: #292929;
+  margin: 30px 0 25px;
+}
+
+.category-page h1::before,
+.category-page h1::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  background: #f97316;
+  border-radius: 3px;
+}
+
+@media (max-width: 600px) {
+  .category-page h1 {
+    font-size: 23px;
+    gap: 10px;
+    margin: 22px 10px 20px;
+  }
+}
