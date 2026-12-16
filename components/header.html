@@ -1,14 +1,22 @@
 <header class="site-header">
-  <div class="header-top">
-    <button class="menu-button" type="button" aria-label="Menu openen">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
 
+  <div class="header-logo-row">
     <a class="header-logo" href="/" aria-label="SpotReclame home">
       <img src="/spotreclamelogo.png.webp" alt="SpotReclame">
     </a>
+  </div>
+
+  <div class="header-tools-row">
+
+    <form class="header-search" action="/zoeken.html" method="get" role="search">
+      <input
+        type="search"
+        name="q"
+        placeholder="Snel zoeken... Wat zoekt u?"
+        aria-label="Zoek producten"
+      >
+      <button type="submit">Zoek</button>
+    </form>
 
     <div class="header-icons">
       <a href="/account.html" aria-label="Mijn account">
@@ -18,7 +26,7 @@
         </svg>
       </a>
 
-      <button type="button" aria-label="Winkelwagen openen" class="cart-button">
+      <button type="button" class="cart-button" aria-label="Winkelwagen openen">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3 3h2l2.2 12.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6"></path>
           <circle cx="10" cy="21" r="1"></circle>
@@ -26,17 +34,8 @@
         </svg>
       </button>
     </div>
-  </div>
 
-  <form class="header-search" action="/zoeken.html" method="get" role="search">
-    <input
-      type="search"
-      name="q"
-      placeholder="Snel zoeken... Wat zoekt u?"
-      aria-label="Zoek producten"
-    >
-    <button type="submit">Zoek</button>
-  </form>
+  </div>
 
   <nav class="desktop-nav" aria-label="Hoofdnavigatie">
     <a href="/">Home</a>
@@ -45,4 +44,5 @@
     <a href="/kleding.html">Kleding</a>
     <a href="/gifts.html">Gifts</a>
   </nav>
+
 </header>
