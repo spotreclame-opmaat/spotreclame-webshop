@@ -51,11 +51,27 @@
   justify-content: center;
 }
 
+.header-logo-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 0 16px;
+}
+
+.header-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
 .header-logo img {
   display: block;
-  width: auto;
-  max-width: 170px;
-  max-height: 48px;
+  width: 300px;
+  max-width: 85%;
+  height: auto;
+  max-height: 100px;
   object-fit: contain;
 }
 
