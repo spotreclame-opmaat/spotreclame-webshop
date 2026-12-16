@@ -1215,3 +1215,23 @@ body {
     font-size: 20px;
   }
 }
+/* Product dropdowns */
+.product-dropdown {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-top: 12px;
+  background: #ffffff;
+}
+
+.product-dropdown summary {
+  padding: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #292929;
+}
+
+.product-dropdown-content {
+  padding: 14px;
+  border-top: 1px solid #e5e7eb;
+}
