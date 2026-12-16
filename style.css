@@ -476,3 +476,23 @@
   object-fit: contain;
   margin: 0 auto;
 }
+.header-logo-row {
+  width: 100%;
+  margin: 0;
+}
+
+/* Afbeelding op de homepage */
+.home-image {
+  width: 100%;
+  max-width: none;
+  margin: 5px 0 20px;
+  padding: 0;
+}
+
+.home-image img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  margin: 0;
+}
