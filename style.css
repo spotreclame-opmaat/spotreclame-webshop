@@ -915,3 +915,54 @@ body {
   background: #f97316;
   color: #ffffff;
 }
+/* Productknoppen */
+.product-buttons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 20px auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.product-button,
+.product-button:link,
+.product-button:visited {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 75px;
+  padding: 8px 5px;
+  background: #f3f4f6;
+  color: #000000;
+  text-decoration: none;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+}
+
+.product-button:hover,
+.product-button:active {
+  background: #f97316;
+  color: #ffffff;
+}
+
+/* Mobiele indeling */
+@media (max-width: 600px) {
+  .product-buttons {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 0 8px;
+  }
+
+  .product-button,
+  .product-button:link,
+  .product-button:visited {
+    min-height: 72px;
+    padding: 5px 3px;
+    font-size: 11px;
+  }
+}
