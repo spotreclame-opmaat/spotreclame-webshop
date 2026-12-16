@@ -853,3 +853,25 @@ body {
     margin: 0 auto !important;
   }
 }
+/* Footeronderkant centreren */
+.site-footer .footer-bottom {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+.site-footer .footer-bottom p,
+.site-footer .footer-bottom div {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  line-height: 1.7;
+}
