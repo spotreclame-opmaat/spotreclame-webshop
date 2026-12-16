@@ -460,3 +460,19 @@
 .menu-button span {
   background: #f97316;
 }
+/* Afbeelding op de homepage */
+.home-image {
+  width: 100%;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.home-image img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  margin: 0 auto;
+}
