@@ -875,3 +875,9 @@ body {
   text-align: center;
   line-height: 1.7;
 }
+/* Categorisatieknoppen verbergen op desktop */
+@media (min-width: 601px) {
+  .category-buttons {
+    display: none;
+  }
+}
