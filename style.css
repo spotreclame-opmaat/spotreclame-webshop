@@ -429,3 +429,31 @@
 .desktop-nav a {
   color: #333333;
 }
+/* MOBILE MENU ICON */
+
+.menu-button {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.menu-button span {
+  display: block;
+  width: 23px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+}
+
+@media (min-width: 900px) {
+  .menu-button {
+    display: none;
+  }
+}
