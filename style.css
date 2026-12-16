@@ -617,3 +617,13 @@ body {
   font-family: "Poppins", sans-serif;
   font-weight: 500;
 }
+/* Grotere categorieteksten */
+.category-button {
+  font-size: 22px;
+}
+
+@media (max-width: 600px) {
+  .category-button {
+    font-size: 19px;
+  }
+}
