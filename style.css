@@ -1158,3 +1158,60 @@ body {
     font-size: 20px;
   }
 }
+/* Productdetail standaard visitekaartjes */
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+  width: calc(100% - 32px);
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.product-detail img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.product-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-detail-content h2 {
+  margin: 0;
+  font-size: 24px;
+  color: #292929;
+}
+
+.product-detail-content p {
+  margin: 0;
+  color: #666666;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .product-detail {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin: 16px auto;
+    padding: 14px;
+  }
+
+  .product-detail img {
+    max-height: 260px;
+  }
+
+  .product-detail-content h2 {
+    font-size: 20px;
+  }
+}
