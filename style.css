@@ -902,3 +902,16 @@ body {
 .desktop-nav a:last-child {
   border-right: none;
 }
+.product-button,
+.product-button:link,
+.product-button:visited {
+  background: #f3f4f6;
+  color: #000000;
+  text-decoration: none;
+}
+
+.product-button:hover,
+.product-button:active {
+  background: #f97316;
+  color: #ffffff;
+}
