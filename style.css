@@ -1235,3 +1235,21 @@ body {
   padding: 14px;
   border-top: 1px solid #e5e7eb;
 }
+/* Bestanden uploaden - desktop */
+@media (min-width: 601px) {
+  .product-dropdown-content input[type="file"] {
+    display: block;
+    max-width: 420px;
+    padding: 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #f9fafb;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+  }
+
+  .product-dropdown-content label {
+    margin-top: 16px;
+    font-size: 14px;
+  }
+}
