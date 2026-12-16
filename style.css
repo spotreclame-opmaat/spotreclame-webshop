@@ -457,3 +457,6 @@
     display: none;
   }
 }
+.menu-button span {
+  background: #f97316;
+}
