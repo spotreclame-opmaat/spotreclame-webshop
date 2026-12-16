@@ -481,18 +481,64 @@
   margin: 0;
 }
 
-/* Afbeelding op de homepage */
+/* Volledige breedte van de header */
+.site-header {
+  width: 100%;
+  margin: 0;
+  padding: 0 0 12px;
+  background: #ffffff;
+}
+
+/* Oranje logobalk */
+.header-logo-row {
+  width: 100%;
+  margin: 0;
+  padding: 14px 0 18px;
+  background: #f97316;
+}
+
+/* Zoekbalk en pictogrammen */
+.header-tools-row {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Homepage afbeelding */
 .home-image {
   width: 100%;
-  max-width: none;
-  margin: 5px 0 20px;
+  margin: 0;
   padding: 0;
 }
 
 .home-image img {
   display: block;
   width: 100%;
+  height: auto;
   max-height: 420px;
   object-fit: contain;
   margin: 0;
+}
+
+/* Mobiele weergave */
+@media (max-width: 600px) {
+  .site-header {
+    padding: 0 0 8px;
+  }
+
+  .header-logo-row {
+    padding: 10px 0 14px;
+  }
+
+  .header-tools-row {
+    padding: 8px 10px;
+  }
+
+  .home-image {
+    margin-top: 0;
+  }
 }
