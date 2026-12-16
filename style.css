@@ -953,17 +953,17 @@ body {
 /* Mobiele indeling */
 @media (max-width: 600px) {
   .product-buttons {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-    padding: 0 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0 10px;
   }
 
   .product-button,
   .product-button:link,
   .product-button:visited {
     min-height: 72px;
-    padding: 5px 3px;
-    font-size: 11px;
+    padding: 5px 4px;
+    font-size: 12px;
   }
 }
 /* Titel van de categoriepagina */
