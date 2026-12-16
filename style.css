@@ -881,3 +881,13 @@ body {
     display: none;
   }
 }
+/* Volledige homepage afbeelding op desktop */
+@media (min-width: 601px) {
+  .home-image img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+  }
+}
