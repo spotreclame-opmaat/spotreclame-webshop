@@ -25,7 +25,20 @@
         <p>300 gr gestreken sulfaatkarton</p>
         <p>85 x 55 mm • Dubbelzijdig full-color</p>
         <p>Productietijd: 2 werkdagen</p>
-        <p class="price-excl-btw">Prijzen zijn excl. btw</p>
+
+        <div class="product-price-selection">
+          <label for="aantal">Aantal</label>
+          <select id="aantal">
+            <option value="100" data-price="15.90">100 stuks</option>
+            <option value="250" data-price="25.90">250 stuks</option>
+            <option value="500" data-price="35.90">500 stuks</option>
+          </select>
+
+          <p class="product-current-price">
+            Prijs: <strong id="product-prijs">€ 15,90</strong>
+          </p>
+          <p class="price-excl-btw">Prijzen zijn excl. btw</p>
+        </div>
 
         <details class="product-dropdown">
           <summary>Aanleverspecificaties</summary>
@@ -77,6 +90,7 @@
         <div class="selected-product-info">
           <p>Formaat aanpassen: <strong id="formaat-status">Niet aangepast</strong></p>
           <p>Kaartoriëntatie: <strong id="orientatie-status">Horizontaal</strong></p>
+          <p>Aantal: <strong id="aantal-status">100 stuks</strong></p>
         </div>
 
         <button type="button" id="winkelwagen-knop" class="add-to-cart-button">
@@ -98,13 +112,29 @@
       const formaatStatus = document.getElementById("formaat-status");
       const kaartformaat = document.getElementById("kaartformaat");
       const orientatieStatus = document.getElementById("orientatie-status");
+      const aantal = document.getElementById("aantal");
+      const productPrijs = document.getElementById("product-prijs");
+      const aantalStatus = document.getElementById("aantal-status");
       const winkelwagenKnop = document.getElementById("winkelwagen-knop");
       const winkelwagenMelding = document.getElementById("winkelwagen-melding");
+      const bestandVoorzijde = document.getElementById("bestand-voorzijde");
 
       const previews = [
         document.getElementById("preview-voorzijde"),
         document.getElementById("preview-achterzijde")
       ];
+
+      function werkPrijsBij() {
+        const optie = aantal.options[aantal.selectedIndex];
+        const prijs = Number(optie.dataset.price);
+
+        productPrijs.textContent = prijs.toLocaleString("nl-NL", {
+          style: "currency",
+          currency: "EUR"
+        });
+
+        aantalStatus.textContent = aantal.value + " stuks";
+      }
 
       function werkVoorbeeldenBij() {
         const horizontaal = kaartformaat.value === "Horizontaal";
@@ -164,25 +194,27 @@
 
       aanpassen.addEventListener("change", werkVoorbeeldenBij);
       kaartformaat.addEventListener("change", werkVoorbeeldenBij);
+      aantal.addEventListener("change", werkPrijsBij);
 
       winkelwagenKnop.addEventListener("click", function () {
-        if (!document.getElementById("bestand-voorzijde").files.length) {
+        winkelwagenMelding.hidden = false;
+
+        if (!bestandVoorzijde.files.length) {
           winkelwagenMelding.textContent = "Upload eerst een bestand voor de voorzijde.";
-          winkelwagenMelding.hidden = false;
           return;
         }
 
         if (!akkoord.checked) {
           winkelwagenMelding.textContent = "Ga akkoord met de aanleverspecificaties.";
-          winkelwagenMelding.hidden = false;
           return;
         }
 
-        winkelwagenMelding.textContent = "De instellingen zijn gecontroleerd. De winkelwagenfunctie moet nog gekoppeld worden.";
-        winkelwagenMelding.hidden = false;
+        winkelwagenMelding.textContent =
+          "Je product is gecontroleerd. De winkelwagenfunctie moet nog gekoppeld worden.";
       });
 
       werkVoorbeeldenBij();
+      werkPrijsBij();
     });
   </script>
 
