@@ -1240,3 +1240,25 @@ body * {
     grid-template-columns: 1fr;
   }
 }
+/* Visitekaartjes - mobiel ook 2 kolommen */
+@media (max-width: 600px) {
+  .vk-products {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+  }
+
+  .vk-product {
+    min-width: 0;
+  }
+
+  .vk-product-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .vk-product-button {
+    margin-top: auto;
+  }
+}
