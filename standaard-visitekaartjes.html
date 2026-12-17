@@ -19,15 +19,19 @@
     <h1>Standaard Visitekaartjes</h1>
 
     <section class="product-detail">
-      <img src="/images/standaard-visitekaart.webp" alt="Standaard visitekaartjes">
+
+      <img src="/images/standaard-visitekaart.webp"
+           alt="Standaard visitekaartjes">
 
       <div class="product-detail-content">
+
         <p>300 gr gestreken sulfaatkarton</p>
-        <p>85 x 55 mm • Dubbelzijdig full-color</p>
+        <p>85 x 55 mm • Full-color bedrukking</p>
         <p>Productietijd: 2 werkdagen</p>
 
         <div class="product-price-selection">
           <label for="aantal">Aantal</label>
+
           <select id="aantal">
             <option value="100" data-price="15.90">100 stuks</option>
             <option value="250" data-price="25.90">250 stuks</option>
@@ -37,11 +41,13 @@
           <p class="product-current-price">
             Prijs: <strong id="product-prijs">€ 15,90</strong>
           </p>
+
           <p class="price-excl-btw">Prijzen zijn excl. btw</p>
         </div>
 
         <details class="product-dropdown">
           <summary>Aanleverspecificaties</summary>
+
           <div class="product-dropdown-content">
             <p>Formaat: 85 x 55 mm.</p>
             <p>PDF-bestand: 91 x 61 mm inclusief 3 mm afloop.</p>
@@ -57,22 +63,62 @@
           <div class="product-dropdown-content">
 
             <label for="kaartformaat">Kaartoriëntatie</label>
+
             <select id="kaartformaat">
               <option value="Horizontaal">Horizontaal (85 x 55 mm)</option>
               <option value="Verticaal">Verticaal (55 x 85 mm)</option>
             </select>
 
-            <label for="bestand-voorzijde">Voorzijde</label>
-            <input type="file" id="bestand-voorzijde" accept=".pdf,.jpg,.jpeg,.png">
-
-            <img id="preview-voorzijde" class="upload-image-preview" alt="Voorzijde voorbeeld" hidden>
-
-            <label for="bestand-achterzijde">Achterzijde</label>
-            <input type="file" id="bestand-achterzijde" accept=".pdf,.jpg,.jpeg,.png">
-
-            <img id="preview-achterzijde" class="upload-image-preview" alt="Achterzijde voorbeeld" hidden>
+            <label>Bedrukking</label>
 
             <div class="product-checkboxes">
+              <label class="fit-to-size-option">
+                <input type="radio" name="bedrukking" value="Enkelzijdig">
+                <span>Enkelzijdig (1 zijde)</span>
+              </label>
+
+              <label class="fit-to-size-option">
+                <input type="radio" name="bedrukking" value="Dubbelzijdig">
+                <span>Dubbelzijdig (2 zijden)</span>
+              </label>
+            </div>
+
+            <label for="bestand-voorzijde">Voorzijde</label>
+
+            <input
+              type="file"
+              id="bestand-voorzijde"
+              accept=".pdf,.jpg,.jpeg,.png"
+            >
+
+            <img
+              id="preview-voorzijde"
+              class="upload-image-preview"
+              alt="Voorzijde voorbeeld"
+              hidden
+            >
+
+            <div id="achterzijde-upload" hidden>
+
+              <label for="bestand-achterzijde">Achterzijde</label>
+
+              <input
+                type="file"
+                id="bestand-achterzijde"
+                accept=".pdf,.jpg,.jpeg,.png"
+              >
+
+              <img
+                id="preview-achterzijde"
+                class="upload-image-preview"
+                alt="Achterzijde voorbeeld"
+                hidden
+              >
+
+            </div>
+
+            <div class="product-checkboxes">
+
               <label class="fit-to-size-option">
                 <input type="checkbox" id="fit-to-size">
                 <span>Aanpassen aan formaat</span>
@@ -82,18 +128,35 @@
                 <input type="checkbox" id="akkoord">
                 <span>Ik ga akkoord met de aanleverspecificaties</span>
               </label>
+
             </div>
 
           </div>
         </details>
 
         <div class="selected-product-info">
-          <p>Formaat aanpassen: <strong id="formaat-status">Niet aangepast</strong></p>
-          <p>Kaartoriëntatie: <strong id="orientatie-status">Horizontaal</strong></p>
-          <p>Aantal: <strong id="aantal-status">100 stuks</strong></p>
+          <p>Formaat aanpassen:
+            <strong id="formaat-status">Niet aangepast</strong>
+          </p>
+
+          <p>Kaartoriëntatie:
+            <strong id="orientatie-status">Horizontaal</strong>
+          </p>
+
+          <p>Bedrukking:
+            <strong id="bedrukking-status">Niet gekozen</strong>
+          </p>
+
+          <p>Aantal:
+            <strong id="aantal-status">100 stuks</strong>
+          </p>
         </div>
 
-        <button type="button" id="winkelwagen-knop" class="add-to-cart-button">
+        <button
+          type="button"
+          id="winkelwagen-knop"
+          class="add-to-cart-button"
+        >
           In winkelwagen
         </button>
 
@@ -107,22 +170,38 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
+
       const aanpassen = document.getElementById("fit-to-size");
       const akkoord = document.getElementById("akkoord");
+
       const formaatStatus = document.getElementById("formaat-status");
       const kaartformaat = document.getElementById("kaartformaat");
       const orientatieStatus = document.getElementById("orientatie-status");
+
       const aantal = document.getElementById("aantal");
       const productPrijs = document.getElementById("product-prijs");
       const aantalStatus = document.getElementById("aantal-status");
+
+      const bedrukkingStatus = document.getElementById("bedrukking-status");
+      const bedrukkingOpties = document.querySelectorAll('input[name="bedrukking"]');
+
+      const bestandVoorzijde = document.getElementById("bestand-voorzijde");
+      const bestandAchterzijde = document.getElementById("bestand-achterzijde");
+
+      const achterzijdeUpload = document.getElementById("achterzijde-upload");
+
       const winkelwagenKnop = document.getElementById("winkelwagen-knop");
       const winkelwagenMelding = document.getElementById("winkelwagen-melding");
-      const bestandVoorzijde = document.getElementById("bestand-voorzijde");
 
-      const previews = [
-        document.getElementById("preview-voorzijde"),
-        document.getElementById("preview-achterzijde")
-      ];
+      const previewVoorzijde = document.getElementById("preview-voorzijde");
+      const previewAchterzijde = document.getElementById("preview-achterzijde");
+
+      const previews = [previewVoorzijde, previewAchterzijde];
+
+      const previewUrls = {
+        voorzijde: null,
+        achterzijde: null
+      };
 
       function werkPrijsBij() {
         const optie = aantal.options[aantal.selectedIndex];
@@ -163,16 +242,13 @@
         orientatieStatus.textContent = kaartformaat.value;
       }
 
-      function toonVoorbeeld(inputId, preview) {
-        const input = document.getElementById(inputId);
-        let vorigeUrl = null;
-
+      function toonVoorbeeld(input, preview, type) {
         input.addEventListener("change", function () {
           const bestand = input.files[0];
 
-          if (vorigeUrl) {
-            URL.revokeObjectURL(vorigeUrl);
-            vorigeUrl = null;
+          if (previewUrls[type]) {
+            URL.revokeObjectURL(previewUrls[type]);
+            previewUrls[type] = null;
           }
 
           if (!bestand || !bestand.type.startsWith("image/")) {
@@ -181,31 +257,84 @@
             return;
           }
 
-          vorigeUrl = URL.createObjectURL(bestand);
-          preview.src = vorigeUrl;
+          previewUrls[type] = URL.createObjectURL(bestand);
+          preview.src = previewUrls[type];
           preview.hidden = false;
 
           werkVoorbeeldenBij();
         });
       }
 
-      toonVoorbeeld("bestand-voorzijde", previews[0]);
-      toonVoorbeeld("bestand-achterzijde", previews[1]);
+      function werkBedrukkingBij() {
+        const gekozen = document.querySelector('input[name="bedrukking"]:checked');
+
+        if (!gekozen) {
+          achterzijdeUpload.hidden = true;
+          bedrukkingStatus.textContent = "Niet gekozen";
+          return;
+        }
+
+        bedrukkingStatus.textContent = gekozen.value;
+
+        if (gekozen.value === "Dubbelzijdig") {
+          achterzijdeUpload.hidden = false;
+        } else {
+          achterzijdeUpload.hidden = true;
+
+          bestandAchterzijde.value = "";
+          previewAchterzijde.hidden = true;
+          previewAchterzijde.removeAttribute("src");
+
+          if (previewUrls.achterzijde) {
+            URL.revokeObjectURL(previewUrls.achterzijde);
+            previewUrls.achterzijde = null;
+          }
+        }
+      }
+
+      toonVoorbeeld(bestandVoorzijde, previewVoorzijde, "voorzijde");
+      toonVoorbeeld(bestandAchterzijde, previewAchterzijde, "achterzijde");
+
+      bedrukkingOpties.forEach(function (optie) {
+        optie.addEventListener("change", werkBedrukkingBij);
+      });
 
       aanpassen.addEventListener("change", werkVoorbeeldenBij);
       kaartformaat.addEventListener("change", werkVoorbeeldenBij);
       aantal.addEventListener("change", werkPrijsBij);
 
       winkelwagenKnop.addEventListener("click", function () {
+
         winkelwagenMelding.hidden = false;
 
+        const gekozenBedrukking = document.querySelector(
+          'input[name="bedrukking"]:checked'
+        );
+
+        if (!gekozenBedrukking) {
+          winkelwagenMelding.textContent =
+            "Kies eerst enkelzijdige of dubbelzijdige bedrukking.";
+          return;
+        }
+
         if (!bestandVoorzijde.files.length) {
-          winkelwagenMelding.textContent = "Upload eerst een bestand voor de voorzijde.";
+          winkelwagenMelding.textContent =
+            "Upload eerst een bestand voor de voorzijde.";
+          return;
+        }
+
+        if (
+          gekozenBedrukking.value === "Dubbelzijdig" &&
+          !bestandAchterzijde.files.length
+        ) {
+          winkelwagenMelding.textContent =
+            "Upload ook een bestand voor de achterzijde.";
           return;
         }
 
         if (!akkoord.checked) {
-          winkelwagenMelding.textContent = "Ga akkoord met de aanleverspecificaties.";
+          winkelwagenMelding.textContent =
+            "Ga akkoord met de aanleverspecificaties.";
           return;
         }
 
@@ -213,8 +342,10 @@
           "Je product is gecontroleerd. De winkelwagenfunctie moet nog gekoppeld worden.";
       });
 
+      werkBedrukkingBij();
       werkVoorbeeldenBij();
       werkPrijsBij();
+
     });
   </script>
 
