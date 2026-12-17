@@ -1301,3 +1301,28 @@ body {
     width: 100%;
   }
 }
+/* Checkboxen verticaal onder elkaar */
+.product-checkboxes {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 16px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.product-checkboxes .fit-to-size-option {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+}
+
+.product-checkboxes input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
