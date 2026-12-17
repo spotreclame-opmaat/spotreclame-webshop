@@ -1459,3 +1459,20 @@ body {
   color: #777;
   margin: 0;
 }
+@media (min-width: 601px) {
+  .product-detail {
+    align-items: start;
+  }
+
+  .product-detail > img {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-detail > img {
+    position: static;
+  }
+}
