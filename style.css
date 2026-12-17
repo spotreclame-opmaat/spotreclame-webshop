@@ -1326,3 +1326,20 @@ body {
   height: 18px;
   flex-shrink: 0;
 }
+/* Voorbeeld van geüploade afbeeldingen */
+.upload-image-preview {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  max-height: 250px;
+  object-fit: contain;
+  margin: 12px 0 20px;
+  padding: 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.upload-image-preview[hidden] {
+  display: none;
+}
