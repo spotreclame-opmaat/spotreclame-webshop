@@ -1124,3 +1124,26 @@ body * {
   padding-right: 45px;
   cursor: pointer;
 }
+/* PC - zoekbalk exact in het midden */
+@media (min-width: 769px) {
+  .header-tools-row {
+    display: grid;
+    grid-template-columns: 1fr minmax(300px, 650px) 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .menu-button {
+    justify-self: start;
+  }
+
+  .header-search {
+    width: 100%;
+    max-width: 650px;
+    justify-self: center;
+  }
+
+  .header-icons {
+    justify-self: end;
+  }
+}
