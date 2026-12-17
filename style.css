@@ -1200,3 +1200,17 @@ body {
     flex-direction: column !important;
   }
 }
+/* SpotReclame - uniforme lettertype */
+body,
+button,
+input,
+select,
+textarea {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, a, label, span,
+nav, li {
+  font-family: 'Poppins', sans-serif !important;
+}
