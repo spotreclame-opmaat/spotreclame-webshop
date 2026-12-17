@@ -235,10 +235,17 @@ function werkVoorbeeldenBij() {
   previews.forEach(function (preview) {
     if (!preview.hidden) {
       preview.style.width = "100%";
-      preview.style.maxWidth = horizontaal ? "420px" : "271.8px";
-      preview.style.height = "auto";
-      preview.style.aspectRatio = horizontaal ? "85 / 55" : "55 / 85";
-      preview.style.objectFit = "contain";
+      preview.style.maxWidth = "420px";
+
+      if (aanpassen.checked) {
+        preview.style.height = horizontaal ? "271.8px" : "420px";
+        preview.style.aspectRatio = horizontaal ? "85 / 55" : "55 / 85";
+        preview.style.objectFit = "fill";
+      } else {
+        preview.style.height = "auto";
+        preview.style.aspectRatio = "auto";
+        preview.style.objectFit = "contain";
+      }
     }
   });
 
