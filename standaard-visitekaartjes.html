@@ -20,14 +20,20 @@
 
     <section class="product-detail">
 
-      <img src="/images/standaard-visitekaart.webp"
-           alt="Standaard visitekaartjes">
+      <div class="product-image-column">
+
+        <img src="/images/standaard-visitekaart.webp"
+             alt="Standaard visitekaartjes">
+
+        <div class="product-spec-box">
+          <p>300 gr gestreken sulfaatkarton</p>
+          <p>85 x 55 mm • Full-color bedrukking</p>
+          <p>Productietijd: 2 werkdagen</p>
+        </div>
+
+      </div>
 
       <div class="product-detail-content">
-
-        <p>300 gr gestreken sulfaatkarton</p>
-        <p>85 x 55 mm • Full-color bedrukking</p>
-        <p>Productietijd: 2 werkdagen</p>
 
         <div class="product-price-selection">
 
@@ -37,7 +43,6 @@
             <option value="100" data-price="15.90">100 stuks</option>
             <option value="250" data-price="25.90">250 stuks</option>
             <option value="500" data-price="35.90">500 stuks</option>
-            <option value="1000" data-price="49.90">1000 stuks</option>
           </select>
 
           <p class="product-current-price">
@@ -88,39 +93,40 @@
 
             </div>
 
-           <div class="upload-card">
-  <label for="bestand-voorzijde">Voorzijde uploaden</label>
+            <div class="upload-card">
+              <label for="bestand-voorzijde">Voorzijde uploaden</label>
 
-  <input
-    type="file"
-    id="bestand-voorzijde"
-    accept=".pdf,.jpg,.jpeg,.png"
-  >
+              <input
+                type="file"
+                id="bestand-voorzijde"
+                accept=".pdf,.jpg,.jpeg,.png"
+              >
 
-  <img
-    id="preview-voorzijde"
-    class="upload-image-preview"
-    alt="Voorzijde voorbeeld"
-    hidden
-  >
-</div>
+              <img
+                id="preview-voorzijde"
+                class="upload-image-preview"
+                alt="Voorzijde voorbeeld"
+                hidden
+              >
+            </div>
 
-<div id="achterzijde-upload" class="upload-card" hidden>
-  <label for="bestand-achterzijde">Achterzijde uploaden</label>
+            <div id="achterzijde-upload" class="upload-card" hidden>
+              <label for="bestand-achterzijde">Achterzijde uploaden</label>
 
-  <input
-    type="file"
-    id="bestand-achterzijde"
-    accept=".pdf,.jpg,.jpeg,.png"
-  >
+              <input
+                type="file"
+                id="bestand-achterzijde"
+                accept=".pdf,.jpg,.jpeg,.png"
+              >
 
-  <img
-    id="preview-achterzijde"
-    class="upload-image-preview"
-    alt="Achterzijde voorbeeld"
-    hidden
-  >
-</div>
+              <img
+                id="preview-achterzijde"
+                class="upload-image-preview"
+                alt="Achterzijde voorbeeld"
+                hidden
+              >
+            </div>
+
             <div class="product-checkboxes">
 
               <label class="fit-to-size-option">
