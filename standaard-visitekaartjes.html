@@ -181,207 +181,188 @@
   <div id="site-footer"></div>
 
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {
 
-      const aanpassen = document.getElementById("fit-to-size");
-      const akkoord = document.getElementById("akkoord");
+  const aanpassen = document.getElementById("fit-to-size");
+  const akkoord = document.getElementById("akkoord");
 
-      const formaatStatus = document.getElementById("formaat-status");
-      const kaartformaat = document.getElementById("kaartformaat");
-      const orientatieStatus = document.getElementById("orientatie-status");
+  const formaatStatus = document.getElementById("formaat-status");
+  const kaartformaat = document.getElementById("kaartformaat");
+  const orientatieStatus = document.getElementById("orientatie-status");
 
-      const aantal = document.getElementById("aantal");
-      const productPrijs = document.getElementById("product-prijs");
-      const aantalStatus = document.getElementById("aantal-status");
+  const aantal = document.getElementById("aantal");
+  const productPrijs = document.getElementById("product-prijs");
+  const aantalStatus = document.getElementById("aantal-status");
 
-      const bedrukkingStatus = document.getElementById("bedrukking-status");
-      const bedrukkingOpties = document.querySelectorAll(
-        'input[name="bedrukking"]'
-      );
+  const bedrukkingStatus = document.getElementById("bedrukking-status");
+  const bedrukkingOpties = document.querySelectorAll(
+    'input[name="bedrukking"]'
+  );
 
-      const bestandVoorzijde = document.getElementById("bestand-voorzijde");
-      const bestandAchterzijde = document.getElementById("bestand-achterzijde");
+  const bestandVoorzijde = document.getElementById("bestand-voorzijde");
+  const bestandAchterzijde = document.getElementById("bestand-achterzijde");
 
-      const achterzijdeUpload = document.getElementById("achterzijde-upload");
+  const achterzijdeUpload = document.getElementById("achterzijde-upload");
 
-      const winkelwagenKnop = document.getElementById("winkelwagen-knop");
-      const winkelwagenMelding = document.getElementById("winkelwagen-melding");
+  const winkelwagenKnop = document.getElementById("winkelwagen-knop");
+  const winkelwagenMelding = document.getElementById("winkelwagen-melding");
 
-      const previewVoorzijde = document.getElementById("preview-voorzijde");
-      const previewAchterzijde = document.getElementById("preview-achterzijde");
+  const previewVoorzijde = document.getElementById("preview-voorzijde");
+  const previewAchterzijde = document.getElementById("preview-achterzijde");
 
-      const previews = [previewVoorzijde, previewAchterzijde];
+  const previews = [previewVoorzijde, previewAchterzijde];
 
-      const previewUrls = {
-        voorzijde: null,
-        achterzijde: null
-      };
+  const previewUrls = {
+    voorzijde: null,
+    achterzijde: null
+  };
 
-      function werkPrijsBij() {
-        const optie = aantal.options[aantal.selectedIndex];
-        const prijs = Number(optie.dataset.price);
+  function werkPrijsBij() {
+    const optie = aantal.options[aantal.selectedIndex];
+    const prijs = Number(optie.dataset.price);
 
-        productPrijs.textContent = prijs.toLocaleString("nl-NL", {
-          style: "currency",
-          currency: "EUR"
-        });
+    productPrijs.textContent = prijs.toLocaleString("nl-NL", {
+      style: "currency",
+      currency: "EUR"
+    });
 
-        aantalStatus.textContent = aantal.value + " stuks";
+    aantalStatus.textContent = aantal.value + " stuks";
+  }
+
+  function werkVoorbeeldenBij() {
+    const horizontaal = kaartformaat.value === "Horizontaal";
+
+    previews.forEach(function (preview) {
+      if (!preview.hidden) {
+        preview.style.width = "100%";
+        preview.style.maxWidth = "420px";
+
+        if (aanpassen.checked) {
+          preview.style.height = horizontaal ? "271.8px" : "420px";
+          preview.style.aspectRatio = horizontaal ? "85 / 55" : "55 / 85";
+          preview.style.objectFit = "fill";
+        } else {
+          preview.style.height = "auto";
+          preview.style.aspectRatio = "auto";
+          preview.style.objectFit = "contain";
+        }
+      }
+    });
+
+    formaatStatus.textContent = aanpassen.checked
+      ? "Aangepast"
+      : "Niet aangepast";
+
+    orientatieStatus.textContent = kaartformaat.value;
+  }
+
+  function toonVoorbeeld(input, preview, type) {
+    input.addEventListener("change", function () {
+      const bestand = input.files[0];
+
+      if (previewUrls[type]) {
+        URL.revokeObjectURL(previewUrls[type]);
+        previewUrls[type] = null;
       }
 
-function werkVoorbeeldenBij() {
-  const horizontaal = kaartformaat.value === "Horizontaal";
+      if (!bestand || !bestand.type.startsWith("image/")) {
+        preview.hidden = true;
+        preview.removeAttribute("src");
+        return;
+      }
 
-  previews.forEach(function (preview) {
-    if (!preview.hidden) {
-      preview.style.width = "100%";
-      preview.style.maxWidth = "420px";
+      previewUrls[type] = URL.createObjectURL(bestand);
+      preview.src = previewUrls[type];
+      preview.hidden = false;
 
-      if (aanpassen.checked) {
-        preview.style.height = horizontaal ? "271.8px" : "420px";
-        preview.style.aspectRatio = horizontaal ? "85 / 55" : "55 / 85";
-        preview.style.objectFit = "fill";
-      } else {
-        preview.style.height = "auto";
-        preview.style.aspectRatio = "auto";
-        preview.style.objectFit = "contain";
+      werkVoorbeeldenBij();
+    });
+  }
+
+  function werkBedrukkingBij() {
+    const gekozen = document.querySelector(
+      'input[name="bedrukking"]:checked'
+    );
+
+    if (!gekozen) {
+      achterzijdeUpload.hidden = true;
+      bedrukkingStatus.textContent = "Niet gekozen";
+      return;
+    }
+
+    bedrukkingStatus.textContent = gekozen.value;
+
+    if (gekozen.value === "Dubbelzijdig") {
+      achterzijdeUpload.hidden = false;
+    } else {
+      achterzijdeUpload.hidden = true;
+
+      bestandAchterzijde.value = "";
+      previewAchterzijde.hidden = true;
+      previewAchterzijde.removeAttribute("src");
+
+      if (previewUrls.achterzijde) {
+        URL.revokeObjectURL(previewUrls.achterzijde);
+        previewUrls.achterzijde = null;
       }
     }
+  }
+
+  toonVoorbeeld(bestandVoorzijde, previewVoorzijde, "voorzijde");
+  toonVoorbeeld(bestandAchterzijde, previewAchterzijde, "achterzijde");
+
+  bedrukkingOpties.forEach(function (optie) {
+    optie.addEventListener("change", werkBedrukkingBij);
   });
 
-  formaatStatus.textContent = aanpassen.checked
-    ? "Aangepast"
-    : "Niet aangepast";
+  aanpassen.addEventListener("change", werkVoorbeeldenBij);
+  kaartformaat.addEventListener("change", werkVoorbeeldenBij);
+  aantal.addEventListener("change", werkPrijsBij);
 
-  orientatieStatus.textContent = kaartformaat.value;
-}
-          }
-        });
+  winkelwagenKnop.addEventListener("click", function () {
+    winkelwagenMelding.hidden = false;
 
-        formaatStatus.textContent = aanpassen.checked
-          ? "Aangepast"
-          : "Niet aangepast";
+    const gekozenBedrukking = document.querySelector(
+      'input[name="bedrukking"]:checked'
+    );
 
-        orientatieStatus.textContent = kaartformaat.value;
-      }
+    if (!gekozenBedrukking) {
+      winkelwagenMelding.textContent =
+        "Kies eerst enkelzijdige of dubbelzijdige bedrukking.";
+      return;
+    }
 
-      function toonVoorbeeld(input, preview, type) {
+    if (!bestandVoorzijde.files.length) {
+      winkelwagenMelding.textContent =
+        "Upload eerst een bestand voor de voorzijde.";
+      return;
+    }
 
-        input.addEventListener("change", function () {
+    if (
+      gekozenBedrukking.value === "Dubbelzijdig" &&
+      !bestandAchterzijde.files.length
+    ) {
+      winkelwagenMelding.textContent =
+        "Upload ook een bestand voor de achterzijde.";
+      return;
+    }
 
-          const bestand = input.files[0];
+    if (!akkoord.checked) {
+      winkelwagenMelding.textContent =
+        "Ga akkoord met de aanleverspecificaties.";
+      return;
+    }
 
-          if (previewUrls[type]) {
-            URL.revokeObjectURL(previewUrls[type]);
-            previewUrls[type] = null;
-          }
+    winkelwagenMelding.textContent =
+      "Je product is gecontroleerd. De winkelwagenfunctie moet nog gekoppeld worden.";
+  });
 
-          if (!bestand || !bestand.type.startsWith("image/")) {
-            preview.hidden = true;
-            preview.removeAttribute("src");
-            return;
-          }
+  werkBedrukkingBij();
+  werkVoorbeeldenBij();
+  werkPrijsBij();
 
-          previewUrls[type] = URL.createObjectURL(bestand);
-          preview.src = previewUrls[type];
-          preview.hidden = false;
-
-          werkVoorbeeldenBij();
-
-        });
-      }
-
-      function werkBedrukkingBij() {
-
-        const gekozen = document.querySelector(
-          'input[name="bedrukking"]:checked'
-        );
-
-        if (!gekozen) {
-          achterzijdeUpload.hidden = true;
-          bedrukkingStatus.textContent = "Niet gekozen";
-          return;
-        }
-
-        bedrukkingStatus.textContent = gekozen.value;
-
-        if (gekozen.value === "Dubbelzijdig") {
-
-          achterzijdeUpload.hidden = false;
-
-        } else {
-
-          achterzijdeUpload.hidden = true;
-
-          bestandAchterzijde.value = "";
-          previewAchterzijde.hidden = true;
-          previewAchterzijde.removeAttribute("src");
-
-          if (previewUrls.achterzijde) {
-            URL.revokeObjectURL(previewUrls.achterzijde);
-            previewUrls.achterzijde = null;
-          }
-
-        }
-      }
-
-      toonVoorbeeld(bestandVoorzijde, previewVoorzijde, "voorzijde");
-      toonVoorbeeld(bestandAchterzijde, previewAchterzijde, "achterzijde");
-
-      bedrukkingOpties.forEach(function (optie) {
-        optie.addEventListener("change", werkBedrukkingBij);
-      });
-
-      aanpassen.addEventListener("change", werkVoorbeeldenBij);
-      kaartformaat.addEventListener("change", werkVoorbeeldenBij);
-      aantal.addEventListener("change", werkPrijsBij);
-
-      winkelwagenKnop.addEventListener("click", function () {
-
-        winkelwagenMelding.hidden = false;
-
-        const gekozenBedrukking = document.querySelector(
-          'input[name="bedrukking"]:checked'
-        );
-
-        if (!gekozenBedrukking) {
-          winkelwagenMelding.textContent =
-            "Kies eerst enkelzijdige of dubbelzijdige bedrukking.";
-          return;
-        }
-
-        if (!bestandVoorzijde.files.length) {
-          winkelwagenMelding.textContent =
-            "Upload eerst een bestand voor de voorzijde.";
-          return;
-        }
-
-        if (
-          gekozenBedrukking.value === "Dubbelzijdig" &&
-          !bestandAchterzijde.files.length
-        ) {
-          winkelwagenMelding.textContent =
-            "Upload ook een bestand voor de achterzijde.";
-          return;
-        }
-
-        if (!akkoord.checked) {
-          winkelwagenMelding.textContent =
-            "Ga akkoord met de aanleverspecificaties.";
-          return;
-        }
-
-        winkelwagenMelding.textContent =
-          "Je product is gecontroleerd. De winkelwagenfunctie moet nog gekoppeld worden.";
-
-      });
-
-      werkBedrukkingBij();
-      werkVoorbeeldenBij();
-      werkPrijsBij();
-
-    });
-  </script>
+});
+</script>
 
 </body>
 </html>
