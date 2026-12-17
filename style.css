@@ -1343,3 +1343,51 @@ body {
 .upload-image-preview[hidden] {
   display: none;
 }
+/* Geselecteerde productinformatie */
+.selected-product-info {
+  margin-top: 20px;
+  padding: 14px;
+  background: #f3f4f6;
+  border-radius: 8px;
+}
+
+.selected-product-info p {
+  margin: 5px 0;
+  font-size: 13px;
+  color: #444;
+}
+
+.selected-product-info strong {
+  color: #f97316;
+}
+
+/* Kaartoriëntatie selecteren */
+.product-dropdown-content select {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  padding: 11px;
+  margin-bottom: 15px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #ffffff;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Voorbeeld van geüploade afbeeldingen */
+.upload-image-preview {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  max-height: 250px;
+  object-fit: contain;
+  margin: 12px 0 20px;
+  padding: 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.upload-image-preview[hidden] {
+  display: none;
+}
