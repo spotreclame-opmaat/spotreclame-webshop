@@ -1100,9 +1100,3 @@ body {
     font-size: 11px;
   }
 }
-.product-detail .product-spec-box {
-  grid-column: 1;
-  grid-row: 2;
-  width: 100%;
-  margin-top: 15px;
-}
