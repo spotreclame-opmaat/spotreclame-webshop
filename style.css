@@ -1173,3 +1173,30 @@ body {
     width: 100%;
   }
 }
+/* Tijdelijke test productindeling */
+@media (min-width: 601px) {
+  .product-detail {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 35px !important;
+  }
+
+  .product-image-column {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  .product-spec-box {
+    display: block !important;
+    width: 100% !important;
+    background: #fff7ed !important;
+    border: 2px solid #f97316 !important;
+    padding: 20px !important;
+  }
+
+  .product-detail-content {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
