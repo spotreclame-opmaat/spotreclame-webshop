@@ -1476,3 +1476,66 @@ body {
     position: static;
   }
 }
+/* Uploadvelden duidelijk onder elkaar plaatsen */
+
+.product-dropdown-content label {
+  display: block;
+  width: 100%;
+  margin-top: 22px;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.product-dropdown-content select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  margin-bottom: 22px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.product-checkboxes {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 16px;
+  width: 100%;
+  margin: 18px 0 24px;
+}
+
+.product-checkboxes .fit-to-size-option {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.product-checkboxes input[type="checkbox"],
+.product-checkboxes input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.product-dropdown-content input[type="file"] {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 0 22px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.upload-image-preview {
+  margin: 12px 0 24px;
+}
+
+#achterzijde-upload[hidden] {
+  display: none !important;
+}
