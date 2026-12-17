@@ -1206,3 +1206,20 @@ body,
 body * {
   font-family: 'Barlow', sans-serif !important;
 }
+/* Visitekaartjes - gelijke productkaarten */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-card .product-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-card .product-content .button,
+.product-card .product-content a {
+  margin-top: auto;
+}
