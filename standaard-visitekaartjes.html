@@ -31,58 +31,107 @@
         <p class="price-excl-btw">Prijzen zijn excl. btw</p>
 
         <details class="product-dropdown">
-  <summary>Aanleverspecificaties</summary>
-  <div class="product-dropdown-content">
-    <p>Formaat: 85 x 55 mm.</p>
-    <p>PDF-bestand: 91 x 61 mm inclusief 3 mm afloop.</p>
-    <p>Minimaal 300 DPI.</p>
-    <p>Bestandstype: PDF, JPG of PNG.</p>
-    <p>Kleurmodus: CMYK.</p>
-  </div>
-</details>
+          <summary>Aanleverspecificaties</summary>
+          <div class="product-dropdown-content">
+            <p>Formaat: 85 x 55 mm.</p>
+            <p>PDF-bestand: 91 x 61 mm inclusief 3 mm afloop.</p>
+            <p>Minimaal 300 DPI.</p>
+            <p>Bestandstype: PDF, JPG of PNG.</p>
+            <p>Kleurmodus: CMYK.</p>
+          </div>
+        </details>
 
-<details class="product-dropdown">
-  <summary>Bestanden uploaden</summary>
+        <details class="product-dropdown">
+          <summary>Bestanden uploaden</summary>
 
-  <div class="product-dropdown-content">
+          <div class="product-dropdown-content">
 
-    <label for="bestand-voorzijde">Voorzijde</label>
-    <input
-      type="file"
-      id="bestand-voorzijde"
-      accept=".pdf,.jpg,.jpeg,.png">
+            <label for="bestand-voorzijde">Voorzijde</label>
+            <input
+              type="file"
+              id="bestand-voorzijde"
+              accept=".pdf,.jpg,.jpeg,.png">
 
-    <label for="bestand-achterzijde">Achterzijde</label>
-    <input
-      type="file"
-      id="bestand-achterzijde"
-      accept=".pdf,.jpg,.jpeg,.png">
+            <img
+              id="preview-voorzijde"
+              class="upload-image-preview"
+              alt="Voorzijde voorbeeld"
+              hidden>
 
-    <div class="product-checkboxes">
+            <label for="bestand-achterzijde">Achterzijde</label>
+            <input
+              type="file"
+              id="bestand-achterzijde"
+              accept=".pdf,.jpg,.jpeg,.png">
 
-      <label class="fit-to-size-option">
-        <input type="checkbox" id="fit-to-size">
-        <span>Aanpassen aan formaat</span>
-      </label>
+            <img
+              id="preview-achterzijde"
+              class="upload-image-preview"
+              alt="Achterzijde voorbeeld"
+              hidden>
 
-      <label class="fit-to-size-option">
-        <input type="checkbox" id="akkoord" required>
-        <span>Ik ga akkoord met de aanleverspecificaties</span>
-      </label>
+            <div class="product-checkboxes">
 
-    </div>
+              <label class="fit-to-size-option">
+                <input type="checkbox" id="fit-to-size">
+                <span>Aanpassen aan formaat</span>
+              </label>
 
-  </div>
-</details>
+              <label class="fit-to-size-option">
+                <input type="checkbox" id="akkoord" required>
+                <span>Ik ga akkoord met de aanleverspecificaties</span>
+              </label>
 
-  </div>
-</details>
-        
+            </div>
+          </div>
+        </details>
+
       </div>
     </section>
   </main>
 
   <div id="site-footer"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      function toonVoorbeeld(inputId, previewId) {
+        const input = document.getElementById(inputId);
+        const preview = document.getElementById(previewId);
+
+        let vorigeUrl = null;
+
+        input.addEventListener("change", function () {
+          const bestand = input.files[0];
+
+          if (vorigeUrl) {
+            URL.revokeObjectURL(vorigeUrl);
+            vorigeUrl = null;
+          }
+
+          if (!bestand) {
+            preview.hidden = true;
+            preview.removeAttribute("src");
+            return;
+          }
+
+          if (!bestand.type.startsWith("image/")) {
+            preview.hidden = true;
+            preview.removeAttribute("src");
+            return;
+          }
+
+          vorigeUrl = URL.createObjectURL(bestand);
+          preview.src = vorigeUrl;
+          preview.hidden = false;
+        });
+      }
+
+      toonVoorbeeld("bestand-voorzijde", "preview-voorzijde");
+      toonVoorbeeld("bestand-achterzijde", "preview-achterzijde");
+
+    });
+  </script>
 
 </body>
 </html>
