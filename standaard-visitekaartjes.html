@@ -29,10 +29,11 @@
         <p>85 x 55 mm • Dubbelzijdig full-color</p>
         <p>Productietijd: 2 werkdagen</p>
         <p class="price-excl-btw">Prijzen zijn excl. btw</p>
+
         <div class="selected-product-info">
-  <p>Formaat aanpassen: <strong id="formaat-status">Niet aangepast</strong></p>
-  <p>Kaartoriëntatie: <strong id="orientatie-status">Horizontaal</strong></p>
-</div>
+          <p>Formaat aanpassen: <strong id="formaat-status">Niet aangepast</strong></p>
+          <p>Kaartoriëntatie: <strong id="orientatie-status">Horizontaal</strong></p>
+        </div>
 
         <details class="product-dropdown">
           <summary>Aanleverspecificaties</summary>
@@ -82,7 +83,6 @@
               hidden>
 
             <div class="product-checkboxes">
-
               <label class="fit-to-size-option">
                 <input type="checkbox" id="fit-to-size">
                 <span>Aanpassen aan formaat</span>
@@ -92,19 +92,6 @@
                 <input type="checkbox" id="akkoord" required>
                 <span>Ik ga akkoord met de aanleverspecificaties</span>
               </label>
-
-            </div>
-
-            <div class="selected-product-info">
-              <p>
-                Formaat aanpassen:
-                <strong id="formaat-status">Niet aangepast</strong>
-              </p>
-
-              <p>
-                Kaartoriëntatie:
-                <strong id="orientatie-status">Horizontaal</strong>
-              </p>
             </div>
 
           </div>
@@ -119,10 +106,40 @@
   <script>
     document.addEventListener("DOMContentLoaded", function () {
 
-      function toonVoorbeeld(inputId, previewId) {
-        const input = document.getElementById(inputId);
-        const preview = document.getElementById(previewId);
+      const aanpassen = document.getElementById("fit-to-size");
+      const formaatStatus = document.getElementById("formaat-status");
 
+      const kaartformaat = document.getElementById("kaartformaat");
+      const orientatieStatus = document.getElementById("orientatie-status");
+
+      const previews = [
+        document.getElementById("preview-voorzijde"),
+        document.getElementById("preview-achterzijde")
+      ];
+
+      function werkVoorbeeldenBij() {
+        const verhouding = kaartformaat.value === "Horizontaal"
+          ? "85 / 55"
+          : "55 / 85";
+
+        previews.forEach(function (preview) {
+          if (!preview.hidden) {
+            preview.style.width = "100%";
+            preview.style.maxWidth = "420px";
+            preview.style.aspectRatio = aanpassen.checked ? verhouding : "auto";
+            preview.style.objectFit = aanpassen.checked ? "fill" : "contain";
+          }
+        });
+
+        formaatStatus.textContent = aanpassen.checked
+          ? "Aangepast"
+          : "Niet aangepast";
+
+        orientatieStatus.textContent = kaartformaat.value;
+      }
+
+      function toonVoorbeeld(inputId, preview) {
+        const input = document.getElementById(inputId);
         let vorigeUrl = null;
 
         input.addEventListener("change", function () {
@@ -142,27 +159,18 @@
           vorigeUrl = URL.createObjectURL(bestand);
           preview.src = vorigeUrl;
           preview.hidden = false;
+
+          werkVoorbeeldenBij();
         });
       }
 
-      toonVoorbeeld("bestand-voorzijde", "preview-voorzijde");
-      toonVoorbeeld("bestand-achterzijde", "preview-achterzijde");
+      toonVoorbeeld("bestand-voorzijde", previews[0]);
+      toonVoorbeeld("bestand-achterzijde", previews[1]);
 
-      const aanpassen = document.getElementById("fit-to-size");
-      const formaatStatus = document.getElementById("formaat-status");
+      aanpassen.addEventListener("change", werkVoorbeeldenBij);
+      kaartformaat.addEventListener("change", werkVoorbeeldenBij);
 
-      aanpassen.addEventListener("change", function () {
-        formaatStatus.textContent = aanpassen.checked
-          ? "Aangepast"
-          : "Niet aangepast";
-      });
-
-      const kaartformaat = document.getElementById("kaartformaat");
-      const orientatieStatus = document.getElementById("orientatie-status");
-
-      kaartformaat.addEventListener("change", function () {
-        orientatieStatus.textContent = kaartformaat.value;
-      });
+      werkVoorbeeldenBij();
 
     });
   </script>
