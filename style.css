@@ -1206,20 +1206,37 @@ body,
 body * {
   font-family: 'Barlow', sans-serif !important;
 }
-/* Visitekaartjes - gelijke productkaarten */
-.product-card {
+/* Visitekaartjes - productkaarten en knoppen uitlijnen */
+
+.vk-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 30px;
+}
+
+.vk-product {
   display: flex;
-  flex-direction: column;
   height: 100%;
 }
 
-.product-card .product-content {
+.vk-product-content {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
 }
 
-.product-card .product-content .button,
-.product-card .product-content a {
+.vk-product-content .vk-product-button {
   margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Mobiel */
+@media (max-width: 600px) {
+  .vk-products {
+    grid-template-columns: 1fr;
+  }
 }
