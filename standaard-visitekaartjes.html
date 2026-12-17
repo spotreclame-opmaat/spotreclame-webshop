@@ -269,25 +269,29 @@
       aantalStatus.textContent = aantal.value + " stuks";
     }
 
-    function werkVoorbeeldenBij() {
-      const horizontaal = kaartformaat.value === "Horizontaal";
+function werkVoorbeeldenBij() {
+  const horizontaal = kaartformaat.value === "Horizontaal";
 
-      previews.forEach(function (preview) {
-        const frame = preview.parentElement;
+  previews.forEach(function (preview) {
+    const frame = preview.parentElement;
 
-        if (!preview.hidden) {
-          frame.hidden = false;
-          frame.style.aspectRatio = horizontaal ? "85 / 55" : "55 / 85";
-          frame.style.maxWidth = horizontaal ? "420px" : "271.8px";
-        }
-      });
+    if (!preview.hidden) {
+      frame.hidden = false;
+      frame.style.aspectRatio = horizontaal ? "85 / 55" : "55 / 85";
+      frame.style.maxWidth = horizontaal ? "420px" : "271.8px";
 
-      formaatStatus.textContent = aanpassen.checked
-        ? "Aangepast"
-        : "Niet aangepast";
-
-      orientatieStatus.textContent = kaartformaat.value;
+      preview.style.width = "100%";
+      preview.style.height = "100%";
+      preview.style.objectFit = aanpassen.checked ? "fill" : "contain";
     }
+  });
+
+  formaatStatus.textContent = aanpassen.checked
+    ? "Aangepast"
+    : "Niet aangepast";
+
+  orientatieStatus.textContent = kaartformaat.value;
+}
 
     function toonVoorbeeld(input, preview, type) {
       input.addEventListener("change", function () {
