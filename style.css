@@ -1619,3 +1619,82 @@ body {
   margin: 12px 0 24px;
   border-radius: 8px;
 }
+/* Uploadvelden - ruimere en duidelijkere indeling */
+
+.product-dropdown-content {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.product-dropdown-content > label {
+  margin-top: 26px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Voorzijde en achterzijde als aparte uploadkaarten */
+.product-dropdown-content label[for="bestand-voorzijde"],
+.product-dropdown-content label[for="bestand-achterzijde"] {
+  display: block;
+  margin: 0 0 12px;
+  color: #9a3412;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#bestand-voorzijde,
+#bestand-achterzijde {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 14px;
+  background: #fff;
+  border: 1px dashed #f97316;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 13px;
+}
+
+/* Ruimte tussen de bedrukking en de eerste upload */
+.product-checkboxes {
+  margin-bottom: 30px !important;
+}
+
+/* Uploadvelden meer ruimte geven */
+#bestand-voorzijde {
+  margin-bottom: 18px;
+}
+
+#achterzijde-upload {
+  margin-top: 26px;
+  padding: 18px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 12px;
+}
+
+/* Voorzijde ook in een rustige aparte kaart */
+label[for="bestand-voorzijde"] {
+  padding: 16px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 12px 12px 0 0;
+  margin-bottom: 0 !important;
+}
+
+#bestand-voorzijde {
+  padding: 16px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+}
+
+/* Voorbeeldafbeeldingen */
+.upload-image-preview {
+  display: block;
+  max-width: 100%;
+  margin: 16px 0 28px;
+  border-radius: 8px;
+}
