@@ -30,12 +30,14 @@
         <p>Productietijd: 2 werkdagen</p>
 
         <div class="product-price-selection">
+
           <label for="aantal">Aantal</label>
 
           <select id="aantal">
             <option value="100" data-price="15.90">100 stuks</option>
             <option value="250" data-price="25.90">250 stuks</option>
             <option value="500" data-price="35.90">500 stuks</option>
+            <option value="1000" data-price="49.90">1000 stuks</option>
           </select>
 
           <p class="product-current-price">
@@ -43,6 +45,7 @@
           </p>
 
           <p class="price-excl-btw">Prijzen zijn excl. btw</p>
+
         </div>
 
         <details class="product-dropdown">
@@ -69,9 +72,10 @@
               <option value="Verticaal">Verticaal (55 x 85 mm)</option>
             </select>
 
-            <label>Bedrukking</label>
+            <label>Hoe wil je jouw visitekaartjes laten bedrukken?</label>
 
             <div class="product-checkboxes">
+
               <label class="fit-to-size-option">
                 <input type="radio" name="bedrukking" value="Enkelzijdig">
                 <span>Enkelzijdig (1 zijde)</span>
@@ -81,6 +85,7 @@
                 <input type="radio" name="bedrukking" value="Dubbelzijdig">
                 <span>Dubbelzijdig (2 zijden)</span>
               </label>
+
             </div>
 
             <label for="bestand-voorzijde">Voorzijde</label>
@@ -135,6 +140,7 @@
         </details>
 
         <div class="selected-product-info">
+
           <p>Formaat aanpassen:
             <strong id="formaat-status">Niet aangepast</strong>
           </p>
@@ -150,6 +156,7 @@
           <p>Aantal:
             <strong id="aantal-status">100 stuks</strong>
           </p>
+
         </div>
 
         <button
@@ -183,7 +190,9 @@
       const aantalStatus = document.getElementById("aantal-status");
 
       const bedrukkingStatus = document.getElementById("bedrukking-status");
-      const bedrukkingOpties = document.querySelectorAll('input[name="bedrukking"]');
+      const bedrukkingOpties = document.querySelectorAll(
+        'input[name="bedrukking"]'
+      );
 
       const bestandVoorzijde = document.getElementById("bestand-voorzijde");
       const bestandAchterzijde = document.getElementById("bestand-achterzijde");
@@ -243,7 +252,9 @@
       }
 
       function toonVoorbeeld(input, preview, type) {
+
         input.addEventListener("change", function () {
+
           const bestand = input.files[0];
 
           if (previewUrls[type]) {
@@ -262,11 +273,15 @@
           preview.hidden = false;
 
           werkVoorbeeldenBij();
+
         });
       }
 
       function werkBedrukkingBij() {
-        const gekozen = document.querySelector('input[name="bedrukking"]:checked');
+
+        const gekozen = document.querySelector(
+          'input[name="bedrukking"]:checked'
+        );
 
         if (!gekozen) {
           achterzijdeUpload.hidden = true;
@@ -277,8 +292,11 @@
         bedrukkingStatus.textContent = gekozen.value;
 
         if (gekozen.value === "Dubbelzijdig") {
+
           achterzijdeUpload.hidden = false;
+
         } else {
+
           achterzijdeUpload.hidden = true;
 
           bestandAchterzijde.value = "";
@@ -289,6 +307,7 @@
             URL.revokeObjectURL(previewUrls.achterzijde);
             previewUrls.achterzijde = null;
           }
+
         }
       }
 
@@ -340,6 +359,7 @@
 
         winkelwagenMelding.textContent =
           "Je product is gecontroleerd. De winkelwagenfunctie moet nog gekoppeld worden.";
+
       });
 
       werkBedrukkingBij();
