@@ -19,9 +19,7 @@
     <h1>Standaard Visitekaartjes</h1>
 
     <section class="product-detail">
-      <img
-        src="/images/standaard-visitekaart.jpg"
-        alt="Standaard visitekaartjes">
+      <img src="/images/standaard-visitekaart.jpg" alt="Standaard visitekaartjes">
 
       <div class="product-detail-content">
         <h2>Standaard Visitekaartjes</h2>
@@ -37,7 +35,6 @@
 
         <details class="product-dropdown">
           <summary>Aanleverspecificaties</summary>
-
           <div class="product-dropdown-content">
             <p>Formaat: 85 x 55 mm.</p>
             <p>PDF-bestand: 91 x 61 mm inclusief 3 mm afloop.</p>
@@ -51,7 +48,6 @@
           <summary>Bestanden uploaden</summary>
 
           <div class="product-dropdown-content">
-
             <label for="kaartformaat">Kaartoriëntatie</label>
             <select id="kaartformaat">
               <option value="Horizontaal">Horizontaal (85 x 55 mm)</option>
@@ -59,28 +55,14 @@
             </select>
 
             <label for="bestand-voorzijde">Voorzijde</label>
-            <input
-              type="file"
-              id="bestand-voorzijde"
-              accept=".pdf,.jpg,.jpeg,.png">
+            <input type="file" id="bestand-voorzijde" accept=".pdf,.jpg,.jpeg,.png">
 
-            <img
-              id="preview-voorzijde"
-              class="upload-image-preview"
-              alt="Voorzijde voorbeeld"
-              hidden>
+            <img id="preview-voorzijde" class="upload-image-preview" alt="Voorzijde voorbeeld" hidden>
 
             <label for="bestand-achterzijde">Achterzijde</label>
-            <input
-              type="file"
-              id="bestand-achterzijde"
-              accept=".pdf,.jpg,.jpeg,.png">
+            <input type="file" id="bestand-achterzijde" accept=".pdf,.jpg,.jpeg,.png">
 
-            <img
-              id="preview-achterzijde"
-              class="upload-image-preview"
-              alt="Achterzijde voorbeeld"
-              hidden>
+            <img id="preview-achterzijde" class="upload-image-preview" alt="Achterzijde voorbeeld" hidden>
 
             <div class="product-checkboxes">
               <label class="fit-to-size-option">
@@ -93,10 +75,8 @@
                 <span>Ik ga akkoord met de aanleverspecificaties</span>
               </label>
             </div>
-
           </div>
         </details>
-
       </div>
     </section>
   </main>
@@ -105,10 +85,8 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-
       const aanpassen = document.getElementById("fit-to-size");
       const formaatStatus = document.getElementById("formaat-status");
-
       const kaartformaat = document.getElementById("kaartformaat");
       const orientatieStatus = document.getElementById("orientatie-status");
 
@@ -118,16 +96,22 @@
       ];
 
       function werkVoorbeeldenBij() {
-        const verhouding = kaartformaat.value === "Horizontaal"
-          ? "85 / 55"
-          : "55 / 85";
+        const horizontaal = kaartformaat.value === "Horizontaal";
 
         previews.forEach(function (preview) {
           if (!preview.hidden) {
             preview.style.width = "100%";
             preview.style.maxWidth = "420px";
-            preview.style.aspectRatio = aanpassen.checked ? verhouding : "auto";
-            preview.style.objectFit = aanpassen.checked ? "fill" : "contain";
+
+            if (aanpassen.checked) {
+              preview.style.height = horizontaal ? "271.8px" : "420px";
+              preview.style.aspectRatio = horizontaal ? "85 / 55" : "55 / 85";
+              preview.style.objectFit = "fill";
+            } else {
+              preview.style.height = "auto";
+              preview.style.aspectRatio = "auto";
+              preview.style.objectFit = "contain";
+            }
           }
         });
 
@@ -171,7 +155,6 @@
       kaartformaat.addEventListener("change", werkVoorbeeldenBij);
 
       werkVoorbeeldenBij();
-
     });
   </script>
 
