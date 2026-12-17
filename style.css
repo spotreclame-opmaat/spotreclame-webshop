@@ -3,6 +3,7 @@
 ========================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&display=swap');
+
 * {
   box-sizing: border-box;
 }
@@ -15,7 +16,7 @@ body {
 }
 
 body {
-  font-family: "Poppins", sans-serif;
+  font-family: "Barlow", sans-serif;
 }
 
 :root {
@@ -440,7 +441,7 @@ body {
   background: var(--gray);
   color: #222222;
   text-decoration: none;
-  font-family: "Poppins", sans-serif;
+  font-family: "Barlow", sans-serif;
   font-size: 22px;
   font-weight: 500;
   text-align: center;
@@ -489,7 +490,7 @@ body {
   gap: 16px;
   margin: 30px 0 25px;
   color: var(--dark);
-  font-family: "Poppins", sans-serif;
+  font-family: "Barlow", sans-serif;
   font-size: 30px;
   font-weight: 600;
   text-align: center;
@@ -561,114 +562,6 @@ body {
   .product-button:visited {
     min-height: 72px;
     padding: 5px 4px;
-    font-size: 12px;
-  }
-}
-
-/* =========================================
-   VISITEKAARTJES OVERZICHT
-========================================= */
-
-.vk-products {
-  max-width: 1100px;
-  margin: 30px auto;
-  padding: 0 16px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.vk-product {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-}
-
-.vk-product img {
-  width: 100%;
-  height: 260px;
-  padding: 16px;
-  object-fit: contain;
-  background: #ffffff;
-}
-
-.vk-product-content {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.vk-product-content h2 {
-  margin: 0 0 6px;
-  color: var(--dark);
-  font-size: 19px;
-}
-
-.vk-product-content p {
-  margin: 0;
-  color: #666666;
-  font-size: 13px;
-}
-
-.vk-product-content strong {
-  margin-top: 8px;
-  color: #222222;
-  font-size: 18px;
-}
-
-.vk-product-button {
-  display: block;
-  width: 100%;
-  margin-top: 10px;
-  padding: 12px;
-  background: var(--orange);
-  color: #ffffff;
-  text-align: center;
-  text-decoration: none;
-  border-radius: 7px;
-  font-weight: 600;
-}
-
-.vk-product-button:hover {
-  background: var(--orange-dark);
-}
-
-@media (max-width: 600px) {
-  .vk-products {
-    gap: 10px;
-    padding: 0 8px;
-  }
-
-  .vk-product img {
-    height: 140px;
-    padding: 8px;
-  }
-
-  .vk-product-content {
-    padding: 10px;
-    gap: 6px;
-  }
-
-  .vk-product-content h2 {
-    font-size: 14px;
-  }
-
-  .vk-product-content p {
-    font-size: 11px;
-  }
-
-  .vk-product-content strong {
-    font-size: 14px;
-  }
-
-  .vk-product-button {
-    padding: 9px 5px;
     font-size: 12px;
   }
 }
@@ -809,7 +702,7 @@ body {
 
 .price-excl-btw {
   color: #777777;
-  font-family: "Poppins", sans-serif;
+  font-family: "Barlow", sans-serif;
   font-size: 12px;
   font-style: italic;
   font-weight: 400;
@@ -862,7 +755,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #ffffff;
-  font-family: "Poppins", sans-serif;
+  font-family: "Barlow", sans-serif;
   font-size: 14px;
 }
 
@@ -957,7 +850,7 @@ body {
   background: #ffffff;
   border: 1px dashed var(--orange);
   border-radius: 8px;
-  font-family: "Poppins", sans-serif;
+  font-family: "Barlow", sans-serif;
   font-size: 13px;
 }
 
@@ -1017,7 +910,7 @@ body {
   color: #ffffff;
   border: none;
   border-radius: 12px;
-  font-family: "Poppins", sans-serif;
+  font-family: "Barlow", sans-serif;
   font-size: 17px;
   font-weight: 600;
   cursor: pointer;
@@ -1038,7 +931,7 @@ body {
   padding: 35px 20px 0;
   background: var(--dark);
   color: #ffffff;
-  font-family: "Poppins", sans-serif;
+  font-family: "Barlow", sans-serif;
 }
 
 .footer-inner {
@@ -1131,6 +1024,11 @@ body {
     font-size: 11px;
   }
 }
+
+/* =========================================
+   PRODUCT IMAGE COLUMN
+========================================= */
+
 .product-image-column {
   display: flex;
   flex-direction: column;
@@ -1160,6 +1058,7 @@ body {
 .product-image-column .product-spec-box p {
   margin: 5px 0;
 }
+
 @media (max-width: 600px) {
   .product-detail {
     display: flex;
@@ -1174,7 +1073,11 @@ body {
     width: 100%;
   }
 }
-/* Tijdelijke test productindeling */
+
+/* =========================================
+   TIJDELIJKE TEST PRODUCTINDELING
+========================================= */
+
 @media (min-width: 601px) {
   .product-detail {
     display: grid !important;
@@ -1201,64 +1104,12 @@ body {
     flex-direction: column !important;
   }
 }
-/* Hele website - Barlow */
+
+/* =========================================
+   HELE WEBSITE - BARLOW
+========================================= */
+
 body,
 body * {
   font-family: 'Barlow', sans-serif !important;
-}
-/* Visitekaartjes - productkaarten en knoppen uitlijnen */
-
-.vk-products {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 30px;
-}
-
-.vk-product {
-  display: flex;
-  height: 100%;
-}
-
-.vk-product-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-}
-
-.vk-product-content .vk-product-button {
-  margin-top: auto;
-  align-self: flex-start;
-}
-
-/* Mobiel */
-@media (max-width: 600px) {
-  .vk-products {
-    grid-template-columns: 1fr;
-  }
-}
-/* Visitekaartjes - mobiel ook 2 kolommen */
-@media (max-width: 600px) {
-  .vk-products {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 12px;
-  }
-
-  .vk-product {
-    min-width: 0;
-  }
-
-  .vk-product-content {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
-
-  .vk-product-button {
-    margin-top: auto;
-  }
 }
