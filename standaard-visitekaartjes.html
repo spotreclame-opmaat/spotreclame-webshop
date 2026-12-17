@@ -32,6 +32,7 @@
 
         <details class="product-dropdown">
           <summary>Aanleverspecificaties</summary>
+
           <div class="product-dropdown-content">
             <p>Formaat: 85 x 55 mm.</p>
             <p>PDF-bestand: 91 x 61 mm inclusief 3 mm afloop.</p>
@@ -45,6 +46,12 @@
           <summary>Bestanden uploaden</summary>
 
           <div class="product-dropdown-content">
+
+            <label for="kaartformaat">Kaartoriëntatie</label>
+            <select id="kaartformaat">
+              <option value="Horizontaal">Horizontaal (85 x 55 mm)</option>
+              <option value="Verticaal">Verticaal (55 x 85 mm)</option>
+            </select>
 
             <label for="bestand-voorzijde">Voorzijde</label>
             <input
@@ -83,6 +90,19 @@
               </label>
 
             </div>
+
+            <div class="selected-product-info">
+              <p>
+                Formaat aanpassen:
+                <strong id="formaat-status">Niet aangepast</strong>
+              </p>
+
+              <p>
+                Kaartoriëntatie:
+                <strong id="orientatie-status">Horizontaal</strong>
+              </p>
+            </div>
+
           </div>
         </details>
 
@@ -109,13 +129,7 @@
             vorigeUrl = null;
           }
 
-          if (!bestand) {
-            preview.hidden = true;
-            preview.removeAttribute("src");
-            return;
-          }
-
-          if (!bestand.type.startsWith("image/")) {
+          if (!bestand || !bestand.type.startsWith("image/")) {
             preview.hidden = true;
             preview.removeAttribute("src");
             return;
@@ -129,6 +143,22 @@
 
       toonVoorbeeld("bestand-voorzijde", "preview-voorzijde");
       toonVoorbeeld("bestand-achterzijde", "preview-achterzijde");
+
+      const aanpassen = document.getElementById("fit-to-size");
+      const formaatStatus = document.getElementById("formaat-status");
+
+      aanpassen.addEventListener("change", function () {
+        formaatStatus.textContent = aanpassen.checked
+          ? "Aangepast"
+          : "Niet aangepast";
+      });
+
+      const kaartformaat = document.getElementById("kaartformaat");
+      const orientatieStatus = document.getElementById("orientatie-status");
+
+      kaartformaat.addEventListener("change", function () {
+        orientatieStatus.textContent = kaartformaat.value;
+      });
 
     });
   </script>
