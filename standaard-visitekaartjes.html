@@ -229,32 +229,26 @@ document.addEventListener("DOMContentLoaded", function () {
     aantalStatus.textContent = aantal.value + " stuks";
   }
 
-  function werkVoorbeeldenBij() {
-    const horizontaal = kaartformaat.value === "Horizontaal";
+function werkVoorbeeldenBij() {
+  const horizontaal = kaartformaat.value === "Horizontaal";
 
-    previews.forEach(function (preview) {
-      if (!preview.hidden) {
-        preview.style.width = "100%";
-        preview.style.maxWidth = "420px";
+  previews.forEach(function (preview) {
+    if (!preview.hidden) {
+      preview.style.display = "block";
+      preview.style.width = "100%";
+      preview.style.maxWidth = horizontaal ? "420px" : "271.8px";
+      preview.style.height = "auto";
+      preview.style.aspectRatio = horizontaal ? "85 / 55" : "55 / 85";
+      preview.style.objectFit = "contain";
+    }
+  });
 
-        if (aanpassen.checked) {
-          preview.style.height = horizontaal ? "271.8px" : "420px";
-          preview.style.aspectRatio = horizontaal ? "85 / 55" : "55 / 85";
-          preview.style.objectFit = "fill";
-        } else {
-          preview.style.height = "auto";
-          preview.style.aspectRatio = "auto";
-          preview.style.objectFit = "contain";
-        }
-      }
-    });
+  formaatStatus.textContent = aanpassen.checked
+    ? "Aangepast"
+    : "Niet aangepast";
 
-    formaatStatus.textContent = aanpassen.checked
-      ? "Aangepast"
-      : "Niet aangepast";
-
-    orientatieStatus.textContent = kaartformaat.value;
-  }
+  orientatieStatus.textContent = kaartformaat.value;
+}
 
   function toonVoorbeeld(input, preview, type) {
     input.addEventListener("change", function () {
