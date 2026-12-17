@@ -1127,23 +1127,22 @@ body * {
 /* PC - zoekbalk exact in het midden */
 @media (min-width: 769px) {
   .header-tools-row {
-    display: grid;
-    grid-template-columns: 1fr minmax(300px, 650px) 1fr;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 12px;
-  }
-
-  .menu-button {
-    justify-self: start;
   }
 
   .header-search {
-    width: 100%;
-    max-width: 650px;
-    justify-self: center;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 650px;
+    max-width: calc(100% - 220px);
+    flex: none;
   }
 
   .header-icons {
-    justify-self: end;
+    margin-left: auto;
   }
 }
