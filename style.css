@@ -1215,3 +1215,16 @@ p, a, label, span,
 nav, li {
   font-family: 'Poppins', sans-serif !important;
 }
+/* Hele website: 80% condensed */
+body,
+body * {
+  font-stretch: condensed;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+body * {
+  transform-origin: left center;
+}
