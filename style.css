@@ -1129,3 +1129,17 @@ body {
 .product-image-column .product-spec-box p {
   margin: 5px 0;
 }
+@media (max-width: 600px) {
+  .product-detail {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-image-column {
+    width: 100%;
+  }
+
+  .product-detail-content {
+    width: 100%;
+  }
+}
