@@ -1698,3 +1698,44 @@ label[for="bestand-voorzijde"] {
   margin: 16px 0 28px;
   border-radius: 8px;
 }
+/* Uploadkaarten voor visitekaartjes */
+
+.upload-card {
+  display: block;
+  width: 100%;
+  margin: 28px 0;
+  padding: 22px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.upload-card label {
+  display: block;
+  margin: 0 0 18px !important;
+  color: #9a3412;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.upload-card input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: #fff;
+  border: 1px dashed #f97316;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 13px;
+}
+
+.upload-card .upload-image-preview {
+  margin-top: 20px;
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+#achterzijde-upload[hidden] {
+  display: none !important;
+}
