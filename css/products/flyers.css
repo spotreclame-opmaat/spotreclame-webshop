@@ -1,1 +1,287 @@
+/* Flyers bestelpagina */
 
+.flyers-page {
+  padding-bottom: 40px;
+}
+
+.flyers-intro {
+  text-align: center;
+  color: #555;
+  margin: 0 auto 20px;
+  max-width: 700px;
+}
+
+.flyers-product-detail {
+  align-items: start;
+}
+
+.flyers-product-detail .product-image-column > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 430px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.flyers-order-content {
+  gap: 16px;
+}
+
+.flyers-order-content h2 {
+  margin: 0 0 4px;
+  color: #292929;
+  font-size: 24px;
+}
+
+.flyers-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.flyers-field > label,
+.flyers-label {
+  display: block;
+  font-weight: 600;
+  color: #292929;
+}
+
+.flyers-field select,
+.flyers-field input[type="file"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #fff;
+  color: #292929;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.flyers-field select:focus,
+.flyers-field input:focus {
+  outline: 2px solid #f97316;
+  outline-offset: 1px;
+}
+
+.flyers-field select:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}
+
+.flyers-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.flyers-radio-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.flyers-radio-group input,
+.flyers-checkbox-field input {
+  accent-color: #f97316;
+}
+
+.flyers-field small,
+.flyers-checkbox-field small {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.flyer-upload-preview {
+  display: none;
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.flyers-checkbox-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.flyers-checkbox-field label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #292929;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.flyers-checkbox-field input {
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.flyers-price-box {
+  padding: 16px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 9px;
+}
+
+.flyers-price-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  color: #444;
+}
+
+.flyers-price-line strong {
+  color: #292929;
+  white-space: nowrap;
+}
+
+.flyers-total-line {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #fdba74;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.flyers-total-line strong {
+  color: #ea580c;
+  font-size: 20px;
+}
+
+.flyers-price-box > small {
+  display: block;
+  margin-top: 10px;
+  color: #666;
+}
+
+.flyers-order-summary {
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.flyers-order-summary h3 {
+  margin: 0 0 8px;
+  color: #292929;
+  font-size: 17px;
+}
+
+.flyers-order-summary p {
+  margin: 0;
+  color: #555;
+  line-height: 1.6;
+}
+
+.flyers-cart-button {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #f97316;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.flyers-cart-button:hover:not(:disabled) {
+  background: #ea580c;
+}
+
+.flyers-cart-button:disabled {
+  background: #bdbdbd;
+  cursor: not-allowed;
+}
+
+.flyers-message {
+  margin: 0;
+  color: #b45309;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.flyers-file-check {
+  padding: 14px;
+  margin: 0;
+  background: #f9fafb;
+  border-radius: 8px;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.flyers-file-check strong {
+  color: #292929;
+}
+
+/* Mobiele weergave */
+
+@media (max-width: 600px) {
+  .flyers-page {
+    padding-bottom: 24px;
+  }
+
+  .flyers-intro {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .flyers-product-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 14px;
+  }
+
+  .flyers-product-detail .product-image-column,
+  .flyers-product-detail .product-detail-content {
+    width: 100%;
+    padding-top: 15px;
+  }
+
+  .flyers-product-detail .product-image-column > img {
+    max-height: 260px;
+  }
+
+  .flyers-order-content h2 {
+    font-size: 21px;
+  }
+
+  .flyers-radio-group {
+    gap: 12px;
+  }
+
+  .flyers-price-line {
+    font-size: 14px;
+  }
+
+  .flyers-total-line {
+    font-size: 15px;
+  }
+
+  .flyers-total-line strong {
+    font-size: 18px;
+  }
+}
