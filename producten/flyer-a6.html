@@ -189,13 +189,13 @@
         </details>
 
         <div class="flyer-choice-group">
-          <strong>Kaartoriëntatie</strong>
+          <strong>Oriëntatie</strong>
 
           <div class="flyer-choice-options">
             <label>
               <input
                 type="radio"
-                name="kaartorientatie"
+                name="orientatie"
                 value="Horizontaal"
                 checked
               >
@@ -205,7 +205,7 @@
             <label>
               <input
                 type="radio"
-                name="kaartorientatie"
+                name="orientatie"
                 value="Verticaal"
               >
               Verticaal
@@ -441,7 +441,7 @@
 
     function getOrientatie() {
       return document.querySelector(
-        'input[name="kaartorientatie"]:checked'
+        'input[name="orientatie"]:checked'
       ).value;
     }
 
@@ -708,7 +708,7 @@
     $("passend-maken").addEventListener("change", werkVoorbeeldenBij);
 
     document.querySelectorAll(
-      'input[name="kaartorientatie"]'
+      'input[name="orientatie"]'
     ).forEach(function (radio) {
       radio.addEventListener("change", werkVoorbeeldenBij);
     });
