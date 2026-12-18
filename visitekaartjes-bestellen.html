@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Visitekaartjes bestellen | SpotReclame</title>
-  <meta name="description" content="Bestel standaard en gelamineerde visitekaartjes bij SpotReclame.">
+  <meta name="description" content="Bestel standaard of gelamineerde visitekaartjes bij SpotReclame.">
 
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/css/products/flyers.css">
@@ -14,44 +14,12 @@
   <script src="/js/footer.js" defer></script>
 
   <style>
-    .vk-file-input {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .vk-file-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 190px;
-      min-height: 52px;
-      padding: 10px 18px;
-      box-sizing: border-box;
-      background: #f97316;
-      color: #fff;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .vk-file-button:hover {
-      background: #ea580c;
-    }
-
     .vk-preview-frame {
       display: none;
       width: 100%;
       max-width: 420px;
       aspect-ratio: 85 / 55;
-      margin: 16px 0 0;
+      margin-top: 15px;
       padding: 8px;
       box-sizing: border-box;
       background: #fff;
@@ -64,64 +32,117 @@
       display: block;
       width: 100%;
       height: 100%;
-      max-width: none;
-      max-height: none;
-      margin: 0;
-      padding: 0;
       object-fit: contain;
     }
 
-    .vk-lamination-field[hidden],
-    .vk-back-field[hidden] {
+    .vk-file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .vk-file-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 190px;
+      min-height: 52px;
+      margin: 8px 0;
+      padding: 10px 18px;
+      box-sizing: border-box;
+      border: 0;
+      border-radius: 6px;
+      background: #f97316;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .vk-file-button:hover {
+      background: #ea580c;
+    }
+
+    .vk-file-status {
+      display: block;
+      margin-top: 5px;
+    }
+
+    .vk-hidden {
       display: none !important;
     }
 
     .vk-price-box {
-      margin-top: 24px;
-      padding: 18px;
+      margin-top: 22px;
+      padding: 16px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
+      border-radius: 8px;
     }
 
     .vk-price-line {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .vk-price-line:last-child {
-      margin-bottom: 0;
+      margin: 8px 0;
     }
 
     .vk-total-line {
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
-      font-size: 1.1rem;
+      font-size: 1.1em;
+      font-weight: 700;
     }
 
-    .vk-order-summary {
-      margin-top: 22px;
-      padding: 16px;
+    .vk-summary {
+      margin-top: 20px;
+      padding: 15px;
       background: #f5f5f5;
       border-radius: 8px;
     }
 
-    .vk-order-summary h3 {
+    .vk-summary h3 {
       margin-top: 0;
     }
 
-    .vk-cart-button {
+    .vk-field {
+      margin-bottom: 18px;
+    }
+
+    .vk-field > label,
+    .vk-field > .vk-label {
       display: block;
+      margin-bottom: 7px;
+      font-weight: 600;
+    }
+
+    .vk-radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .vk-radio-group label,
+    .vk-checkbox-field label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vk-checkbox-field {
+      margin: 14px 0;
+    }
+
+    .vk-cart-button {
       width: 100%;
-      margin-top: 20px;
-      padding: 15px 20px;
-      border: none;
-      border-radius: 8px;
+      min-height: 52px;
+      margin-top: 18px;
+      border: 0;
+      border-radius: 6px;
       background: #f97316;
       color: #fff;
-      font-size: 1rem;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -139,56 +160,23 @@
       margin-top: 12px;
     }
 
-    .vk-file-field small {
-      display: block;
-      margin-top: 8px;
-    }
-
-    .vk-spec-box h3 {
-      margin-top: 0;
-    }
-
-    .vk-spec-box ul {
-      padding-left: 20px;
-    }
-
-    .vk-spec-box li {
-      margin-bottom: 5px;
-    }
-
-    .vk-lamination-field select,
-    .vk-field select {
-      width: 100%;
-    }
-
-    .vk-radio-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .vk-radio-group label {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .vk-checkbox-field {
-      margin-top: 14px;
-    }
-
-    .vk-checkbox-field label {
-      display: flex;
+    .vk-product-detail {
       align-items: flex-start;
-      gap: 9px;
     }
 
-    .vk-checkbox-field input {
-      margin-top: 4px;
+    .vk-product-detail .product-image-column > img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
     }
 
-    .vk-message {
-      color: #292929;
+    @media (min-width: 601px) {
+      .vk-product-detail .product-image-column {
+        position: sticky;
+        top: 20px;
+        align-self: start;
+        height: fit-content;
+      }
     }
   </style>
 </head>
@@ -200,10 +188,10 @@
     <h1>Visitekaartjes bestellen</h1>
 
     <p class="flyers-intro">
-      Stel je visitekaartjes eenvoudig samen en kies het gewenste type en de oplage.
+      Stel je visitekaartjes eenvoudig samen en kies de gewenste uitvoering.
     </p>
 
-    <section class="product-detail flyers-product-detail">
+    <section class="product-detail flyers-product-detail vk-product-detail">
 
       <div class="product-image-column">
         <img
@@ -212,7 +200,7 @@
           alt="Visitekaartjes"
         >
 
-        <div class="product-spec-box vk-spec-box">
+        <div class="product-spec-box">
           <h3>Productspecificaties</h3>
           <ul id="vk-specificaties">
             <li>300 gr gestreken sulfaatkarton</li>
@@ -227,16 +215,15 @@
 
         <h2>Stel je visitekaartjes samen</h2>
 
-        <div class="flyers-field vk-field">
+        <div class="vk-field">
           <label for="vk-type">1. Type visitekaartjes</label>
           <select id="vk-type">
-            <option value="">Kies een type</option>
             <option value="standaard">Standaard visitekaartjes</option>
             <option value="gelamineerd">Gelamineerde visitekaartjes</option>
           </select>
         </div>
 
-        <div class="flyers-field vk-lamination-field" id="vk-laminaat-veld" hidden>
+        <div class="vk-field vk-hidden" id="vk-laminaat-veld">
           <label for="vk-laminaat">2. Laminaat</label>
           <select id="vk-laminaat">
             <option value="Mat">Mat laminaat</option>
@@ -244,14 +231,16 @@
           </select>
         </div>
 
-        <div class="flyers-field vk-field">
+        <div class="vk-field">
           <label for="vk-oplage" id="vk-oplage-label">2. Oplage</label>
-          <select id="vk-oplage" disabled>
-            <option value="">Kies eerst een type</option>
+          <select id="vk-oplage">
+            <option value="100">100 stuks</option>
+            <option value="250">250 stuks</option>
+            <option value="500">500 stuks</option>
           </select>
         </div>
 
-        <div class="flyers-field vk-field">
+        <div class="vk-field">
           <label for="vk-orientatie">3. Kaartoriëntatie</label>
           <select id="vk-orientatie">
             <option value="Horizontaal">Horizontaal (85 x 55 mm)</option>
@@ -259,8 +248,8 @@
           </select>
         </div>
 
-        <div class="flyers-field">
-          <span class="flyers-label">4. Bedrukking</span>
+        <div class="vk-field">
+          <span class="vk-label">4. Bedrukking</span>
           <div class="vk-radio-group">
             <label>
               <input type="radio" name="vk-bedrukking" value="Enkelzijdig">
@@ -273,7 +262,7 @@
           </div>
         </div>
 
-        <div class="flyers-field vk-file-field">
+        <div class="vk-field">
           <label for="vk-bestand-voor">5. Bestand voorkant</label>
 
           <input
@@ -287,14 +276,16 @@
             Bestand kiezen
           </label>
 
-          <small id="vk-voor-status">Nog geen bestand geselecteerd.</small>
+          <small id="vk-voor-status" class="vk-file-status">
+            Nog geen bestand geselecteerd.
+          </small>
 
           <div class="vk-preview-frame" id="vk-voor-frame">
             <img id="vk-voor-preview" alt="Voorbeeld voorkant">
           </div>
         </div>
 
-        <div class="flyers-field vk-file-field vk-back-field" id="vk-achter-veld" hidden>
+        <div class="vk-field vk-hidden" id="vk-achter-veld">
           <label for="vk-bestand-achter">6. Bestand achterkant</label>
 
           <input
@@ -308,7 +299,9 @@
             Bestand kiezen
           </label>
 
-          <small id="vk-achter-status">Nog geen bestand geselecteerd.</small>
+          <small id="vk-achter-status" class="vk-file-status">
+            Nog geen bestand geselecteerd.
+          </small>
 
           <div class="vk-preview-frame" id="vk-achter-frame">
             <img id="vk-achter-preview" alt="Voorbeeld achterkant">
@@ -329,30 +322,39 @@
           </label>
         </div>
 
+        <details class="product-dropdown">
+          <summary>Aanleverspecificaties</summary>
+          <div class="product-dropdown-content">
+            <p>Formaat: 85 x 55 mm.</p>
+            <p>PDF-bestand: 91 x 61 mm inclusief 3 mm afloop.</p>
+            <p>Minimaal 300 DPI.</p>
+            <p>Bestandstype: PDF, JPG of PNG.</p>
+            <p>Kleurmodus: CMYK.</p>
+          </div>
+        </details>
+
         <div class="vk-price-box">
           <div class="vk-price-line">
             <span>Productprijs excl. btw</span>
-            <strong id="vk-prijs-ex">–</strong>
+            <strong id="vk-prijs-ex">€ 15,90</strong>
           </div>
 
           <div class="vk-price-line">
             <span>BTW (21%)</span>
-            <strong id="vk-btw">–</strong>
+            <strong id="vk-btw">€ 3,34</strong>
           </div>
 
           <div class="vk-price-line vk-total-line">
             <span>Totaal incl. btw</span>
-            <strong id="vk-prijs-in">–</strong>
+            <strong id="vk-prijs-in">€ 19,24</strong>
           </div>
 
-          <small>Verzendkosten worden apart berekend.</small>
+          <small>Prijzen zijn excl. btw. Verzendkosten worden apart berekend.</small>
         </div>
 
-        <div class="vk-order-summary">
+        <div class="vk-summary">
           <h3>Je bestelling</h3>
-          <p id="vk-samenvatting">
-            Kies een type visitekaartjes om je bestelling samen te stellen.
-          </p>
+          <p id="vk-samenvatting"></p>
         </div>
 
         <button
@@ -366,12 +368,6 @@
 
         <p id="vk-melding" class="vk-message" role="status"></p>
 
-        <p class="flyers-file-check">
-          <strong>Gratis bestandscontrole</strong><br>
-          Wij controleren je bestand op formaat en eventuele direct zichtbare fouten.
-          Wijzigingen aan teksten, afbeeldingen of het ontwerp zijn niet inbegrepen.
-        </p>
-
       </div>
     </section>
   </main>
@@ -379,7 +375,7 @@
   <div id="footer"></div>
 
   <script>
-    const VK_CATALOG = {
+    const VK_PRijzen = {
       standaard: {
         100: 15.90,
         250: 25.90,
@@ -392,71 +388,45 @@
       }
     };
 
-    const VK_PRODUCTS = {
+    const VK_PRODUCTEN = {
       standaard: {
-        title: "Standaard visitekaartjes",
-        image: "/images/standaard-visitekaart.webp",
-        specs: [
+        titel: "Standaard visitekaartjes",
+        afbeelding: "/images/standaard-visitekaart.webp",
+        specificaties: [
           "300 gr gestreken sulfaatkarton",
           "85 x 55 mm",
           "Full-color bedrukking",
           "Productietijd: 2 werkdagen"
-        ],
-        fileSpecs: [
-          "Formaat: 85 x 55 mm.",
-          "PDF-bestand: 91 x 61 mm inclusief 3 mm afloop.",
-          "Minimaal 300 DPI.",
-          "Bestandstype: PDF, JPG of PNG.",
-          "Kleurmodus: CMYK."
         ]
       },
       gelamineerd: {
-        title: "Gelamineerde visitekaartjes",
-        image: "/images/gelamineerdevisitekaartje.webp",
-        specs: [
+        titel: "Gelamineerde visitekaartjes",
+        afbeelding: "/images/gelamineerdevisitekaartje.webp",
+        specificaties: [
           "400 gr papier",
           "85 x 55 mm",
           "Dubbelzijdig full-color",
           "Mat of glans laminaat",
           "Productietijd: 5-6 werkdagen"
-        ],
-        fileSpecs: [
-          "Formaat: 85 x 55 mm.",
-          "PDF-bestand: 91 x 61 mm inclusief 3 mm afloop.",
-          "Minimaal 300 DPI.",
-          "Bestandstype: PDF, JPG of PNG.",
-          "Kleurmodus: CMYK."
         ]
       }
     };
 
-    const typeSelect = document.getElementById("vk-type");
-    const laminaatVeld = document.getElementById("vk-laminaat-veld");
-    const laminaatSelect = document.getElementById("vk-laminaat");
-    const oplageSelect = document.getElementById("vk-oplage");
-    const orientatieSelect = document.getElementById("vk-orientatie");
-    const afbeelding = document.getElementById("vk-hoofdafbeelding");
-    const specificaties = document.getElementById("vk-specificaties");
-    const achterkantVeld = document.getElementById("vk-achter-veld");
-    const passendMaken = document.getElementById("vk-passend-maken");
-    const akkoord = document.getElementById("vk-akkoord");
-    const melding = document.getElementById("vk-melding");
-    const winkelwagenKnop = document.getElementById("vk-winkelwagen-knop");
+    const vkType = document.getElementById("vk-type");
+    const vkLaminaat = document.getElementById("vk-laminaat");
+    const vkLaminaatVeld = document.getElementById("vk-laminaat-veld");
+    const vkOplage = document.getElementById("vk-oplage");
+    const vkOrientatie = document.getElementById("vk-orientatie");
+    const vkBestandVoor = document.getElementById("vk-bestand-voor");
+    const vkBestandAchter = document.getElementById("vk-bestand-achter");
+    const vkAchterVeld = document.getElementById("vk-achter-veld");
+    const vkPassendMaken = document.getElementById("vk-passend-maken");
+    const vkAkkoord = document.getElementById("vk-akkoord");
+    const vkKnop = document.getElementById("vk-winkelwagen-knop");
+    const vkMelding = document.getElementById("vk-melding");
 
-    const bestandVoor = document.getElementById("vk-bestand-voor");
-    const bestandAchter = document.getElementById("vk-bestand-achter");
-
-    const previewVoor = document.getElementById("vk-voor-preview");
-    const previewAchter = document.getElementById("vk-achter-preview");
-
-    let voorBestandUrl = "";
-    let achterBestandUrl = "";
-    let voorUploadBezig = false;
-    let achterUploadBezig = false;
-    let voorBestandNaam = "";
-    let achterBestandNaam = "";
-    let previewVoorUrl = "";
-    let previewAchterUrl = "";
+    let vkVoorUrl = "";
+    let vkAchterUrl = "";
 
     function vkEuro(bedrag) {
       return new Intl.NumberFormat("nl-NL", {
@@ -465,379 +435,237 @@
       }).format(bedrag);
     }
 
-    function gekozenBedrukking() {
+    function vkGekozenBedrukking() {
       const keuze = document.querySelector(
         'input[name="vk-bedrukking"]:checked'
       );
       return keuze ? keuze.value : "";
     }
 
-    function gekozenPrijs() {
-      const type = typeSelect.value;
-      const oplage = oplageSelect.value;
+    function vkWerkProductBij() {
+      const type = vkType.value;
+      const product = VK_PRODUCTEN[type];
 
-      if (!type || !oplage || !VK_CATALOG[type]) {
-        return null;
-      }
+      document.getElementById("vk-hoofdafbeelding").src =
+        product.afbeelding;
 
-      return VK_CATALOG[type][oplage] ?? null;
-    }
+      document.getElementById("vk-hoofdafbeelding").alt =
+        product.titel;
 
-    function werkProductBij() {
-      const type = typeSelect.value;
-      const product = VK_PRODUCTS[type];
+      const lijst = document.getElementById("vk-specificaties");
+      lijst.innerHTML = "";
 
-      laminaatVeld.hidden = type !== "gelamineerd";
-
-      if (!product) {
-        afbeelding.src = "/images/standaard-visitekaart.webp";
-        afbeelding.alt = "Visitekaartjes";
-        specificaties.innerHTML = "";
-        return;
-      }
-
-      afbeelding.src = product.image;
-      afbeelding.alt = product.title;
-
-      specificaties.innerHTML = "";
-
-      product.specs.forEach(function (regel) {
+      product.specificaties.forEach(function (specificatie) {
         const li = document.createElement("li");
-        li.textContent = regel;
-        specificaties.appendChild(li);
+        li.textContent = specificatie;
+        lijst.appendChild(li);
       });
+
+      vkLaminaatVeld.classList.toggle(
+        "vk-hidden",
+        type !== "gelamineerd"
+      );
 
       document.getElementById("vk-oplage-label").textContent =
         type === "gelamineerd" ? "3. Oplage" : "2. Oplage";
 
-      werkOplagesBij();
-      werkSamenvattingBij();
+      vkWerkPrijsBij();
+      vkWerkSamenvattingBij();
+      vkControleerBestelling();
     }
 
-    function werkOplagesBij() {
-      const type = typeSelect.value;
-      oplageSelect.innerHTML = "";
+    function vkWerkPrijsBij() {
+      const type = vkType.value;
+      const oplage = Number(vkOplage.value);
+      const prijs = VK_PRijzen[type][oplage];
+      const btw = prijs * 0.21;
+      const totaal = prijs + btw;
 
-      if (!type || !VK_CATALOG[type]) {
-        oplageSelect.disabled = true;
+      document.getElementById("vk-prijs-ex").textContent =
+        vkEuro(prijs);
 
-        const optie = document.createElement("option");
-        optie.value = "";
-        optie.textContent = "Kies eerst een type";
-        oplageSelect.appendChild(optie);
+      document.getElementById("vk-btw").textContent =
+        vkEuro(btw);
 
-        werkPrijsBij();
-        return;
+      document.getElementById("vk-prijs-in").textContent =
+        vkEuro(totaal);
+
+      vkWerkSamenvattingBij();
+    }
+
+    function vkWerkSamenvattingBij() {
+      const type = vkType.value;
+      const product = VK_PRODUCTEN[type];
+      const bedrukking = vkGekozenBedrukking();
+      const orientatie = vkOrientatie.value;
+      const oplage = vkOplage.value;
+
+      let tekst =
+        product.titel +
+        " · " +
+        oplage +
+        " stuks · " +
+        orientatie;
+
+      if (type === "gelamineerd") {
+        tekst += " · " + vkLaminaat.value + " laminaat";
       }
 
-      oplageSelect.disabled = false;
+      tekst += " · " + (bedrukking || "Bedrukking nog niet gekozen");
 
-      const placeholder = document.createElement("option");
-      placeholder.value = "";
-      placeholder.textContent = "Kies een oplage";
-      oplageSelect.appendChild(placeholder);
-
-      Object.keys(VK_CATALOG[type]).forEach(function (aantal) {
-        const optie = document.createElement("option");
-        optie.value = aantal;
-        optie.textContent = `${aantal} stuks`;
-        oplageSelect.appendChild(optie);
-      });
-
-      werkPrijsBij();
-    }
-
-    function werkPrijsBij() {
-      const prijs = gekozenPrijs();
-
-      if (prijs === null) {
-        document.getElementById("vk-prijs-ex").textContent = "–";
-        document.getElementById("vk-btw").textContent = "–";
-        document.getElementById("vk-prijs-in").textContent = "–";
-      } else {
-        const btw = prijs * 0.21;
-        const totaal = prijs + btw;
-
-        document.getElementById("vk-prijs-ex").textContent = vkEuro(prijs);
-        document.getElementById("vk-btw").textContent = vkEuro(btw);
-        document.getElementById("vk-prijs-in").textContent = vkEuro(totaal);
+      if (vkPassendMaken.checked) {
+        tekst += " · Aangepast aan formaat";
       }
 
-      werkSamenvattingBij();
-      controleerBestelling();
+      document.getElementById("vk-samenvatting").textContent = tekst;
     }
 
-    function werkBedrukkingBij() {
-      const dubbelzijdig = gekozenBedrukking() === "Dubbelzijdig";
-
-      achterkantVeld.hidden = !dubbelzijdig;
-
-      if (!dubbelzijdig) {
-        bestandAchter.value = "";
-        achterBestandUrl = "";
-        achterBestandNaam = "";
-
-        document.getElementById("vk-achter-status").textContent =
-          "Nog geen bestand geselecteerd.";
-
-        document.getElementById("vk-achter-frame").style.display = "none";
-        previewAchter.removeAttribute("src");
-
-        if (previewAchterUrl) {
-          URL.revokeObjectURL(previewAchterUrl);
-          previewAchterUrl = "";
-        }
-      }
-
-      werkSamenvattingBij();
-      controleerBestelling();
-    }
-
-    function werkPreviewBij() {
-      const horizontaal = orientatieSelect.value === "Horizontaal";
-
-      [
-        {
-          preview: previewVoor,
-          frame: document.getElementById("vk-voor-frame")
-        },
-        {
-          preview: previewAchter,
-          frame: document.getElementById("vk-achter-frame")
-        }
-      ].forEach(function (item) {
-        if (item.preview.src && item.frame.style.display !== "none") {
-          item.frame.style.aspectRatio = horizontaal ? "85 / 55" : "55 / 85";
-          item.frame.style.maxWidth = horizontaal ? "420px" : "271.8px";
-
-          item.preview.style.objectFit =
-            passendMaken.checked ? "fill" : "contain";
-        }
-      });
-    }
-
-    function toonPreview(file, preview, frame, type) {
-      if (type === "voor") {
-        if (previewVoorUrl) {
-          URL.revokeObjectURL(previewVoorUrl);
-          previewVoorUrl = "";
-        }
-      } else {
-        if (previewAchterUrl) {
-          URL.revokeObjectURL(previewAchterUrl);
-          previewAchterUrl = "";
-        }
-      }
-
-      if (!file || !file.type.startsWith("image/")) {
+    function vkWerkVoorbeeld(frame, preview, bestand) {
+      if (!bestand || !bestand.type.startsWith("image/")) {
         frame.style.display = "none";
         preview.removeAttribute("src");
         return;
       }
 
-      const url = URL.createObjectURL(file);
-
-      if (type === "voor") {
-        previewVoorUrl = url;
-      } else {
-        previewAchterUrl = url;
-      }
-
+      const url = URL.createObjectURL(bestand);
       preview.src = url;
       frame.style.display = "block";
 
-      werkPreviewBij();
+      const horizontaal = vkOrientatie.value === "Horizontaal";
+
+      frame.style.aspectRatio = horizontaal ? "85 / 55" : "55 / 85";
+      frame.style.maxWidth = horizontaal ? "420px" : "271.8px";
+
+      preview.style.objectFit = vkPassendMaken.checked
+        ? "fill"
+        : "contain";
+
+      preview.onload = function () {
+        URL.revokeObjectURL(url);
+      };
     }
 
-    async function uploadBestand(file, statusElement, preview, frame) {
-      const formData = new FormData();
-      formData.append("file", file);
-
-      statusElement.textContent = "Bestand wordt geüpload...";
-
-      toonPreview(
-        file,
-        preview,
-        frame,
-        preview === previewVoor ? "voor" : "achter"
+    function vkWerkAlleVoorbeeldenBij() {
+      vkWerkVoorbeeld(
+        document.getElementById("vk-voor-frame"),
+        document.getElementById("vk-voor-preview"),
+        vkBestandVoor.files[0]
       );
 
-      try {
-        const response = await fetch("/api/upload", {
-          method: "POST",
-          body: formData
-        });
-
-        if (!response.ok) {
-          throw new Error("Upload mislukt");
-        }
-
-        const data = await response.json();
-        const url = data.url || data.fileUrl || data.secure_url;
-
-        if (!url) {
-          throw new Error("Geen bestandslink ontvangen");
-        }
-
-        statusElement.textContent = `Geüpload: ${file.name}`;
-        return url;
-
-      } catch (error) {
-        statusElement.textContent =
-          `${file.name} geselecteerd. Upload is nog niet beschikbaar.`;
-        return "";
-      }
-    }
-
-    function werkSamenvattingBij() {
-      const type = typeSelect.value;
-      const oplage = oplageSelect.value;
-      const orientatie = orientatieSelect.value;
-      const bedrukking = gekozenBedrukking();
-
-      const samenvatting = document.getElementById("vk-samenvatting");
-
-      if (!type) {
-        samenvatting.textContent =
-          "Kies een type visitekaartjes om je bestelling samen te stellen.";
-        return;
-      }
-
-      const product = VK_PRODUCTS[type];
-
-      let tekst = product.title;
-
-      if (type === "gelamineerd") {
-        tekst += ` · ${laminaatSelect.value} laminaat`;
-      }
-
-      tekst +=
-        ` · ${oplage ? oplage + " stuks" : "oplage nog niet gekozen"}` +
-        ` · ${orientatie}` +
-        ` · ${bedrukking || "bedrukking nog niet gekozen"}`;
-
-      if (passendMaken.checked) {
-        tekst += " · Aangepast aan formaat";
-      }
-
-      samenvatting.textContent = tekst;
-    }
-
-    function controleerBestelling() {
-      const prijs = gekozenPrijs();
-      const voorBestand = bestandVoor.files[0];
-      const dubbelzijdig = gekozenBedrukking() === "Dubbelzijdig";
-      const achterBestand = bestandAchter.files[0];
-
-      winkelwagenKnop.disabled = !(
-        typeSelect.value &&
-        prijs !== null &&
-        voorBestand &&
-        voorBestandUrl &&
-        (!dubbelzijdig || (achterBestand && achterBestandUrl)) &&
-        akkoord.checked &&
-        gekozenBedrukking() &&
-        !voorUploadBezig &&
-        !achterUploadBezig
-      );
-    }
-
-    bestandVoor.addEventListener("change", async function () {
-      const file = this.files[0];
-
-      voorBestandUrl = "";
-      voorBestandNaam = file ? file.name : "";
-
-      if (!file) {
-        document.getElementById("vk-voor-status").textContent =
-          "Nog geen bestand geselecteerd.";
-        document.getElementById("vk-voor-frame").style.display = "none";
-        controleerBestelling();
-        return;
-      }
-
-      voorUploadBezig = true;
-      controleerBestelling();
-
-      voorBestandUrl = await uploadBestand(
-        file,
-        document.getElementById("vk-voor-status"),
-        previewVoor,
-        document.getElementById("vk-voor-frame")
+      vkWerkVoorbeeld(
+        document.getElementById("vk-achter-frame"),
+        document.getElementById("vk-achter-preview"),
+        vkBestandAchter.files[0]
       );
 
-      voorUploadBezig = false;
-      controleerBestelling();
-    });
+      vkWerkSamenvattingBij();
+    }
 
-    bestandAchter.addEventListener("change", async function () {
-      const file = this.files[0];
+    function vkWerkBedrukkingBij() {
+      const dubbelzijdig =
+        vkGekozenBedrukking() === "Dubbelzijdig";
 
-      achterBestandUrl = "";
-      achterBestandNaam = file ? file.name : "";
+      vkAchterVeld.classList.toggle(
+        "vk-hidden",
+        !dubbelzijdig
+      );
 
-      if (!file) {
+      if (!dubbelzijdig) {
+        vkBestandAchter.value = "";
+        vkAchterUrl = "";
+
         document.getElementById("vk-achter-status").textContent =
           "Nog geen bestand geselecteerd.";
-        document.getElementById("vk-achter-frame").style.display = "none";
-        controleerBestelling();
-        return;
+
+        document.getElementById("vk-achter-frame").style.display =
+          "none";
+
+        document.getElementById("vk-achter-preview").removeAttribute("src");
       }
 
-      achterUploadBezig = true;
-      controleerBestelling();
+      vkWerkSamenvattingBij();
+      vkControleerBestelling();
+    }
 
-      achterBestandUrl = await uploadBestand(
-        file,
-        document.getElementById("vk-achter-status"),
-        previewAchter,
-        document.getElementById("vk-achter-frame")
+    function vkControleerBestelling() {
+      const bedrukking = vkGekozenBedrukking();
+      const dubbelzijdig = bedrukking === "Dubbelzijdig";
+
+      vkKnop.disabled = !(
+        vkBestandVoor.files.length > 0 &&
+        (!dubbelzijdig || vkBestandAchter.files.length > 0) &&
+        bedrukking &&
+        vkAkkoord.checked
       );
+    }
 
-      achterUploadBezig = false;
-      controleerBestelling();
+    vkBestandVoor.addEventListener("change", function () {
+      const bestand = this.files[0];
+
+      vkVoorUrl = "";
+
+      document.getElementById("vk-voor-status").textContent =
+        bestand
+          ? bestand.name + " geselecteerd."
+          : "Nog geen bestand geselecteerd.";
+
+      vkWerkAlleVoorbeeldenBij();
+      vkControleerBestelling();
     });
 
-    typeSelect.addEventListener("change", function () {
-      werkProductBij();
-      melding.textContent = "";
+    vkBestandAchter.addEventListener("change", function () {
+      const bestand = this.files[0];
+
+      vkAchterUrl = "";
+
+      document.getElementById("vk-achter-status").textContent =
+        bestand
+          ? bestand.name + " geselecteerd."
+          : "Nog geen bestand geselecteerd.";
+
+      vkWerkAlleVoorbeeldenBij();
+      vkControleerBestelling();
     });
 
-    laminaatSelect.addEventListener("change", werkSamenvattingBij);
-    oplageSelect.addEventListener("change", werkPrijsBij);
-    orientatieSelect.addEventListener("change", function () {
-      werkPreviewBij();
-      werkSamenvattingBij();
-    });
+    vkType.addEventListener("change", vkWerkProductBij);
+    vkOplage.addEventListener("change", vkWerkPrijsBij);
+    vkLaminaat.addEventListener("change", vkWerkSamenvattingBij);
 
-    document.querySelectorAll('input[name="vk-bedrukking"]').forEach(function (input) {
-      input.addEventListener("change", werkBedrukkingBij);
-    });
+    vkOrientatie.addEventListener("change", vkWerkAlleVoorbeeldenBij);
+    vkPassendMaken.addEventListener("change", vkWerkAlleVoorbeeldenBij);
 
-    passendMaken.addEventListener("change", function () {
-      werkPreviewBij();
-      werkSamenvattingBij();
-    });
+    document.querySelectorAll('input[name="vk-bedrukking"]').forEach(
+      function (input) {
+        input.addEventListener("change", vkWerkBedrukkingBij);
+      }
+    );
 
-    akkoord.addEventListener("change", controleerBestelling);
+    vkAkkoord.addEventListener("change", vkControleerBestelling);
 
-    winkelwagenKnop.addEventListener("click", function () {
-      const type = typeSelect.value;
-      const prijs = gekozenPrijs();
-      const oplage = Number(oplageSelect.value);
-      const orientatie = orientatieSelect.value;
-      const bedrukking = gekozenBedrukking();
-      const laminaat = type === "gelamineerd" ? laminaatSelect.value : "";
+    vkKnop.addEventListener("click", function () {
+      const type = vkType.value;
+      const productInfo = VK_PRODUCTEN[type];
+      const oplage = Number(vkOplage.value);
+      const prijs = VK_PRijzen[type][oplage];
+      const bedrukking = vkGekozenBedrukking();
+      const orientatie = vkOrientatie.value;
+      const dubbelzijdig = bedrukking === "Dubbelzijdig";
 
-      if (!prijs || !voorBestandUrl) {
-        melding.textContent =
-          "Je bestanden moeten eerst succesvol worden geüpload voordat je kunt bestellen.";
+      if (!vkBestandVoor.files.length) {
+        vkMelding.textContent =
+          "Upload eerst een bestand voor de voorzijde.";
         return;
       }
 
-      if (bedrukking === "Dubbelzijdig" && !achterBestandUrl) {
-        melding.textContent =
-          "Upload ook het bestand voor de achterkant.";
+      if (dubbelzijdig && !vkBestandAchter.files.length) {
+        vkMelding.textContent =
+          "Upload ook een bestand voor de achterzijde.";
+        return;
+      }
+
+      if (!vkAkkoord.checked) {
+        vkMelding.textContent =
+          "Ga akkoord met de aanleverspecificaties.";
         return;
       }
 
@@ -845,53 +673,62 @@
         typeof addToCart !== "function" ||
         typeof openCartModal !== "function"
       ) {
-        melding.textContent =
+        vkMelding.textContent =
           "De winkelwagen is op dit moment niet beschikbaar.";
         return;
       }
 
-      const product = VK_PRODUCTS[type];
+      const details = [
+        oplage + " stuks",
+        orientatie,
+        bedrukking
+      ];
 
-      let details = `${oplage} stuks · ${orientatie} · ${bedrukking}`;
-
-      if (laminaat) {
-        details += ` · ${laminaat} laminaat`;
+      if (type === "gelamineerd") {
+        details.push(vkLaminaat.value + " laminaat");
       }
 
-      if (passendMaken.checked) {
-        details += " · Aangepast aan formaat";
+      if (vkPassendMaken.checked) {
+        details.push("Aangepast aan formaat");
       }
 
-      addToCart({
+      const product = {
         type: "visitekaartjes",
-        variantKey: type + (laminaat ? "_" + laminaat.toLowerCase() : ""),
-        title: product.title,
+        variantKey: type,
+        title: productInfo.titel,
         aantal: 1,
         oplage: oplage,
         productTotalEx: prijs,
-        details: details,
+        details: details.join(" · "),
         fileUrl: JSON.stringify({
-          voorkant: voorBestandUrl,
-          achterkant: bedrukking === "Dubbelzijdig" ? achterBestandUrl : "",
-          voorkantNaam: voorBestandNaam,
-          achterkantNaam: achterBestandNaam,
-          passendMaken: passendMaken.checked,
-          productType: type,
-          laminaat: laminaat,
+          voorkant: vkVoorUrl,
+          achterkant: vkAchterUrl,
+          voorkantNaam: vkBestandVoor.files[0].name,
+          achterkantNaam: dubbelzijdig
+            ? vkBestandAchter.files[0].name
+            : "",
+          passendMaken: vkPassendMaken.checked,
+          formaat: "85 x 55 mm",
           orientatie: orientatie,
           bedrukking: bedrukking,
-          formaat: orientatie === "Horizontaal" ? "85 x 55 mm" : "55 x 85 mm",
+          laminaat: type === "gelamineerd"
+            ? vkLaminaat.value
+            : "",
           afloop: "3 mm rondom"
         })
-      });
+      };
 
+      addToCart(product);
       openCartModal();
+
+      vkMelding.textContent =
+        "Je visitekaartjes zijn toegevoegd aan de winkelwagen.";
     });
 
-    werkProductBij();
-    werkBedrukkingBij();
-    werkPrijsBij();
-    controleerBestelling();
+    vkWerkProductBij();
+    vkWerkBedrukkingBij();
+    vkWerkAlleVoorbeeldenBij();
+    vkControleerBestelling();
   </script>
 
 </body>
