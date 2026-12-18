@@ -96,8 +96,3 @@
     .upload-card[hidden] {
       display: none !important;
     }
-.product-image-column {
-  position: sticky;
-  top: 100px;
-  align-self: start;
-}
