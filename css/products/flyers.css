@@ -289,3 +289,41 @@
 #flyer-achterkant-veld[hidden] {
   display: none !important;
 }
+.flyer-preview-frame {
+  position: relative;
+  width: 100%;
+  display: none;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.flyer-preview-frame:has(.flyer-upload-preview[style*="display: block"]) {
+  display: block;
+}
+
+.flyer-preview-frame .flyer-upload-preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: none;
+  box-sizing: border-box;
+}
+
+.flyer-preview-frame::after {
+  content: "";
+  position: absolute;
+  top: var(--bleed-y);
+  right: var(--bleed-x);
+  bottom: var(--bleed-y);
+  left: var(--bleed-x);
+  border: 2px dotted red;
+  pointer-events: none;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+#flyer-achterkant-veld[hidden] {
+  display: none !important;
+}
