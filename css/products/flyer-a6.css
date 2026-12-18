@@ -1,4 +1,3 @@
-<style>
     .upload-preview-frame {
       display: block;
       width: 100%;
@@ -97,4 +96,8 @@
     .upload-card[hidden] {
       display: none !important;
     }
-  </style>
+.product-image-column {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+}
