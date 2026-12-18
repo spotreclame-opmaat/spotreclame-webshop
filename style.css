@@ -1169,3 +1169,40 @@ body * {
   padding-right: 45px;
   cursor: pointer;
 }
+/* HERSTEL PRODUCTKAARTEN */
+.vk-products {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  max-width: 1100px !important;
+  margin: 30px auto !important;
+  padding: 0 16px !important;
+  gap: 30px !important;
+}
+
+.vk-product {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  min-height: 220px !important;
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06) !important;
+}
+
+.vk-product-content {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 600px) {
+  .vk-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    padding: 0 8px !important;
+  }
+}
