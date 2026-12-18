@@ -148,8 +148,24 @@
         display: block;
       }
 
-      .product-image-column {
-        margin-bottom: 20px;
+.product-image-column {
+  position: sticky;
+  top: 110px;
+  align-self: start;
+  height: fit-content;
+}
+
+.product-image-column img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .product-image-column {
+    position: static;
+  }
+}
       }
     }
   </style>
