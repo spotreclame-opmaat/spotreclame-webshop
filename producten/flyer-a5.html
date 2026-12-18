@@ -3,392 +3,712 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A5 Flyer bestellen | Spot Reclame</title>
-  <meta name="description" content="Bestel A5 flyers full color bij Spot Reclame. Kies voor normale of spoedlevering.">
+  <title>A5 Flyers drukken | Spot Reclame</title>
+  <meta name="description" content="A5 flyers drukken in full-color. Kies normaal of spoed, selecteer je oplage en upload je bestanden.">
 
   <link rel="stylesheet" href="/style.css">
+  <script src="/js/header.js" defer></script>
+  <script src="/js/footer.js" defer></script>
 
   <style>
-    .flyer-product-page {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 40px 20px 60px;
-      color: #292929;
-    }
-
-    .flyer-product-title {
-      margin-bottom: 30px;
+    .category-page > h1 {
       text-align: center;
     }
 
-    .flyer-product-title h1 {
-      margin: 0 0 8px;
-      font-size: 30px;
-    }
-
-    .flyer-product-title p {
-      margin: 0;
-      color: #777;
-    }
-
-    .flyer-product-layout {
+    .product-detail {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 40px;
+      gap: 35px;
       align-items: start;
+      max-width: 1200px;
+      margin: 30px auto 60px;
+      padding: 0 15px;
+      box-sizing: border-box;
     }
 
-    .flyer-image-box {
-      padding: 15px;
-      background: #fff;
-      border: 1px solid #e5e5e5;
-      border-radius: 12px;
+    .product-image-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
     }
 
-    .flyer-main-image {
+    .product-image-column > img {
       display: block;
       width: 100%;
-      max-height: 480px;
+      max-height: 420px;
       object-fit: contain;
-      border-radius: 8px;
+      position: static !important;
+      top: auto !important;
+      border-radius: 10px;
     }
 
-    .flyer-image-caption {
-      margin: 12px 0 0;
-      color: #777;
-      text-align: center;
-      font-size: 13px;
+    .product-spec-box {
+      border: 2px solid #f97316;
+      border-radius: 10px;
+      padding: 20px;
+      background: #fffaf5;
+      box-sizing: border-box;
     }
 
-    .flyer-order-box {
-      padding: 25px;
-      background: #fff;
-      border: 1px solid #e5e5e5;
-      border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    .product-spec-box h2 {
+      font-size: 19px;
+      margin: 0 0 12px;
     }
 
-    .flyer-order-box h2 {
-      margin: 0 0 8px;
-      font-size: 23px;
-    }
-
-    .flyer-subtitle {
-      margin: 0 0 22px;
-      color: #777;
+    .product-spec-box p {
+      margin: 7px 0;
       font-size: 14px;
     }
 
-    .flyer-option-label {
+    .product-detail-content {
+      min-width: 0;
+    }
+
+    .product-option-group {
+      margin-bottom: 20px;
+    }
+
+    .product-option-group label,
+    .upload-title {
       display: block;
-      margin: 18px 0 9px;
-      font-weight: 700;
+      font-weight: 600;
+      margin-bottom: 8px;
     }
 
-    .flyer-delivery-options {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .flyer-delivery-option {
-      padding: 15px 10px;
-      background: #fff;
-      border: 2px solid #ddd;
-      border-radius: 9px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .flyer-delivery-option.active {
-      border-color: #f97316;
-      background: #fff7ed;
-    }
-
-    .flyer-delivery-option strong {
-      display: block;
-      margin-bottom: 5px;
-      font-size: 16px;
-    }
-
-    .flyer-delivery-option span {
-      display: block;
-      color: #666;
-      font-size: 13px;
-    }
-
-    .flyer-price {
-      margin: 22px 0 5px;
-      color: #f97316;
-      font-size: 30px;
-      font-weight: 800;
-    }
-
-    .flyer-price-note {
-      margin: 0;
-      color: #777;
-      font-size: 12px;
-    }
-
-    .flyer-info-list {
-      margin: 22px 0;
-      padding: 18px;
-      background: #f8f8f8;
-      border-radius: 9px;
-    }
-
-    .flyer-info-list p {
-      margin: 8px 0;
-      font-size: 14px;
-    }
-
-    .flyer-free-check {
-      margin: 20px 0;
-      padding: 17px;
-      background: #fff7ed;
-      border: 1px solid #fed7aa;
-      border-radius: 9px;
-    }
-
-    .flyer-free-check h3 {
-      margin: 0 0 8px;
-      color: #292929;
-      font-size: 16px;
-    }
-
-    .flyer-free-check p {
-      margin: 0;
-      color: #555;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .flyer-upload {
-      margin-top: 20px;
-    }
-
-    .flyer-upload label {
-      display: block;
-      margin-bottom: 9px;
-      font-weight: 700;
-    }
-
-    .flyer-upload input[type="file"] {
+    .product-option-group select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
       width: 100%;
-      padding: 12px;
-      border: 1px solid #ddd;
+      padding: 12px 40px 12px 12px;
+      border: 1px solid #ccc;
       border-radius: 7px;
-      background: #fff;
+      background-color: #fff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f97316' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+      font-size: 15px;
+      cursor: pointer;
+      box-sizing: border-box;
     }
 
-    .flyer-file-name {
-      margin-top: 8px;
-      color: #666;
+    .product-price-box {
+      background: #f7f7f7;
+      border-radius: 10px;
+      padding: 18px;
+      margin: 20px 0;
+    }
+
+    .product-price-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 8px 0;
+    }
+
+    .product-price-row strong {
+      white-space: nowrap;
+    }
+
+    .product-price-total {
+      border-top: 1px solid #ddd;
+      padding-top: 12px;
+      margin-top: 12px;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .upload-card {
+      border: 1px solid #ddd;
+      border-radius: 9px;
+      padding: 16px;
+      margin: 12px 0;
+      box-sizing: border-box;
+    }
+
+    .upload-card input[type="file"] {
+      width: 100%;
+      max-width: 100%;
+      margin-top: 10px;
+      box-sizing: border-box;
+    }
+
+    .upload-status {
       font-size: 13px;
+      margin-top: 8px;
       overflow-wrap: anywhere;
     }
 
-    .flyer-specifications {
-      margin-top: 35px;
-      padding: 25px;
-      background: #fff;
-      border: 1px solid #e5e5e5;
-      border-radius: 12px;
+    .upload-preview {
+      display: none;
+      max-width: 100%;
+      max-height: 130px;
+      object-fit: contain;
+      margin-top: 10px;
+      border-radius: 6px;
     }
 
-    .flyer-specifications h2 {
-      margin: 0 0 15px;
-      font-size: 21px;
-    }
-
-    .flyer-specifications p {
-      margin: 9px 0;
-      color: #555;
+    .product-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 16px 0;
       font-size: 14px;
-      line-height: 1.6;
     }
 
-    @media (max-width: 600px) {
-      .flyer-product-page {
-        padding: 25px 12px 40px;
+    .product-check-row input {
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .product-add-button {
+      width: 100%;
+      padding: 15px 20px;
+      border: 0;
+      border-radius: 8px;
+      background: #f97316;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .product-add-button:hover {
+      background: #ea580c;
+    }
+
+    .product-add-button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .product-error {
+      color: #b91c1c;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    .product-info {
+      background: #f7f7f7;
+      border-radius: 9px;
+      padding: 15px;
+      margin: 18px 0;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    .product-info p {
+      margin: 6px 0;
+    }
+
+    .product-small-note {
+      color: #666;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 760px) {
+      .category-page > h1 {
+        padding: 0 12px;
       }
 
-      .flyer-product-title h1 {
-        font-size: 24px;
+      .product-detail {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        max-width: 100%;
+        padding: 0 12px;
+        margin-top: 20px;
+        gap: 24px;
+        box-sizing: border-box;
       }
 
-      .flyer-product-layout {
-        grid-template-columns: 1fr;
-        gap: 20px;
+      .product-image-column,
+      .product-detail-content {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        position: static;
+        box-sizing: border-box;
       }
 
-      .flyer-order-box {
-        padding: 18px;
+      .product-image-column > img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        max-height: 260px;
+        height: auto;
+        object-fit: contain;
       }
 
-      .flyer-main-image {
-        max-height: 330px;
+      .product-spec-box,
+      .product-detail-content > * {
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
       }
 
-      .flyer-specifications {
-        padding: 18px;
+      .product-price-row {
+        gap: 8px;
+        font-size: 14px;
+      }
+
+      .product-price-total {
+        font-size: 17px;
       }
     }
   </style>
 </head>
 
 <body>
-
   <div id="site-header"></div>
 
-  <main class="flyer-product-page">
+  <main class="category-page">
+    <h1>A5 Flyers</h1>
 
-    <div class="flyer-product-title">
-      <h1>A5 Flyer</h1>
-    </div>
+    <section class="product-detail">
 
-    <section class="flyer-product-layout">
-
-      <div class="flyer-image-box">
+      <div class="product-image-column">
         <img
-          id="flyerProductImage"
-          class="flyer-main-image"
+          id="product-hoofdafbeelding"
           src="/images/a5flyernormaal.webp"
-          alt="A5 Flyer Spot Reclame"
+          alt="A5 flyers drukken"
         >
-        <p class="flyer-image-caption">
-          A5 formaat – 148 × 210 mm
-        </p>
+
+        <div class="product-spec-box">
+          <h2>Productspecificaties</h2>
+          <p><strong>Formaat:</strong> A5 (148 x 210 mm)</p>
+          <p><strong>Papiersoort:</strong> 130 of 250 grams MC</p>
+          <p><strong>Bedrukking:</strong> Full-color dubbelzijdig (4/4)</p>
+          <p><strong>Productietijd:</strong> Normaal of spoed</p>
+          <p><strong>Bestand:</strong> PDF, JPG of PNG</p>
+        </div>
       </div>
 
-      <div class="flyer-order-box">
+      <div class="product-detail-content">
 
-        <h2>A5 Flyer bestellen</h2>
-        <p class="flyer-subtitle">
-          Kies hieronder de gewenste productietijd.
-        </p>
-
-        <span class="flyer-option-label">Productietijd</span>
-
-        <div class="flyer-delivery-options">
-
-          <button
-            type="button"
-            class="flyer-delivery-option active"
-            id="normalOption"
-            onclick="selectFlyerDelivery('normal')"
-          >
-            <strong>Normaal</strong>
-            <span>5–6 werkdagen</span>
-          </button>
-
-          <button
-            type="button"
-            class="flyer-delivery-option"
-            id="spoedOption"
-            onclick="selectFlyerDelivery('spoed')"
-          >
-            <strong>Spoed</strong>
-            <span>1 werkdag</span>
-          </button>
-
+        <div class="product-option-group">
+          <label for="papier">Papiersoort</label>
+          <select id="papier">
+            <option value="130">130 grams MC</option>
+            <option value="250">250 grams MC</option>
+          </select>
         </div>
 
-        <div class="flyer-price" id="flyerPrice">€ 39,90</div>
-        <p class="flyer-price-note">
-          Vanafprijs. De definitieve prijs is afhankelijk van de gekozen uitvoering.
-        </p>
-
-        <div class="flyer-info-list">
-          <p>✓ Formaat: 148 × 210 mm</p>
-          <p>✓ Full color bedrukking</p>
-          <p>✓ Dubbelzijdig bedrukt</p>
-          <p>✓ 130 of 250 grams glanzend MC-papier</p>
+        <div class="product-option-group">
+          <label for="productietijd">Productietijd</label>
+          <select id="productietijd">
+            <option value="normaal">Normaal (5-6 werkdagen)</option>
+            <option value="spoed">Spoed (1 werkdag)</option>
+          </select>
         </div>
 
-        <div class="flyer-free-check">
-          <h3>Gratis bestandcontrole</h3>
+        <div class="product-option-group">
+          <label for="oplage">Oplage</label>
+          <select id="oplage"></select>
+        </div>
+
+        <div class="product-price-box">
+          <div class="product-price-row">
+            <span>Productprijs excl. btw</span>
+            <strong id="prijs-ex">€ 0,00</strong>
+          </div>
+
+          <div class="product-price-row">
+            <span>21% btw</span>
+            <strong id="prijs-btw">€ 0,00</strong>
+          </div>
+
+          <div class="product-price-row product-price-total">
+            <span>Totaal incl. btw</span>
+            <strong id="prijs-incl">€ 0,00</strong>
+          </div>
+
+          <p class="product-small-note">
+            Verzendkosten: € 8,95 excl. btw per bestelling.
+          </p>
+        </div>
+
+        <details>
+          <summary><strong>Productspecificaties en aanleverspecificaties</strong></summary>
+          <div class="product-info">
+            <p>Afgewerkt formaat: 148 x 210 mm (A5).</p>
+            <p>Formaat drukbestand: 154 x 216 mm.</p>
+            <p>Afloop: 3 mm aan alle vier de zijden.</p>
+            <p>Veiligheidsmarge: minimaal 3 mm rondom.</p>
+            <p>Resolutie: gebruik afbeeldingen van 300 dpi.</p>
+            <p>Bestandsformaten: PDF, JPEG en PNG.</p>
+            <p>RGB-bestanden worden omgezet naar CMYK. Hierdoor kan een kleurafwijking ontstaan.</p>
+          </div>
+        </details>
+
+        <h3>Bestanden uploaden</h3>
+
+        <div class="upload-card">
+          <label class="upload-title" for="bestand-voorkant">
+            Voorkant (verplicht)
+          </label>
+          <input
+            type="file"
+            id="bestand-voorkant"
+            accept=".pdf,.jpg,.jpeg,.png"
+          >
+          <div class="upload-status" id="status-voorkant">
+            Nog geen bestand geselecteerd.
+          </div>
+          <img class="upload-preview" id="preview-voorkant" alt="Voorbeeld voorkant">
+        </div>
+
+        <div class="upload-card">
+          <label class="upload-title" for="bestand-achterkant">
+            Achterkant (optioneel)
+          </label>
+          <input
+            type="file"
+            id="bestand-achterkant"
+            accept=".pdf,.jpg,.jpeg,.png"
+          >
+          <div class="upload-status" id="status-achterkant">
+            Nog geen bestand geselecteerd.
+          </div>
+          <img class="upload-preview" id="preview-achterkant" alt="Voorbeeld achterkant">
+        </div>
+
+        <label class="product-check-row">
+          <input type="checkbox" id="passend-maken">
+          <span>
+            Bestand passend maken aan het gekozen formaat indien nodig.
+          </span>
+        </label>
+
+        <div class="product-info">
+          <strong>Gratis bestandcontrole</strong>
           <p>
             Wij controleren je bestand op formaat, aantal pagina's en eventuele direct zichtbare fouten.
             Wijzigingen aan teksten, afbeeldingen of het ontwerp zijn niet inbegrepen.
           </p>
         </div>
 
-        <div class="flyer-upload">
-          <label for="flyerFile">Bestand uploaden</label>
-          <input
-            type="file"
-            id="flyerFile"
-            accept=".pdf,.jpg,.jpeg,.png"
-          >
-          <div class="flyer-file-name" id="flyerFileName">
-            Nog geen bestand geselecteerd.
-          </div>
+        <label class="product-check-row">
+          <input type="checkbox" id="akkoord">
+          <span>
+            Ik ga akkoord met de productspecificaties en aanleverspecificaties.
+          </span>
+        </label>
+
+        <div class="product-info" id="gekozen-product">
+          <p><strong>Jouw bestelling</strong></p>
+          <p id="gekozen-details">A5 Flyers - 130 grams MC - Normaal</p>
+          <p id="gekozen-oplage">Oplage: 250 stuks</p>
         </div>
 
+        <button type="button" class="product-add-button" id="bestel-knop">
+          Toevoegen aan winkelwagen
+        </button>
+
+        <div class="product-error" id="product-error" role="alert"></div>
+
       </div>
-
     </section>
-
-    <section class="flyer-specifications">
-      <h2>Specificaties A5 Flyer</h2>
-
-      <p><strong>Afgewerkt formaat:</strong> 148 × 210 mm.</p>
-      <p><strong>Formaat drukbestand:</strong> 154 × 216 mm.</p>
-      <p><strong>Afloop:</strong> 3 mm aan alle vier de zijden.</p>
-      <p><strong>Veiligheidsmarge:</strong> minimaal 3 mm rondom.</p>
-      <p><strong>Resolutie:</strong> gebruik afbeeldingen van 300 dpi.</p>
-      <p><strong>Bestandsformaten:</strong> PDF, JPEG en PNG.</p>
-      <p>
-        RGB-bestanden worden omgezet naar CMYK. Hierdoor kan een kleurafwijking ontstaan.
-      </p>
-    </section>
-
   </main>
 
   <div id="site-footer"></div>
 
+  <script src="/cart.js?v=22"></script>
+
   <script>
-    const flyerOptions = {
-      normal: {
-        image: "/images/a5flyernormaal.webp",
-        price: "€ 39,90"
+    const A5_CATALOG = {
+      a5_130_normaal: {
+        250: 39.90,
+        500: 49.40,
+        1000: 69.80,
+        2500: 91.20,
+        5000: 133.60
       },
-      spoed: {
-        image: "/images/a5flyerspoed.webp",
-        price: "€ 40,90"
+      a5_130_spoed: {
+        100: 40.90,
+        250: 57.90,
+        500: 74.10,
+        1000: 95.80
+      },
+      a5_250_normaal: {
+        250: 52.90,
+        500: 66.80,
+        1000: 89.90,
+        2500: 129.90,
+        5000: 199.90
+      },
+      a5_250_spoed: {
+        100: 48.90,
+        250: 65.90,
+        500: 89.90,
+        1000: 119.90
       }
     };
 
-    function selectFlyerDelivery(type) {
-      const option = flyerOptions[type];
+    let uploadedFront = null;
+    let uploadedBack = null;
+    let currentPrice = 0;
 
-      document.getElementById("flyerProductImage").src = option.image;
-      document.getElementById("flyerPrice").textContent = option.price;
+    const $ = (id) => document.getElementById(id);
 
-      document.getElementById("normalOption").classList.toggle(
-        "active",
-        type === "normal"
-      );
-
-      document.getElementById("spoedOption").classList.toggle(
-        "active",
-        type === "spoed"
-      );
+    function euro(amount) {
+      return new Intl.NumberFormat('nl-NL', {
+        style: 'currency',
+        currency: 'EUR'
+      }).format(amount);
     }
 
-    document.getElementById("flyerFile").addEventListener("change", function () {
-      const fileName = this.files.length
-        ? this.files[0].name
-        : "Nog geen bestand geselecteerd.";
+    function getSelectedKey() {
+      const papier = $('papier').value;
+      const tijd = $('productietijd').value;
+      return `a5_${papier}_${tijd}`;
+    }
 
-      document.getElementById("flyerFileName").textContent = fileName;
+    function updateA5() {
+      const key = getSelectedKey();
+      const catalog = A5_CATALOG[key];
+      const oplageSelect = $('oplage');
+      const previousQuantity = Number(oplageSelect.value);
+
+      oplageSelect.innerHTML = '';
+
+      Object.keys(catalog).forEach(quantity => {
+        const option = document.createElement('option');
+        option.value = quantity;
+        option.textContent = `${Number(quantity).toLocaleString('nl-NL')} stuks`;
+        oplageSelect.appendChild(option);
+      });
+
+      if (catalog[previousQuantity]) {
+        oplageSelect.value = previousQuantity;
+      }
+
+      const quantity = Number(oplageSelect.value);
+      currentPrice = catalog[quantity];
+
+      const btw = currentPrice * 0.21;
+      const incl = currentPrice + btw;
+
+      $('prijs-ex').textContent = euro(currentPrice);
+      $('prijs-btw').textContent = euro(btw);
+      $('prijs-incl').textContent = euro(incl);
+
+      const papierNaam = $('papier').value === '130'
+        ? '130 grams MC'
+        : '250 grams MC';
+
+      const tijdNaam = $('productietijd').value === 'spoed'
+        ? 'Spoed (1 werkdag)'
+        : 'Normaal (5-6 werkdagen)';
+
+      $('gekozen-details').textContent =
+        `A5 Flyers - ${papierNaam} - ${tijdNaam}`;
+
+      $('gekozen-oplage').textContent =
+        `Oplage: ${Number(quantity).toLocaleString('nl-NL')} stuks`;
+
+      $('product-hoofdafbeelding').src =
+        $('productietijd').value === 'spoed'
+          ? '/images/a5flyerspoed.webp'
+          : '/images/a5flyernormaal.webp';
+    }
+
+    $('papier').addEventListener('change', updateA5);
+    $('productietijd').addEventListener('change', updateA5);
+    $('oplage').addEventListener('change', updateA5);
+
+    async function uploadFile(side) {
+      const isFront = side === 'voorkant';
+      const input = $(isFront ? 'bestand-voorkant' : 'bestand-achterkant');
+      const status = $(isFront ? 'status-voorkant' : 'status-achterkant');
+      const preview = $(isFront ? 'preview-voorkant' : 'preview-achterkant');
+
+      const file = input.files[0];
+
+      if (!file) {
+        if (isFront) uploadedFront = null;
+        else uploadedBack = null;
+
+        status.textContent = 'Nog geen bestand geselecteerd.';
+        preview.style.display = 'none';
+        preview.removeAttribute('src');
+        return;
+      }
+
+      const allowedTypes = [
+        'application/pdf',
+        'image/jpeg',
+        'image/png'
+      ];
+
+      const extension = file.name.split('.').pop().toLowerCase();
+      const allowedExtensions = ['pdf', 'jpg', 'jpeg', 'png'];
+
+      if (
+        !allowedTypes.includes(file.type) &&
+        !allowedExtensions.includes(extension)
+      ) {
+        status.textContent = 'Dit bestandstype wordt niet ondersteund.';
+        input.value = '';
+        return;
+      }
+
+      status.textContent = 'Bestand wordt geüpload...';
+      preview.style.display = 'none';
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      try {
+        const response = await fetch('/api/upload', {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!response.ok) {
+          throw new Error('Upload mislukt.');
+        }
+
+        const result = await response.json();
+
+        const fileUrl =
+          result.url ||
+          result.fileUrl ||
+          result.file_url ||
+          result.path;
+
+        if (!fileUrl) {
+          throw new Error('Geen bestandslink ontvangen.');
+        }
+
+        const uploadedFile = {
+          url: fileUrl,
+          name: file.name
+        };
+
+        if (isFront) {
+          uploadedFront = uploadedFile;
+        } else {
+          uploadedBack = uploadedFile;
+        }
+
+        status.textContent = `Geüpload: ${file.name}`;
+
+        if (file.type.startsWith('image/')) {
+          preview.src = URL.createObjectURL(file);
+          preview.style.display = 'block';
+        }
+
+      } catch (error) {
+        console.error(error);
+        status.textContent = 'Upload mislukt. Probeer het opnieuw.';
+
+        if (isFront) uploadedFront = null;
+        else uploadedBack = null;
+      }
+    }
+
+    $('bestand-voorkant').addEventListener('change', () => {
+      uploadFile('voorkant');
     });
+
+    $('bestand-achterkant').addEventListener('change', () => {
+      uploadFile('achterkant');
+    });
+
+    async function addFlyerToCart() {
+      const errorBox = $('product-error');
+      const button = $('bestel-knop');
+
+      errorBox.textContent = '';
+
+      if (!uploadedFront) {
+        errorBox.textContent =
+          'Upload eerst het bestand voor de voorkant.';
+        return;
+      }
+
+      if (!uploadedBack && $('bestand-achterkant').files.length > 0) {
+        errorBox.textContent =
+          'Wacht tot het bestand voor de achterkant volledig is geüpload.';
+        return;
+      }
+
+      if (!$('akkoord').checked) {
+        errorBox.textContent =
+          'Vink eerst aan dat je akkoord gaat met de productspecificaties.';
+        return;
+      }
+
+      if (typeof addToCart !== 'function') {
+        errorBox.textContent =
+          'De winkelwagen kon niet worden geladen. Vernieuw de pagina en probeer opnieuw.';
+        return;
+      }
+
+      const key = getSelectedKey();
+      const quantity = Number($('oplage').value);
+      const papier = $('papier').value;
+      const tijd = $('productietijd').value;
+
+      const papierNaam = papier === '130'
+        ? '130 grams MC'
+        : '250 grams MC';
+
+      const tijdNaam = tijd === 'spoed'
+        ? 'Spoed (1 werkdag)'
+        : 'Normaal (5-6 werkdagen)';
+
+      const fileUrl = JSON.stringify({
+        voorkant: uploadedFront,
+        achterkant: uploadedBack,
+        passendMaken: $('passend-maken').checked
+      });
+
+      const product = {
+        type: 'flyers',
+        variantKey: key,
+        oplage: quantity,
+        aantal: 1,
+        productTotalEx: currentPrice,
+        title: `Flyers A5 - ${papierNaam} - ${tijdNaam}`,
+        details: {
+          formaat: 'A5 (148 x 210 mm)',
+          papiersoort: papierNaam,
+          productietijd: tijdNaam,
+          oplage: quantity,
+          bedrukking: 'Full-color dubbelzijdig (4/4)',
+          passendMaken: $('passend-maken').checked
+        },
+        fileUrl: fileUrl
+      };
+
+      button.disabled = true;
+      button.textContent = 'Toevoegen...';
+
+      try {
+        await addToCart(product);
+
+        if (typeof openCartModal === 'function') {
+          openCartModal();
+        }
+
+      } catch (error) {
+        console.error(error);
+        errorBox.textContent =
+          'Toevoegen aan de winkelwagen is niet gelukt. Probeer het opnieuw.';
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Toevoegen aan winkelwagen';
+      }
+    }
+
+    $('bestel-knop').addEventListener('click', addFlyerToCart);
+
+    updateA5();
   </script>
-
-  <script src="/js/header.js"></script>
-  <script src="/js/footer.js"></script>
-
 </body>
 </html>
