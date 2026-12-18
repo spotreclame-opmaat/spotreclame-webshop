@@ -121,3 +121,27 @@
     font-size: 12px;
   }
 }
+a.vk-product-button,
+a.vk-product-button:link,
+a.vk-product-button:visited {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 46px !important;
+  margin-top: 20px !important;
+  padding: 12px 16px !important;
+  background-color: #f97316 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  text-decoration: none !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  box-sizing: border-box !important;
+}
+
+a.vk-product-button:hover {
+  background-color: #ea580c !important;
+  color: #ffffff !important;
+}
