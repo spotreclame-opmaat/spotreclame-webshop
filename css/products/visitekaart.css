@@ -121,23 +121,3 @@
     font-size: 12px;
   }
 }
-.vk-product-button,
-.vk-product-button:link,
-.vk-product-button:visited {
-  display: block !important;
-  width: 100% !important;
-  margin-top: auto !important;
-  padding: 12px !important;
-  background: #f97316 !important;
-  color: #ffffff !important;
-  text-align: center !important;
-  text-decoration: none !important;
-  border: none !important;
-  border-radius: 7px !important;
-  font-weight: 600 !important;
-}
-
-.vk-product-button:hover {
-  background: #ea580c !important;
-  color: #ffffff !important;
-}
