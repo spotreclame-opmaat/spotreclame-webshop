@@ -1,1 +1,395 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A5 Flyer bestellen | Spot Reclame</title>
+  <meta name="description" content="Bestel A5 flyers full color bij Spot Reclame. Kies voor normale of spoedlevering.">
 
+  <link rel="stylesheet" href="/style.css">
+
+  <style>
+    .flyer-product-page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+      color: #292929;
+    }
+
+    .flyer-product-title {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .flyer-product-title h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+    }
+
+    .flyer-product-title p {
+      margin: 0;
+      color: #777;
+    }
+
+    .flyer-product-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .flyer-image-box {
+      padding: 15px;
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+    }
+
+    .flyer-main-image {
+      display: block;
+      width: 100%;
+      max-height: 480px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .flyer-image-caption {
+      margin: 12px 0 0;
+      color: #777;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .flyer-order-box {
+      padding: 25px;
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+
+    .flyer-order-box h2 {
+      margin: 0 0 8px;
+      font-size: 23px;
+    }
+
+    .flyer-subtitle {
+      margin: 0 0 22px;
+      color: #777;
+      font-size: 14px;
+    }
+
+    .flyer-option-label {
+      display: block;
+      margin: 18px 0 9px;
+      font-weight: 700;
+    }
+
+    .flyer-delivery-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .flyer-delivery-option {
+      padding: 15px 10px;
+      background: #fff;
+      border: 2px solid #ddd;
+      border-radius: 9px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .flyer-delivery-option.active {
+      border-color: #f97316;
+      background: #fff7ed;
+    }
+
+    .flyer-delivery-option strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 16px;
+    }
+
+    .flyer-delivery-option span {
+      display: block;
+      color: #666;
+      font-size: 13px;
+    }
+
+    .flyer-price {
+      margin: 22px 0 5px;
+      color: #f97316;
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .flyer-price-note {
+      margin: 0;
+      color: #777;
+      font-size: 12px;
+    }
+
+    .flyer-info-list {
+      margin: 22px 0;
+      padding: 18px;
+      background: #f8f8f8;
+      border-radius: 9px;
+    }
+
+    .flyer-info-list p {
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    .flyer-free-check {
+      margin: 20px 0;
+      padding: 17px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 9px;
+    }
+
+    .flyer-free-check h3 {
+      margin: 0 0 8px;
+      color: #292929;
+      font-size: 16px;
+    }
+
+    .flyer-free-check p {
+      margin: 0;
+      color: #555;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .flyer-upload {
+      margin-top: 20px;
+    }
+
+    .flyer-upload label {
+      display: block;
+      margin-bottom: 9px;
+      font-weight: 700;
+    }
+
+    .flyer-upload input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      background: #fff;
+    }
+
+    .flyer-file-name {
+      margin-top: 8px;
+      color: #666;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .flyer-specifications {
+      margin-top: 35px;
+      padding: 25px;
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+    }
+
+    .flyer-specifications h2 {
+      margin: 0 0 15px;
+      font-size: 21px;
+    }
+
+    .flyer-specifications p {
+      margin: 9px 0;
+      color: #555;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+      .flyer-product-page {
+        padding: 25px 12px 40px;
+      }
+
+      .flyer-product-title h1 {
+        font-size: 24px;
+      }
+
+      .flyer-product-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .flyer-order-box {
+        padding: 18px;
+      }
+
+      .flyer-main-image {
+        max-height: 330px;
+      }
+
+      .flyer-specifications {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="flyer-product-page">
+
+    <div class="flyer-product-title">
+      <h1>A5 Flyer</h1>
+      <p>Professionele A5 flyers in full color</p>
+    </div>
+
+    <section class="flyer-product-layout">
+
+      <div class="flyer-image-box">
+        <img
+          id="flyerProductImage"
+          class="flyer-main-image"
+          src="/images/a5flyernormaal.webp"
+          alt="A5 Flyer Spot Reclame"
+        >
+        <p class="flyer-image-caption">
+          A5 formaat – 148 × 210 mm
+        </p>
+      </div>
+
+      <div class="flyer-order-box">
+
+        <h2>A5 Flyer bestellen</h2>
+        <p class="flyer-subtitle">
+          Kies hieronder de gewenste productietijd.
+        </p>
+
+        <span class="flyer-option-label">Productietijd</span>
+
+        <div class="flyer-delivery-options">
+
+          <button
+            type="button"
+            class="flyer-delivery-option active"
+            id="normalOption"
+            onclick="selectFlyerDelivery('normal')"
+          >
+            <strong>Normaal</strong>
+            <span>5–6 werkdagen</span>
+          </button>
+
+          <button
+            type="button"
+            class="flyer-delivery-option"
+            id="spoedOption"
+            onclick="selectFlyerDelivery('spoed')"
+          >
+            <strong>Spoed</strong>
+            <span>1 werkdag</span>
+          </button>
+
+        </div>
+
+        <div class="flyer-price" id="flyerPrice">€ 39,90</div>
+        <p class="flyer-price-note">
+          Vanafprijs. De definitieve prijs is afhankelijk van de gekozen uitvoering.
+        </p>
+
+        <div class="flyer-info-list">
+          <p>✓ Formaat: 148 × 210 mm</p>
+          <p>✓ Full color bedrukking</p>
+          <p>✓ Dubbelzijdig bedrukt</p>
+          <p>✓ 130 of 250 grams glanzend MC-papier</p>
+        </div>
+
+        <div class="flyer-free-check">
+          <h3>Gratis bestandcontrole</h3>
+          <p>
+            Wij controleren je bestand op formaat, aantal pagina's en eventuele direct zichtbare fouten.
+            Wijzigingen aan teksten, afbeeldingen of het ontwerp zijn niet inbegrepen.
+          </p>
+        </div>
+
+        <div class="flyer-upload">
+          <label for="flyerFile">Bestand uploaden</label>
+          <input
+            type="file"
+            id="flyerFile"
+            accept=".pdf,.jpg,.jpeg,.png"
+          >
+          <div class="flyer-file-name" id="flyerFileName">
+            Nog geen bestand geselecteerd.
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="flyer-specifications">
+      <h2>Specificaties A5 Flyer</h2>
+
+      <p><strong>Afgewerkt formaat:</strong> 148 × 210 mm.</p>
+      <p><strong>Formaat drukbestand:</strong> 154 × 216 mm.</p>
+      <p><strong>Afloop:</strong> 3 mm aan alle vier de zijden.</p>
+      <p><strong>Veiligheidsmarge:</strong> minimaal 3 mm rondom.</p>
+      <p><strong>Resolutie:</strong> gebruik afbeeldingen van 300 dpi.</p>
+      <p><strong>Bestandsformaten:</strong> PDF, JPEG en PNG.</p>
+      <p>
+        RGB-bestanden worden omgezet naar CMYK. Hierdoor kan een kleurafwijking ontstaan.
+      </p>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>
+    const flyerOptions = {
+      normal: {
+        image: "/images/a5flyernormaal.webp",
+        price: "€ 39,90"
+      },
+      spoed: {
+        image: "/images/a5flyerspoed.webp",
+        price: "€ 40,90"
+      }
+    };
+
+    function selectFlyerDelivery(type) {
+      const option = flyerOptions[type];
+
+      document.getElementById("flyerProductImage").src = option.image;
+      document.getElementById("flyerPrice").textContent = option.price;
+
+      document.getElementById("normalOption").classList.toggle(
+        "active",
+        type === "normal"
+      );
+
+      document.getElementById("spoedOption").classList.toggle(
+        "active",
+        type === "spoed"
+      );
+    }
+
+    document.getElementById("flyerFile").addEventListener("change", function () {
+      const fileName = this.files.length
+        ? this.files[0].name
+        : "Nog geen bestand geselecteerd.";
+
+      document.getElementById("flyerFileName").textContent = fileName;
+    });
+  </script>
+
+  <script src="/js/header.js"></script>
+  <script src="/js/footer.js"></script>
+
+</body>
+</html>
