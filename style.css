@@ -583,7 +583,10 @@ body {
   border: 1px solid var(--border);
   border-radius: 12px;
 }
-
+.product-detail-content {
+  padding-top: 15px;
+  box-sizing: border-box;
+}
 .product-image-column {
   display: flex;
   flex-direction: column;
