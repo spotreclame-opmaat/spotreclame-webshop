@@ -1,1 +1,58 @@
+<!DOCTYPE html>
 
+<html lang="nl"> <head>   <meta charset="UTF-8">   <meta name="viewport" content="width=device-width, initial-scale=1.0">   <title>Flyers | Spot Reclame</title>   <meta name="description" content="Bestel A6, A5 en A4 flyers in full color bij Spot Reclame.">   <link rel="stylesheet" href="/style.css">
+
+  <style>     .flyers-section {       max-width: 1200px;       margin: 0 auto;       padding: 45px 20px;     }      .flyers-title {       display: flex;       align-items: center;       gap: 18px;       margin-bottom: 30px;       text-align: center;     }      .flyers-title::before,     .flyers-title::after {       content: "";       flex: 1;       height: 3px;       background: #f97316;     }      .flyers-title h1 {       margin: 0;       font-size: 30px;       color: #292929;       white-space: nowrap;     }      .flyers-grid {       display: grid;       grid-template-columns: repeat(3, minmax(0, 1fr));       gap: 30px;     }      .flyer-card {       display: flex;       flex-direction: column;       min-width: 0;       min-height: 190px;       padding: 22px 20px 20px;       background: #fff;       border: 1px solid #e5e5e5;       border-radius: 12px;       box-shadow: 0 4px 14px rgba(0,0,0,0.06);     }      .flyer-card h2 {       margin: 0 0 10px;       color: #292929;       font-size: 19px;     }      .flyer-size {       margin: 0;       color: #777;       font-size: 14px;     }      .flyer-button {       display: block;       margin-top: auto;       padding: 12px;       background: #f97316;       color: #fff;       text-align: center;       text-decoration: none;       font-weight: 700;       border-radius: 7px;       transition: background 0.2s;     }      .flyer-button:hover {       background: #ea580c;     }      @media (max-width: 600px) {       .flyers-section {         padding: 30px 12px;       }        .flyers-grid {         grid-template-columns: repeat(3, minmax(0, 1fr));         gap: 10px;       }        .flyer-card {         min-height: 155px;         padding: 14px 9px 12px;       }        .flyer-card h2 {         font-size: 15px;       }        .flyer-size {         font-size: 12px;       }        .flyer-button {         padding: 10px 4px;         font-size: 11px;       }        .flyers-title h1 {         font-size: 23px;       }     }   </style>
+
+</head>
+
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="flyers-section">
+
+  <div class="flyers-title">
+    <h1>Flyers</h1>
+  </div>
+
+  <div class="flyers-grid">
+
+    <article class="flyer-card">
+      <h2>A6 Flyer</h2>
+      <p class="flyer-size">105 × 148 mm</p>
+      <a href="/producten/flyer-a6.html" class="flyer-button">
+        Bekijk product
+      </a>
+    </article>
+
+    <article class="flyer-card">
+      <h2>A5 Flyer</h2>
+      <p class="flyer-size">148 × 210 mm</p>
+      <a href="/producten/flyer-a5.html" class="flyer-button">
+        Bekijk product
+      </a>
+    </article>
+
+    <article class="flyer-card">
+      <h2>A4 Flyer</h2>
+      <p class="flyer-size">210 × 297 mm</p>
+      <a href="/producten/flyer-a4.html" class="flyer-button">
+        Bekijk product
+      </a>
+    </article>
+
+  </div>
+</section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/header.js"></script>
+
+  <script src="/js/footer.js"></script>
+
+</body>
+</html>
