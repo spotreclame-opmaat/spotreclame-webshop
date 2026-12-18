@@ -23,7 +23,6 @@
 
     <section class="product-detail flyers-product-detail">
 
-      <!-- Linkerkolom: productafbeelding en specificaties -->
       <div class="product-image-column">
         <img
           id="flyer-hoofdafbeelding"
@@ -46,7 +45,6 @@
         </div>
       </div>
 
-      <!-- Rechterkolom: bestelopties -->
       <div class="product-detail-content flyers-order-content">
 
         <h2>Stel je flyers samen</h2>
@@ -120,7 +118,10 @@
             accept=".pdf,.jpg,.jpeg,.png"
           >
           <small id="flyer-voor-status">Nog geen bestand geselecteerd.</small>
-          <img id="flyer-voor-preview" class="flyer-upload-preview" alt="Voorbeeld voorkant">
+
+          <div class="flyer-preview-frame">
+            <img id="flyer-voor-preview" class="flyer-upload-preview" alt="Voorbeeld voorkant">
+          </div>
         </div>
 
         <div class="flyers-field" id="flyer-achterkant-veld" hidden>
@@ -131,7 +132,10 @@
             accept=".pdf,.jpg,.jpeg,.png"
           >
           <small id="flyer-achter-status">Nog geen bestand geselecteerd.</small>
-          <img id="flyer-achter-preview" class="flyer-upload-preview" alt="Voorbeeld achterkant">
+
+          <div class="flyer-preview-frame">
+            <img id="flyer-achter-preview" class="flyer-upload-preview" alt="Voorbeeld achterkant">
+          </div>
         </div>
 
         <div class="flyers-checkbox-field">
@@ -472,6 +476,55 @@
       }
     }
 
+    function toonFormaatPreview() {
+      const formaat = formaatSelect.value;
+      const orientatie = gekozenWaarde("flyer-orientatie");
+
+      if (!formaat || !orientatie) return;
+
+      const matenMm = {
+        a6: orientatie === "Horizontaal" ? [154, 111] : [111, 154],
+        a5: orientatie === "Horizontaal" ? [216, 154] : [154, 216],
+        a4: orientatie === "Horizontaal" ? [303, 216] : [216, 303]
+      };
+
+      const [breedteMm, hoogteMm] = matenMm[formaat];
+
+      const previews = [
+        document.getElementById("flyer-voor-preview"),
+        document.getElementById("flyer-achter-preview")
+      ];
+
+      previews.forEach((preview) => {
+        if (!preview || !preview.src || preview.style.display === "none") {
+          return;
+        }
+
+        const frame = preview.parentElement;
+
+        frame.style.width = "100%";
+        frame.style.aspectRatio = `${breedteMm} / ${hoogteMm}`;
+
+        preview.style.width = "100%";
+        preview.style.height = "100%";
+        preview.style.maxHeight = "none";
+        preview.style.aspectRatio = "auto";
+        preview.style.objectFit = passendMaken.checked ? "fill" : "contain";
+
+        frame.style.setProperty(
+          "--bleed-x",
+          `${(3 / breedteMm) * 100}%`
+        );
+
+        frame.style.setProperty(
+          "--bleed-y",
+          `${(3 / hoogteMm) * 100}%`
+        );
+      });
+
+      werkSamenvattingBij();
+    }
+
     document.getElementById("flyer-bestand-voor").addEventListener("change", async function () {
       const file = this.files[0];
       voorBestandUrl = "";
@@ -495,6 +548,7 @@
       );
 
       voorUploadBezig = false;
+      toonFormaatPreview();
       controleerBestelling();
     });
 
@@ -521,44 +575,9 @@
       );
 
       achterUploadBezig = false;
+      toonFormaatPreview();
       controleerBestelling();
     });
-
-function toonFormaatPreview() {
-  const formaat = formaatSelect.value;
-  const orientatie = gekozenWaarde("flyer-orientatie");
-  const maten = flyerMaten[formaat];
-
-  if (!maten) return;
-
-  const verhoudingen = {
-    a6: { horizontaal: 154 / 111, verticaal: 111 / 154 },
-    a5: { horizontaal: 216 / 154, verticaal: 154 / 216 },
-    a4: { horizontaal: 303 / 216, verticaal: 216 / 303 }
-  };
-
-  const verhouding = verhoudingen[formaat][
-    orientatie === "Horizontaal" ? "horizontaal" : "verticaal"
-  ];
-
-  const previews = [
-    document.getElementById("flyer-voor-preview"),
-    document.getElementById("flyer-achter-preview")
-  ];
-
-  previews.forEach((preview) => {
-    if (!preview.src || preview.style.display === "none") return;
-
-    const breedte = preview.parentElement.clientWidth;
-    preview.style.width = "100%";
-    preview.style.height = `${breedte / verhouding}px`;
-    preview.style.maxHeight = "none";
-    preview.style.aspectRatio = `${verhouding}`;
-    preview.style.objectFit = passendMaken.checked ? "fill" : "contain";
-  });
-
-  werkSamenvattingBij();
-}
 
     formaatSelect.addEventListener("change", function () {
       werkOplagesBij();
@@ -624,10 +643,10 @@ function toonFormaatPreview() {
         aantal: 1,
         oplage: oplage,
         productTotalEx: prijs,
-details:
-  `${formaatNaam} · ${papier} grams MC · ${tijdNaam} · ` +
-  `${orientatie} · ${bedrukking}` +
-  (passendMaken.checked ? " · Aangepast aan formaat" : ""),
+        details:
+          `${formaatNaam} · ${papier} grams MC · ${tijdNaam} · ` +
+          `${orientatie} · ${bedrukking}` +
+          (passendMaken.checked ? " · Aangepast aan formaat" : ""),
         fileUrl: JSON.stringify({
           voorkant: voorBestandUrl,
           achterkant: bedrukking === "Dubbelzijdig" ? achterBestandUrl : "",
