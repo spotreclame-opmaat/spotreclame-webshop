@@ -1,58 +1,635 @@
 <!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flyers bestellen | Spot Reclame</title>
 
-<html lang="nl"> <head>   <meta charset="UTF-8">   <meta name="viewport" content="width=device-width, initial-scale=1.0">   <title>Flyers | Spot Reclame</title>   <meta name="description" content="Bestel A6, A5 en A4 flyers in full color bij Spot Reclame.">   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/products/flyers.css">
 
-  <style>     .flyers-section {       max-width: 1200px;       margin: 0 auto;       padding: 45px 20px;     }      .flyers-title {       display: flex;       align-items: center;       gap: 18px;       margin-bottom: 30px;       text-align: center;     }      .flyers-title::before,     .flyers-title::after {       content: "";       flex: 1;       height: 3px;       background: #f97316;     }      .flyers-title h1 {       margin: 0;       font-size: 30px;       color: #292929;       white-space: nowrap;     }      .flyers-grid {       display: grid;       grid-template-columns: repeat(3, minmax(0, 1fr));       gap: 30px;     }      .flyer-card {       display: flex;       flex-direction: column;       min-width: 0;       min-height: 190px;       padding: 22px 20px 20px;       background: #fff;       border: 1px solid #e5e5e5;       border-radius: 12px;       box-shadow: 0 4px 14px rgba(0,0,0,0.06);     }      .flyer-card h2 {       margin: 0 0 10px;       color: #292929;       font-size: 19px;     }      .flyer-size {       margin: 0;       color: #777;       font-size: 14px;     }      .flyer-button {       display: block;       margin-top: auto;       padding: 12px;       background: #f97316;       color: #fff;       text-align: center;       text-decoration: none;       font-weight: 700;       border-radius: 7px;       transition: background 0.2s;     }      .flyer-button:hover {       background: #ea580c;     }      @media (max-width: 600px) {       .flyers-section {         padding: 30px 12px;       }        .flyers-grid {         grid-template-columns: repeat(3, minmax(0, 1fr));         gap: 10px;       }        .flyer-card {         min-height: 155px;         padding: 14px 9px 12px;       }        .flyer-card h2 {         font-size: 15px;       }        .flyer-size {         font-size: 12px;       }        .flyer-button {         padding: 10px 4px;         font-size: 11px;       }        .flyers-title h1 {         font-size: 23px;       }     }   </style>
-
+  <script src="/js/header.js" defer></script>
+  <script src="/js/footer.js" defer></script>
 </head>
 
 <body>
+  <div id="header"></div>
 
-  <div id="site-header"></div>
+  <main class="category-page flyers-page">
+    <h1>Flyers bestellen</h1>
+    <p class="flyers-intro">
+      Stel je flyers eenvoudig samen en kies het formaat, papier en de gewenste oplage.
+    </p>
 
-  <main>
-    <section class="flyers-section">
+    <section class="product-detail flyers-product-detail">
 
-  <div class="flyers-title">
-    <h1>Flyers</h1>
-  </div>
+      <!-- Linkerkolom: productafbeelding en specificaties -->
+      <div class="product-image-column">
+        <img
+          id="flyer-hoofdafbeelding"
+          src="/images/a6flyernormaal.webp"
+          alt="Flyers drukken"
+        >
 
-  <div class="flyers-grid">
+        <div class="product-spec-box">
+          <h3>Productspecificaties</h3>
+          <ul>
+            <li>Formaten: A6, A5 en A4</li>
+            <li>Drukwerk in full colour</li>
+            <li>130 of 250 grams MC papier</li>
+            <li>Enkelzijdig of dubbelzijdig bedrukken</li>
+            <li>3 mm afloop rondom</li>
+            <li>Veiligheidsmarge: 3 mm</li>
+            <li>Bestanden: PDF, JPG, JPEG of PNG</li>
+            <li>Resolutie: bij voorkeur 300 dpi</li>
+          </ul>
+        </div>
+      </div>
 
-    <article class="flyer-card">
-      <h2>A6 Flyer</h2>
-      <p class="flyer-size">105 × 148 mm</p>
-      <a href="/producten/flyer-a6.html" class="flyer-button">
-        Bekijk product
-      </a>
-    </article>
+      <!-- Rechterkolom: bestelopties -->
+      <div class="product-detail-content flyers-order-content">
 
-    <article class="flyer-card">
-      <h2>A5 Flyer</h2>
-      <p class="flyer-size">148 × 210 mm</p>
-      <a href="/producten/flyer-a5.html" class="flyer-button">
-        Bekijk product
-      </a>
-    </article>
+        <h2>Stel je flyers samen</h2>
 
-    <article class="flyer-card">
-      <h2>A4 Flyer</h2>
-      <p class="flyer-size">210 × 297 mm</p>
-      <a href="/producten/flyer-a4.html" class="flyer-button">
-        Bekijk product
-      </a>
-    </article>
+        <div class="flyers-field">
+          <label for="flyer-formaat">1. Formaat</label>
+          <select id="flyer-formaat">
+            <option value="">Kies een formaat</option>
+            <option value="a6">A6 – 105 × 148 mm</option>
+            <option value="a5">A5 – 148 × 210 mm</option>
+            <option value="a4">A4 – 210 × 297 mm</option>
+          </select>
+        </div>
 
-  </div>
-</section>
+        <div class="flyers-field">
+          <label for="flyer-papier">2. Papiersoort</label>
+          <select id="flyer-papier">
+            <option value="130">130 grams MC</option>
+            <option value="250">250 grams MC</option>
+          </select>
+        </div>
 
+        <div class="flyers-field">
+          <label for="flyer-productietijd">3. Productietijd</label>
+          <select id="flyer-productietijd">
+            <option value="normaal">Normaal – 5 tot 6 werkdagen</option>
+            <option value="spoed">Spoed – 1 werkdag</option>
+          </select>
+        </div>
+
+        <div class="flyers-field">
+          <label for="flyer-oplage">4. Oplage</label>
+          <select id="flyer-oplage" disabled>
+            <option value="">Kies eerst een formaat</option>
+          </select>
+        </div>
+
+        <div class="flyers-field">
+          <span class="flyers-label">5. Oriëntatie</span>
+          <div class="flyers-radio-group">
+            <label>
+              <input type="radio" name="flyer-orientatie" value="Horizontaal" checked>
+              Horizontaal
+            </label>
+            <label>
+              <input type="radio" name="flyer-orientatie" value="Verticaal">
+              Verticaal
+            </label>
+          </div>
+        </div>
+
+        <div class="flyers-field">
+          <span class="flyers-label">6. Bedrukking</span>
+          <div class="flyers-radio-group">
+            <label>
+              <input type="radio" name="flyer-bedrukking" value="Enkelzijdig" checked>
+              Enkelzijdig
+            </label>
+            <label>
+              <input type="radio" name="flyer-bedrukking" value="Dubbelzijdig">
+              Dubbelzijdig
+            </label>
+          </div>
+        </div>
+
+        <div class="flyers-field">
+          <label for="flyer-bestand-voor">7. Bestand voorkant</label>
+          <input
+            type="file"
+            id="flyer-bestand-voor"
+            accept=".pdf,.jpg,.jpeg,.png"
+          >
+          <small id="flyer-voor-status">Nog geen bestand geselecteerd.</small>
+          <img id="flyer-voor-preview" class="flyer-upload-preview" alt="Voorbeeld voorkant">
+        </div>
+
+        <div class="flyers-field" id="flyer-achterkant-veld" hidden>
+          <label for="flyer-bestand-achter">Bestand achterkant</label>
+          <input
+            type="file"
+            id="flyer-bestand-achter"
+            accept=".pdf,.jpg,.jpeg,.png"
+          >
+          <small id="flyer-achter-status">Nog geen bestand geselecteerd.</small>
+          <img id="flyer-achter-preview" class="flyer-upload-preview" alt="Voorbeeld achterkant">
+        </div>
+
+        <div class="flyers-checkbox-field">
+          <label>
+            <input type="checkbox" id="flyer-passend-maken">
+            Aanpassen aan formaat (alleen voor de voorbeeldweergave)
+          </label>
+          <small>
+            Deze optie verandert je originele bestand niet. De aanpassing is alleen zichtbaar in de voorbeeldweergave.
+          </small>
+        </div>
+
+        <div class="flyers-checkbox-field">
+          <label>
+            <input type="checkbox" id="flyer-akkoord">
+            Ik ga akkoord met de aangeleverde bestanden en de bestelgegevens.
+          </label>
+        </div>
+
+        <div class="flyers-price-box">
+          <div class="flyers-price-line">
+            <span>Productprijs excl. btw</span>
+            <strong id="flyer-prijs-ex">–</strong>
+          </div>
+          <div class="flyers-price-line">
+            <span>BTW (21%)</span>
+            <strong id="flyer-btw">–</strong>
+          </div>
+          <div class="flyers-price-line flyers-total-line">
+            <span>Totaal incl. btw</span>
+            <strong id="flyer-prijs-in">–</strong>
+          </div>
+          <small>Verzendkosten worden apart berekend.</small>
+        </div>
+
+        <div class="flyers-order-summary">
+          <h3>Je bestelling</h3>
+          <p id="flyer-samenvatting">Kies een formaat om je bestelling samen te stellen.</p>
+        </div>
+
+        <button type="button" id="flyer-winkelwagen-knop" class="flyers-cart-button" disabled>
+          Toevoegen aan winkelwagen
+        </button>
+
+        <p id="flyer-melding" class="flyers-message" role="status"></p>
+
+        <p class="flyers-file-check">
+          <strong>Gratis bestandscontrole</strong><br>
+          Wij controleren je bestand op formaat, aantal pagina's en eventuele direct zichtbare fouten.
+          Wijzigingen aan teksten, afbeeldingen of het ontwerp zijn niet inbegrepen.
+        </p>
+
+      </div>
+    </section>
   </main>
 
-  <div id="site-footer"></div>
+  <div id="footer"></div>
 
-  <script src="/js/header.js"></script>
+  <script>
+    /* Alle prijzen zijn exclusief btw. */
+    const FLYER_CATALOG = {
+      a6_130_normaal: {
+        250: 29.90, 500: 39.80, 1000: 45.90, 2500: 72.90, 5000: 102.90
+      },
+      a6_130_spoed: {
+        250: 44.90, 500: 59.60, 1000: 79.50
+      },
+      a6_250_normaal: {
+        250: 42.40, 500: 52.40, 1000: 64.40, 2500: 89.90, 5000: 129.60
+      },
+      a6_250_spoed: {
+        250: 52.90, 500: 69.90, 1000: 95.90
+      },
 
-  <script src="/js/footer.js"></script>
+      a5_130_normaal: {
+        250: 39.90, 500: 49.40, 1000: 69.80, 2500: 91.20, 5000: 133.60
+      },
+      a5_130_spoed: {
+        100: 40.90, 250: 57.90, 500: 74.10, 1000: 95.80
+      },
+      a5_250_normaal: {
+        250: 52.90, 500: 66.80, 1000: 89.90, 2500: 129.90, 5000: 199.90
+      },
+      a5_250_spoed: {
+        100: 48.90, 250: 65.90, 500: 89.90, 1000: 119.90
+      },
+
+      a4_130_normaal: {
+        250: 59.90, 500: 79.90, 1000: 105.20, 2500: 168.90, 5000: 242.80
+      },
+      a4_130_spoed: {
+        100: 53.90, 250: 79.80, 500: 123.80
+      },
+      a4_250_normaal: {
+        250: 74.90, 500: 99.20, 1000: 139.60, 2500: 219.90, 5000: 344.90
+      },
+      a4_250_spoed: {
+        100: 65.20, 250: 97.80, 500: 157.10
+      }
+    };
+
+    const flyerAfbeeldingen = {
+      a6: {
+        normaal: "/images/a6flyernormaal.webp",
+        spoed: "/images/a6flyerspoed.webp"
+      },
+      a5: {
+        normaal: "/images/a5flyernormaal.webp",
+        spoed: "/images/a5flyerspoed.webp"
+      },
+      a4: {
+        normaal: "/images/a4flyernormaal.webp",
+        spoed: "/images/a4flyerspoed.webp"
+      }
+    };
+
+    const flyerMaten = {
+      a6: {
+        naam: "A6",
+        horizontaal: "154 × 111 mm",
+        verticaal: "111 × 154 mm"
+      },
+      a5: {
+        naam: "A5",
+        horizontaal: "216 × 154 mm",
+        verticaal: "154 × 216 mm"
+      },
+      a4: {
+        naam: "A4",
+        horizontaal: "303 × 216 mm",
+        verticaal: "216 × 303 mm"
+      }
+    };
+
+    const formaatSelect = document.getElementById("flyer-formaat");
+    const papierSelect = document.getElementById("flyer-papier");
+    const tijdSelect = document.getElementById("flyer-productietijd");
+    const oplageSelect = document.getElementById("flyer-oplage");
+    const afbeelding = document.getElementById("flyer-hoofdafbeelding");
+    const achterkantVeld = document.getElementById("flyer-achterkant-veld");
+    const passendMaken = document.getElementById("flyer-passend-maken");
+    const melding = document.getElementById("flyer-melding");
+    const winkelwagenKnop = document.getElementById("flyer-winkelwagen-knop");
+
+    let voorBestandUrl = "";
+    let achterBestandUrl = "";
+    let voorUploadBezig = false;
+    let achterUploadBezig = false;
+    let voorBestandNaam = "";
+    let achterBestandNaam = "";
+
+    function flyerEuro(bedrag) {
+      return new Intl.NumberFormat("nl-NL", {
+        style: "currency",
+        currency: "EUR"
+      }).format(bedrag);
+    }
+
+    function gekozenWaarde(naam) {
+      const keuze = document.querySelector(`input[name="${naam}"]:checked`);
+      return keuze ? keuze.value : "";
+    }
+
+    function gekozenPrijsSleutel() {
+      const formaat = formaatSelect.value;
+      const papier = papierSelect.value;
+      const tijd = tijdSelect.value;
+
+      if (!formaat) return "";
+      return `${formaat}_${papier}_${tijd}`;
+    }
+
+    function werkOplagesBij() {
+      const sleutel = gekozenPrijsSleutel();
+      const prijzen = FLYER_CATALOG[sleutel];
+
+      oplageSelect.innerHTML = "";
+
+      if (!prijzen) {
+        oplageSelect.innerHTML = '<option value="">Kies eerst een formaat</option>';
+        oplageSelect.disabled = true;
+        werkPrijsBij();
+        return;
+      }
+
+      oplageSelect.disabled = false;
+
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Kies een oplage";
+      oplageSelect.appendChild(placeholder);
+
+      Object.keys(prijzen).forEach((aantal) => {
+        const optie = document.createElement("option");
+        optie.value = aantal;
+        optie.textContent = `${aantal} stuks`;
+        oplageSelect.appendChild(optie);
+      });
+
+      werkPrijsBij();
+    }
+
+    function werkPrijsBij() {
+      const sleutel = gekozenPrijsSleutel();
+      const prijzen = FLYER_CATALOG[sleutel];
+      const oplage = oplageSelect.value;
+
+      const prijs = prijzen && oplage ? prijzen[oplage] : null;
+
+      if (prijs === null || prijs === undefined) {
+        document.getElementById("flyer-prijs-ex").textContent = "–";
+        document.getElementById("flyer-btw").textContent = "–";
+        document.getElementById("flyer-prijs-in").textContent = "–";
+        werkSamenvattingBij();
+        controleerBestelling();
+        return;
+      }
+
+      const btw = prijs * 0.21;
+      const totaal = prijs + btw;
+
+      document.getElementById("flyer-prijs-ex").textContent = flyerEuro(prijs);
+      document.getElementById("flyer-btw").textContent = flyerEuro(btw);
+      document.getElementById("flyer-prijs-in").textContent = flyerEuro(totaal);
+
+      werkSamenvattingBij();
+      controleerBestelling();
+    }
+
+    function werkAfbeeldingBij() {
+      const formaat = formaatSelect.value;
+      const tijd = tijdSelect.value;
+
+      if (formaat && flyerAfbeeldingen[formaat]) {
+        afbeelding.src = flyerAfbeeldingen[formaat][tijd];
+        afbeelding.alt = `${formaat.toUpperCase()} flyers - ${tijd}`;
+      }
+    }
+
+    function werkBedrukkingBij() {
+      const dubbelzijdig = gekozenWaarde("flyer-bedrukking") === "Dubbelzijdig";
+      achterkantVeld.hidden = !dubbelzijdig;
+
+      if (!dubbelzijdig) {
+        document.getElementById("flyer-bestand-achter").value = "";
+        document.getElementById("flyer-achter-status").textContent =
+          "Nog geen bestand geselecteerd.";
+        document.getElementById("flyer-achter-preview").style.display = "none";
+        achterBestandUrl = "";
+        achterBestandNaam = "";
+      }
+
+      controleerBestelling();
+      werkSamenvattingBij();
+    }
+
+    function werkSamenvattingBij() {
+      const formaat = formaatSelect.value;
+      const papier = papierSelect.value;
+      const tijd = tijdSelect.value;
+      const oplage = oplageSelect.value;
+      const orientatie = gekozenWaarde("flyer-orientatie");
+      const bedrukking = gekozenWaarde("flyer-bedrukking");
+
+      const samenvatting = document.getElementById("flyer-samenvatting");
+
+      if (!formaat) {
+        samenvatting.textContent = "Kies een formaat om je bestelling samen te stellen.";
+        return;
+      }
+
+      const formaatNaam = formaat.toUpperCase();
+      const tijdNaam = tijd === "spoed" ? "Spoed" : "Normaal";
+
+      samenvatting.textContent =
+        `${formaatNaam} flyers · ${papier} grams MC · ${tijdNaam} · ` +
+        `${oplage ? oplage + " stuks" : "oplage nog niet gekozen"} · ` +
+        `${orientatie} · ${bedrukking}`;
+    }
+
+    function controleerBestelling() {
+      const formaat = formaatSelect.value;
+      const oplage = oplageSelect.value;
+      const voorBestand = document.getElementById("flyer-bestand-voor").files[0];
+      const dubbelzijdig = gekozenWaarde("flyer-bedrukking") === "Dubbelzijdig";
+      const achterBestand = document.getElementById("flyer-bestand-achter").files[0];
+      const akkoord = document.getElementById("flyer-akkoord").checked;
+      const prijzen = FLYER_CATALOG[gekozenPrijsSleutel()];
+      const prijsGeldig = prijzen && oplage && prijzen[oplage] !== undefined;
+
+      winkelwagenKnop.disabled = !(
+        formaat &&
+        prijsGeldig &&
+        voorBestand &&
+        (!dubbelzijdig || achterBestand) &&
+        akkoord &&
+        !voorUploadBezig &&
+        !achterUploadBezig
+      );
+    }
+
+    async function uploadFlyerBestand(file, statusElement, previewElement) {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      statusElement.textContent = "Bestand wordt geüpload...";
+      previewElement.style.display = "none";
+
+      if (file.type.startsWith("image/")) {
+        previewElement.src = URL.createObjectURL(file);
+        previewElement.style.display = "block";
+      }
+
+      try {
+        const response = await fetch("/api/upload", {
+          method: "POST",
+          body: formData
+        });
+
+        if (!response.ok) {
+          throw new Error("Upload mislukt");
+        }
+
+        const data = await response.json();
+        const url = data.url || data.fileUrl || data.secure_url;
+
+        if (!url) {
+          throw new Error("Geen bestandslink ontvangen");
+        }
+
+        statusElement.textContent = `Geüpload: ${file.name}`;
+        return url;
+
+      } catch (error) {
+        statusElement.textContent =
+          `${file.name} geselecteerd. Upload is nog niet beschikbaar.`;
+        return "";
+      }
+    }
+
+    document.getElementById("flyer-bestand-voor").addEventListener("change", async function () {
+      const file = this.files[0];
+      voorBestandUrl = "";
+      voorBestandNaam = file ? file.name : "";
+
+      if (!file) {
+        document.getElementById("flyer-voor-status").textContent =
+          "Nog geen bestand geselecteerd.";
+        document.getElementById("flyer-voor-preview").style.display = "none";
+        controleerBestelling();
+        return;
+      }
+
+      voorUploadBezig = true;
+      controleerBestelling();
+
+      voorBestandUrl = await uploadFlyerBestand(
+        file,
+        document.getElementById("flyer-voor-status"),
+        document.getElementById("flyer-voor-preview")
+      );
+
+      voorUploadBezig = false;
+      controleerBestelling();
+    });
+
+    document.getElementById("flyer-bestand-achter").addEventListener("change", async function () {
+      const file = this.files[0];
+      achterBestandUrl = "";
+      achterBestandNaam = file ? file.name : "";
+
+      if (!file) {
+        document.getElementById("flyer-achter-status").textContent =
+          "Nog geen bestand geselecteerd.";
+        document.getElementById("flyer-achter-preview").style.display = "none";
+        controleerBestelling();
+        return;
+      }
+
+      achterUploadBezig = true;
+      controleerBestelling();
+
+      achterBestandUrl = await uploadFlyerBestand(
+        file,
+        document.getElementById("flyer-achter-status"),
+        document.getElementById("flyer-achter-preview")
+      );
+
+      achterUploadBezig = false;
+      controleerBestelling();
+    });
+
+    function toonFormaatPreview() {
+      const formaat = formaatSelect.value;
+      const orientatie = gekozenWaarde("flyer-orientatie");
+      const maten = flyerMaten[formaat];
+
+      if (!maten) return;
+
+      const maat = orientatie === "Horizontaal"
+        ? maten.horizontaal
+        : maten.verticaal;
+
+      melding.textContent = passendMaken.checked
+        ? `Voorbeeldweergave: ${maat} inclusief 3 mm afloop rondom. Je originele bestand blijft ongewijzigd.`
+        : "";
+
+      werkSamenvattingBij();
+    }
+
+    formaatSelect.addEventListener("change", function () {
+      werkOplagesBij();
+      werkAfbeeldingBij();
+      toonFormaatPreview();
+    });
+
+    papierSelect.addEventListener("change", werkOplagesBij);
+
+    tijdSelect.addEventListener("change", function () {
+      werkOplagesBij();
+      werkAfbeeldingBij();
+    });
+
+    oplageSelect.addEventListener("change", werkPrijsBij);
+
+    document.querySelectorAll('input[name="flyer-orientatie"]').forEach((input) => {
+      input.addEventListener("change", toonFormaatPreview);
+    });
+
+    document.querySelectorAll('input[name="flyer-bedrukking"]').forEach((input) => {
+      input.addEventListener("change", werkBedrukkingBij);
+    });
+
+    passendMaken.addEventListener("change", toonFormaatPreview);
+    document.getElementById("flyer-akkoord").addEventListener("change", controleerBestelling);
+
+    winkelwagenKnop.addEventListener("click", function () {
+      const formaat = formaatSelect.value;
+      const papier = papierSelect.value;
+      const tijd = tijdSelect.value;
+      const oplage = Number(oplageSelect.value);
+      const orientatie = gekozenWaarde("flyer-orientatie");
+      const bedrukking = gekozenWaarde("flyer-bedrukking");
+      const prijzen = FLYER_CATALOG[gekozenPrijsSleutel()];
+      const prijs = prijzen ? prijzen[oplage] : null;
+
+      if (!prijs || !voorBestandUrl) {
+        melding.textContent =
+          "Je bestanden moeten eerst succesvol worden geüpload voordat je kunt bestellen.";
+        return;
+      }
+
+      if (bedrukking === "Dubbelzijdig" && !achterBestandUrl) {
+        melding.textContent =
+          "Upload ook het bestand voor de achterkant.";
+        return;
+      }
+
+      if (typeof addToCart !== "function" || typeof openCartModal !== "function") {
+        melding.textContent =
+          "De winkelwagen is op dit moment niet beschikbaar.";
+        return;
+      }
+
+      const formaatNaam = formaat.toUpperCase();
+      const tijdNaam = tijd === "spoed" ? "Spoed" : "Normaal";
+
+      const product = {
+        type: "flyers",
+        variantKey: `${formaat}_${papier}_${tijd}`,
+        title: `${formaatNaam} Flyers`,
+        aantal: 1,
+        oplage: oplage,
+        productTotalEx: prijs,
+        details:
+          `${formaatNaam} · ${papier} grams MC · ${tijdNaam} · ` +
+          `${orientatie} · ${bedrukking}`,
+        fileUrl: JSON.stringify({
+          voorkant: voorBestandUrl,
+          achterkant: bedrukking === "Dubbelzijdig" ? achterBestandUrl : "",
+          voorkantNaam: voorBestandNaam,
+          achterkantNaam: achterBestandNaam,
+          passendMaken: passendMaken.checked,
+          formaat: formaatNaam,
+          orientatie: orientatie,
+          afloop: "3 mm rondom"
+        })
+      };
+
+      addToCart(product);
+      openCartModal();
+    });
+
+    werkOplagesBij();
+    werkBedrukkingBij();
+    werkPrijsBij();
+    controleerBestelling();
+  </script>
 
 </body>
 </html>
