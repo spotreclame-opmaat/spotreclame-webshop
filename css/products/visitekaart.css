@@ -152,25 +152,3 @@ a.vk-product-button:hover {
   padding: 20px;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
 }
-
-.vk-product-button,
-.vk-product-button:link,
-.vk-product-button:visited {
-  display: flex !important;
-  width: 100% !important;
-  min-height: 46px;
-  align-items: center;
-  justify-content: center;
-  margin-top: 20px;
-  padding: 12px;
-  background: #f97316 !important;
-  color: #ffffff !important;
-  border-radius: 7px;
-  text-decoration: none !important;
-  font-weight: 600;
-  box-sizing: border-box;
-}
-
-.vk-product-button:hover {
-  background: #ea580c !important;
-}
