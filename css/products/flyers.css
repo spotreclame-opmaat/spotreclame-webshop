@@ -285,3 +285,7 @@
     font-size: 18px;
   }
 }
+/* Verberg achterkant bij enkelzijdige bedrukking */
+#flyer-achterkant-veld[hidden] {
+  display: none !important;
+}
