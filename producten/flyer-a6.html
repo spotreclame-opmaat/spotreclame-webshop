@@ -16,7 +16,7 @@
       display: block;
       width: 100%;
       max-width: 180px;
-      aspect-ratio: 111 / 154;
+      aspect-ratio: 154 / 111;
       margin: 20px 0 0;
       padding: 8px;
       box-sizing: border-box;
@@ -44,6 +44,72 @@
     .upload-preview-frame .upload-image-preview[hidden] {
       display: none !important;
     }
+
+    .flyer-choice-group {
+      margin-bottom: 20px;
+    }
+
+    .flyer-choice-group > strong {
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .flyer-choice-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .flyer-choice-options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-weight: 400;
+    }
+
+    .flyer-choice-options input {
+      accent-color: #f97316;
+    }
+
+    .upload-card {
+      margin: 12px 0;
+    }
+
+    .upload-card > label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .upload-card input[type="file"] {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .upload-status {
+      overflow-wrap: anywhere;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .fit-to-size-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 16px 0;
+      cursor: pointer;
+    }
+
+    .fit-to-size-option input {
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .upload-card[hidden] {
+      display: none !important;
+    }
   </style>
 </head>
 
@@ -67,7 +133,9 @@
         <div class="product-spec-box">
           <p>105 x 148 mm (A6)</p>
           <p>130 of 250 grams MC</p>
-          <p>Full-color dubbelzijdig (4/4)</p>
+          <p>Full-color bedrukking</p>
+          <p>Enkelzijdig of dubbelzijdig</p>
+          <p>Horizontaal of verticaal</p>
           <p>Productietijd: normaal of spoed</p>
         </div>
 
@@ -116,18 +184,69 @@
             <p>Houd rekening met minimaal 3 mm veiligheidsmarge.</p>
             <p>Resolutie: minimaal 300 DPI.</p>
             <p>Bestandstype: PDF, JPG of PNG.</p>
-            <p>Bedrukking: full-color dubbelzijdig (4/4).</p>
             <p>Kleurmodus: CMYK aanbevolen. RGB-bestanden worden omgezet naar CMYK; hierdoor kan kleurafwijking ontstaan.</p>
           </div>
         </details>
 
-        <details class="product-dropdown">
+        <div class="flyer-choice-group">
+          <strong>Kaartoriëntatie</strong>
+
+          <div class="flyer-choice-options">
+            <label>
+              <input
+                type="radio"
+                name="kaartorientatie"
+                value="Horizontaal"
+                checked
+              >
+              Horizontaal
+            </label>
+
+            <label>
+              <input
+                type="radio"
+                name="kaartorientatie"
+                value="Verticaal"
+              >
+              Verticaal
+            </label>
+          </div>
+        </div>
+
+        <div class="flyer-choice-group">
+          <strong>Bedrukking</strong>
+
+          <div class="flyer-choice-options">
+            <label>
+              <input
+                type="radio"
+                name="bedrukking"
+                value="Enkelzijdig"
+                checked
+              >
+              Enkelzijdig
+            </label>
+
+            <label>
+              <input
+                type="radio"
+                name="bedrukking"
+                value="Dubbelzijdig"
+              >
+              Dubbelzijdig
+            </label>
+          </div>
+        </div>
+
+        <details class="product-dropdown" open>
           <summary>Bestanden uploaden</summary>
 
           <div class="product-dropdown-content">
 
             <div class="upload-card">
-              <label for="bestand-voorkant">Voorkant uploaden (verplicht)</label>
+              <label for="bestand-voorkant">
+                Voorkant uploaden (verplicht)
+              </label>
 
               <input
                 type="file"
@@ -149,8 +268,10 @@
               </div>
             </div>
 
-            <div class="upload-card">
-              <label for="bestand-achterkant">Achterkant uploaden (optioneel)</label>
+            <div class="upload-card" id="achterkant-upload">
+              <label for="bestand-achterkant">
+                Achterkant uploaden (verplicht bij dubbelzijdig)
+              </label>
 
               <input
                 type="file"
@@ -172,41 +293,51 @@
               </div>
             </div>
 
-            <div class="product-checkboxes">
-
-              <label class="fit-to-size-option">
-                <input type="checkbox" id="passend-maken">
-                <span>
-                  Aanpassen aan A6-formaat (111 x 154 mm inclusief 3 mm afloop)
-                </span>
-              </label>
-
-              <label class="fit-to-size-option">
-                <input type="checkbox" id="akkoord">
-                <span>
-                  Ik ga akkoord met de productspecificaties en aanleverspecificaties
-                </span>
-              </label>
-
-            </div>
-
-            <p class="product-small-note">
-              Aanpassen aan formaat verandert alleen de voorbeeldweergave.
-              Je originele bestand blijft ongewijzigd.
-            </p>
-
-            <div class="product-info">
-              <strong>Gratis bestandcontrole</strong>
-              <p>
-                Wij controleren je bestand op formaat, aantal pagina's en eventuele direct zichtbare fouten.
-                Wijzigingen aan teksten, afbeeldingen of het ontwerp zijn niet inbegrepen.
-              </p>
-            </div>
-
           </div>
         </details>
 
+        <div class="product-checkboxes">
+
+          <label class="fit-to-size-option">
+            <input type="checkbox" id="passend-maken">
+            <span>
+              Aanpassen aan formaat
+            </span>
+          </label>
+
+          <label class="fit-to-size-option">
+            <input type="checkbox" id="akkoord">
+            <span>
+              Ik ga akkoord met de productspecificaties en aanleverspecificaties
+            </span>
+          </label>
+
+        </div>
+
+        <p class="product-small-note">
+          Aanpassen aan formaat verandert alleen de voorbeeldweergave.
+          Je originele bestand blijft ongewijzigd.
+        </p>
+
+        <div class="product-info">
+          <strong>Gratis bestandcontrole</strong>
+          <p>
+            Wij controleren je bestand op formaat, aantal pagina's en eventuele direct zichtbare fouten.
+            Wijzigingen aan teksten, afbeeldingen of het ontwerp zijn niet inbegrepen.
+          </p>
+        </div>
+
         <div class="selected-product-info">
+
+          <p>
+            Oriëntatie:
+            <strong id="orientatie-status">Horizontaal</strong>
+          </p>
+
+          <p>
+            Bedrukking:
+            <strong id="bedrukking-status">Enkelzijdig</strong>
+          </p>
 
           <p>
             Papiersoort:
@@ -308,6 +439,18 @@
       return `a6_${$("papier").value}_${$("productietijd").value}`;
     }
 
+    function getOrientatie() {
+      return document.querySelector(
+        'input[name="kaartorientatie"]:checked'
+      ).value;
+    }
+
+    function getBedrukking() {
+      return document.querySelector(
+        'input[name="bedrukking"]:checked'
+      ).value;
+    }
+
     function werkPrijsBij() {
       const key = getSelectedKey();
       const catalog = A6_CATALOG[key];
@@ -357,19 +500,51 @@
 
     function werkVoorbeeldenBij() {
       const aanpassen = $("passend-maken").checked;
+      const orientatie = getOrientatie();
+
+      const horizontaal = orientatie === "Horizontaal";
 
       const previews = [
         $("preview-voorkant"),
         $("preview-achterkant")
       ];
 
+      const frames = [
+        $("frame-voorkant"),
+        $("frame-achterkant")
+      ];
+
+      frames.forEach(function (frame) {
+        frame.style.aspectRatio = horizontaal
+          ? "154 / 111"
+          : "111 / 154";
+
+        frame.style.maxWidth = horizontaal
+          ? "180px"
+          : "130px";
+      });
+
       previews.forEach(function (preview) {
         preview.style.objectFit = aanpassen ? "fill" : "contain";
       });
 
+      $("orientatie-status").textContent = orientatie;
+
+      $("bedrukking-status").textContent = getBedrukking();
+
       $("formaat-status").textContent = aanpassen
         ? "Aangepast"
         : "Niet aangepast";
+    }
+
+    function werkBedrukkingBij() {
+      const dubbelzijdig = getBedrukking() === "Dubbelzijdig";
+
+      $("achterkant-upload").hidden = !dubbelzijdig;
+
+      $("bestand-achterkant").required = dubbelzijdig;
+
+      werkVoorbeeldenBij();
     }
 
     function verwijderVoorbeeld(side) {
@@ -435,7 +610,6 @@
         return;
       }
 
-      // Voorbeeld tonen voor JPG en PNG.
       if (
         file.type.startsWith("image/") ||
         ["jpg", "jpeg", "png"].includes(extension)
@@ -470,7 +644,9 @@
         });
 
         if (!response.ok) {
-          throw new Error("Upload mislukt. HTTP-status: " + response.status);
+          throw new Error(
+            "Upload mislukt. HTTP-status: " + response.status
+          );
         }
 
         const result = await response.json();
@@ -499,7 +675,7 @@
         status.textContent = "Geüpload: " + file.name;
 
       } catch (error) {
-        console.error(error);
+        console.error("Uploadfout:", error);
 
         status.textContent =
           "Upload mislukt. Probeer het opnieuw.";
@@ -510,7 +686,7 @@
           uploadedBack = null;
         }
 
-        // Voorbeeld behouden wanneer de serverupload mislukt.
+        // De lokale voorbeeldweergave blijft zichtbaar.
 
       } finally {
         uploadBezig[side] = false;
@@ -531,12 +707,27 @@
 
     $("passend-maken").addEventListener("change", werkVoorbeeldenBij);
 
+    document.querySelectorAll(
+      'input[name="kaartorientatie"]'
+    ).forEach(function (radio) {
+      radio.addEventListener("change", werkVoorbeeldenBij);
+    });
+
+    document.querySelectorAll(
+      'input[name="bedrukking"]'
+    ).forEach(function (radio) {
+      radio.addEventListener("change", werkBedrukkingBij);
+    });
+
     async function voegToeAanWinkelwagen() {
       const melding = $("winkelwagen-melding");
       const knop = $("winkelwagen-knop");
 
       melding.hidden = false;
       melding.textContent = "";
+
+      const bedrukking = getBedrukking();
+      const orientatie = getOrientatie();
 
       if (uploadBezig.voorkant || uploadBezig.achterkant) {
         melding.textContent =
@@ -551,11 +742,11 @@
       }
 
       if (
-        $("bestand-achterkant").files.length > 0 &&
+        bedrukking === "Dubbelzijdig" &&
         !uploadedBack
       ) {
         melding.textContent =
-          "De upload van de achterkant is nog niet gelukt. Probeer opnieuw.";
+          "Upload ook het bestand voor de achterkant.";
         return;
       }
 
@@ -585,30 +776,41 @@
         ? "Spoed (1 werkdag)"
         : "Normaal (5-6 werkdagen)";
 
+      const previewFormaat = orientatie === "Horizontaal"
+        ? "154 x 111 mm inclusief 3 mm afloop"
+        : "111 x 154 mm inclusief 3 mm afloop";
+
       const product = {
         type: "flyers",
         variantKey: key,
         oplage: quantity,
         aantal: 1,
         productTotalEx: currentPrice,
-        title: `Flyers A6 - ${papierNaam} - ${tijdNaam}`,
+
+        title:
+          `Flyers A6 - ${papierNaam} - ${tijdNaam}`,
 
         details: {
           formaat: "A6 (105 x 148 mm)",
-          bestandsformaat: "111 x 154 mm inclusief 3 mm afloop",
+          bestandsformaat: previewFormaat,
+          orientatie: orientatie,
           papiersoort: papierNaam,
           productietijd: tijdNaam,
           oplage: quantity,
-          bedrukking: "Full-color dubbelzijdig (4/4)",
+          bedrukking: bedrukking,
           passendMaken: passendMaken,
           alleenVoorbeeldAangepast: true
         },
 
         fileUrl: JSON.stringify({
           voorkant: uploadedFront,
-          achterkant: uploadedBack,
+          achterkant: bedrukking === "Dubbelzijdig"
+            ? uploadedBack
+            : null,
+          orientatie: orientatie,
+          bedrukking: bedrukking,
           passendMaken: passendMaken,
-          previewFormaat: "111 x 154 mm inclusief 3 mm afloop",
+          previewFormaat: previewFormaat,
           alleenVoorbeeldAangepast: true
         })
       };
@@ -641,6 +843,7 @@
     );
 
     werkPrijsBij();
+    werkBedrukkingBij();
     werkVoorbeeldenBij();
 
   });
