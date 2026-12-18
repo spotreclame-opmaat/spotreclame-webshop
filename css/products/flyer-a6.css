@@ -96,15 +96,8 @@
     .upload-card[hidden] {
       display: none !important;
     }
-@media (min-width: 601px) {
-  .product-image-column {
-    position: sticky;
-    top: 20px;
-    align-self: start;
-    height: fit-content;
-  }
-
-  .product-image-column > img {
-    position: static;
-  }
+.product-image-column {
+  position: sticky;
+  top: 100px;
+  align-self: start;
 }
