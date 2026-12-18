@@ -112,11 +112,18 @@
 
         <div class="flyers-field">
           <label for="flyer-bestand-voor">7. Bestand voorkant</label>
+
           <input
             type="file"
             id="flyer-bestand-voor"
+            class="flyer-file-input"
             accept=".pdf,.jpg,.jpeg,.png"
           >
+
+          <label for="flyer-bestand-voor" class="flyer-file-button">
+            Bestand kiezen
+          </label>
+
           <small id="flyer-voor-status">Nog geen bestand geselecteerd.</small>
 
           <div class="flyer-preview-frame">
@@ -126,11 +133,18 @@
 
         <div class="flyers-field" id="flyer-achterkant-veld" hidden>
           <label for="flyer-bestand-achter">Bestand achterkant</label>
+
           <input
             type="file"
             id="flyer-bestand-achter"
+            class="flyer-file-input"
             accept=".pdf,.jpg,.jpeg,.png"
           >
+
+          <label for="flyer-bestand-achter" class="flyer-file-button">
+            Bestand kiezen
+          </label>
+
           <small id="flyer-achter-status">Nog geen bestand geselecteerd.</small>
 
           <div class="flyer-preview-frame">
@@ -141,11 +155,8 @@
         <div class="flyers-checkbox-field">
           <label>
             <input type="checkbox" id="flyer-passend-maken">
-            Aanpassen aan formaat (alleen voor de voorbeeldweergave)
+            Aanpassen aan formaat
           </label>
-          <small>
-            Door deze optie aan te vinken, geef je opdracht om het bestand aan te passen aan het gekozen formaat.
-          </small>
         </div>
 
         <div class="flyers-checkbox-field">
@@ -249,24 +260,6 @@
       a4: {
         normaal: "/images/a4flyernormaal.webp",
         spoed: "/images/a4flyerspoed.webp"
-      }
-    };
-
-    const flyerMaten = {
-      a6: {
-        naam: "A6",
-        horizontaal: "154 × 111 mm",
-        verticaal: "111 × 154 mm"
-      },
-      a5: {
-        naam: "A5",
-        horizontaal: "216 × 154 mm",
-        verticaal: "154 × 216 mm"
-      },
-      a4: {
-        naam: "A4",
-        horizontaal: "303 × 216 mm",
-        verticaal: "216 × 303 mm"
       }
     };
 
@@ -511,15 +504,8 @@
         preview.style.aspectRatio = "auto";
         preview.style.objectFit = passendMaken.checked ? "fill" : "contain";
 
-        frame.style.setProperty(
-          "--bleed-x",
-          `${(3 / breedteMm) * 100}%`
-        );
-
-        frame.style.setProperty(
-          "--bleed-y",
-          `${(3 / hoogteMm) * 100}%`
-        );
+        frame.style.setProperty("--bleed-x", `${(3 / breedteMm) * 100}%`);
+        frame.style.setProperty("--bleed-y", `${(3 / hoogteMm) * 100}%`);
       });
 
       werkSamenvattingBij();
