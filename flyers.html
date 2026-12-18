@@ -624,9 +624,10 @@ function toonFormaatPreview() {
         aantal: 1,
         oplage: oplage,
         productTotalEx: prijs,
-        details:
-          `${formaatNaam} · ${papier} grams MC · ${tijdNaam} · ` +
-          `${orientatie} · ${bedrukking}`,
+details:
+  `${formaatNaam} · ${papier} grams MC · ${tijdNaam} · ` +
+  `${orientatie} · ${bedrukking}` +
+  (passendMaken.checked ? " · Aangepast aan formaat" : ""),
         fileUrl: JSON.stringify({
           voorkant: voorBestandUrl,
           achterkant: bedrukking === "Dubbelzijdig" ? achterBestandUrl : "",
