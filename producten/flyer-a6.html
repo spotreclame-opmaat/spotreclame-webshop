@@ -197,12 +197,11 @@
     line-height: 1.5;
   }
 
-  /* Sticky product image on desktop */
-  @media (min-width: 761px) {
-    .product-image-column {
-      position: sticky;
-      top: 120px;
-    }
+.product-image-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
   }
 
   /* Mobile layout */
