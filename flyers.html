@@ -524,23 +524,41 @@
       controleerBestelling();
     });
 
-    function toonFormaatPreview() {
-      const formaat = formaatSelect.value;
-      const orientatie = gekozenWaarde("flyer-orientatie");
-      const maten = flyerMaten[formaat];
+function toonFormaatPreview() {
+  const formaat = formaatSelect.value;
+  const orientatie = gekozenWaarde("flyer-orientatie");
+  const maten = flyerMaten[formaat];
 
-      if (!maten) return;
+  if (!maten) return;
 
-      const maat = orientatie === "Horizontaal"
-        ? maten.horizontaal
-        : maten.verticaal;
+  const verhoudingen = {
+    a6: { horizontaal: 154 / 111, verticaal: 111 / 154 },
+    a5: { horizontaal: 216 / 154, verticaal: 154 / 216 },
+    a4: { horizontaal: 303 / 216, verticaal: 216 / 303 }
+  };
 
-      melding.textContent = passendMaken.checked
-        ? `Voorbeeldweergave: ${maat} inclusief 3 mm afloop rondom. Je originele bestand blijft ongewijzigd.`
-        : "";
+  const verhouding = verhoudingen[formaat][
+    orientatie === "Horizontaal" ? "horizontaal" : "verticaal"
+  ];
 
-      werkSamenvattingBij();
-    }
+  const previews = [
+    document.getElementById("flyer-voor-preview"),
+    document.getElementById("flyer-achter-preview")
+  ];
+
+  previews.forEach((preview) => {
+    if (!preview.src || preview.style.display === "none") return;
+
+    const breedte = preview.parentElement.clientWidth;
+    preview.style.width = "100%";
+    preview.style.height = `${breedte / verhouding}px`;
+    preview.style.maxHeight = "none";
+    preview.style.aspectRatio = `${verhouding}`;
+    preview.style.objectFit = passendMaken.checked ? "fill" : "contain";
+  });
+
+  werkSamenvattingBij();
+}
 
     formaatSelect.addEventListener("change", function () {
       werkOplagesBij();
