@@ -36,7 +36,35 @@
       display: none !important;
     }
 
-  </style>
+    /* Mobiele uploadknoppen */
+    @media (max-width: 760px) {
+      .product-upload-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .product-upload-grid > * {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+      }
+
+      .product-upload-grid input[type="file"] {
+        width: 100%;
+        min-width: 0;
+        font-size: 11px;
+      }
+
+      .product-upload-grid input[type="file"]::file-selector-button,
+      .product-upload-grid button {
+        font-size: 11px;
+        padding: 8px 6px;
+        max-width: 100%;
+      }
+    }
+
+</style>
 </head>
 
     .product-upload-grid > .vk-hidden {
