@@ -1,1 +1,728 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>Offertemappen bestellen | SpotReclame</title>
+  <meta name="description" content="Bestel offertemappen met 1 mm of 5 mm vulhoogte, full-color bedrukt op 300 grams karton.">
+
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/products/offertemappen.css">
+
+  <script src="/js/header.js" defer></script>
+  <script src="/js/footer.js" defer></script>
+  <script src="/js/product-slider.js" defer></script>
+</head>
+
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="category-page offertemappen-page">
+
+    <h1>Offertemappen bestellen</h1>
+
+    <section class="product-detail offertemappen-product-detail">
+
+      <div class="product-image-column">
+
+        <div class="product-slider" id="offertemap-slider">
+
+          <div class="product-slider-track">
+
+            <img
+              src="/images/offertemap-1mm.jpg"
+              data-key="map_1mm"
+              alt="Offertemap 1 mm"
+            >
+
+            <img
+              src="/images/offertemap-5mm.jpg"
+              data-key="map_5mm"
+              alt="Offertemap 5 mm"
+            >
+
+          </div>
+
+          <button
+            type="button"
+            class="product-slider-arrow product-slider-prev"
+            aria-label="Vorige afbeelding"
+          >‹</button>
+
+          <button
+            type="button"
+            class="product-slider-arrow product-slider-next"
+            aria-label="Volgende afbeelding"
+          >›</button>
+
+          <div class="product-slider-dots"></div>
+
+        </div>
+
+        <div class="product-spec-box">
+
+          <h3>Productspecificaties</h3>
+
+          <ul>
+            <li>Formaat: A3 gevouwen naar A4</li>
+            <li>Vulhoogte: 1 mm of 5 mm</li>
+            <li>Stevig 300 grams karton</li>
+            <li>Enkelzijdig full-color bedrukking</li>
+            <li>Met insteekflap voor visitekaartje</li>
+            <li>Productietijd: 5 tot 6 werkdagen</li>
+            <li>Bestanden: PDF, JPG, JPEG of PNG</li>
+            <li>Resolutie: bij voorkeur 300 DPI</li>
+            <li>Gebruik de juiste werktekening voor de vouw- en stanslijnen.</li>
+          </ul>
+
+          <div class="offertemappen-downloads">
+
+            <a href="/offertemap-1mm.pdf" download>
+              Werktekening 1 mm downloaden (PDF)
+            </a>
+
+            <a href="/offertemap-5mm.pdf" download>
+              Werktekening 5 mm downloaden (PDF)
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="product-detail-content offertemappen-order-content">
+
+        <h2>Stel je offertemappen samen</h2>
+
+        <div class="offertemappen-field">
+
+          <label for="offertemap-type">1. Uitvoering</label>
+
+          <select id="offertemap-type">
+            <option value="map_1mm">1 mm vulhoogte</option>
+            <option value="map_5mm">5 mm vulhoogte</option>
+          </select>
+
+          <small id="offertemap-type-info"></small>
+
+        </div>
+
+        <div class="offertemappen-field">
+
+          <label for="offertemap-formaat">2. Formaat</label>
+
+          <select id="offertemap-formaat">
+            <option>A3 gevouwen naar A4</option>
+          </select>
+
+        </div>
+
+        <div class="offertemappen-field">
+
+          <label for="offertemap-papier">3. Papiersoort</label>
+
+          <select id="offertemap-papier">
+            <option>300 grams karton</option>
+          </select>
+
+        </div>
+
+        <div class="offertemappen-field">
+
+          <label for="offertemap-productietijd">4. Productietijd</label>
+
+          <select id="offertemap-productietijd">
+            <option>5 tot 6 werkdagen</option>
+          </select>
+
+        </div>
+
+        <div class="offertemappen-field">
+
+          <label for="offertemap-oplage">5. Oplage</label>
+
+          <select id="offertemap-oplage">
+            <option value="50">50 stuks</option>
+            <option value="100">100 stuks</option>
+            <option value="250">250 stuks</option>
+            <option value="500">500 stuks</option>
+          </select>
+
+        </div>
+
+        <div class="offertemappen-field">
+
+          <label for="offertemap-bedrukking">6. Bedrukking</label>
+
+          <select id="offertemap-bedrukking">
+            <option>Enkelzijdig full-color</option>
+          </select>
+
+        </div>
+
+        <div class="product-upload-grid">
+
+          <div class="offertemappen-field">
+
+            <label for="offertemap-bestand-voor">
+              7. Bestand voorkant
+            </label>
+
+            <input
+              type="file"
+              id="offertemap-bestand-voor"
+              class="flyer-file-input"
+              accept=".pdf,.jpg,.jpeg,.png"
+            >
+
+            <label
+              for="offertemap-bestand-voor"
+              class="flyer-file-button"
+            >
+              Bestand kiezen
+            </label>
+
+            <small id="offertemap-voor-status" aria-live="polite">
+              Nog geen bestand geselecteerd.
+            </small>
+
+            <div class="offertemap-preview-frame" hidden>
+
+              <img
+                id="offertemap-voor-preview"
+                alt="Voorbeeld voorkant"
+              >
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="offertemappen-checkbox-field">
+
+          <label>
+            <input type="checkbox" id="offertemap-passend-maken">
+            Aanpassen aan formaat
+          </label>
+
+          <small>
+            De vouw- en stanslijnen van de werktekening blijven leidend.
+          </small>
+
+        </div>
+
+        <div class="offertemappen-checkbox-field">
+
+          <label>
+            <input type="checkbox" id="offertemap-bestandscontrole">
+            Technische bestandscontrole (+ € 9,90 excl. btw)
+          </label>
+
+          <small>
+            Wij controleren afmetingen, bestandsformaat, afloop,
+            resolutie en direct zichtbare technische fouten.
+            Bij geconstateerde technische problemen nemen wij
+            contact met je op voordat de productie start.
+            Controle op spelling, inhoud, kleuren en ontwerp
+            is niet inbegrepen. Correcties zijn niet inbegrepen.
+          </small>
+
+        </div>
+
+        <div class="offertemappen-checkbox-field">
+
+          <label>
+            <input type="checkbox" id="offertemap-akkoord">
+
+            Ik ga akkoord met de aangeleverde bestanden en bestelgegevens.
+            Zonder aanvullende bestandscontrole worden mijn bestanden
+            zonder voorafgaande bestandscontrole of terugkoppeling
+            in productie genomen, voor zover technisch uitvoerbaar.
+          </label>
+
+        </div>
+
+        <details class="product-dropdown">
+
+          <summary>Aanleverspecificaties</summary>
+
+          <div class="product-dropdown-content">
+
+            <p id="offertemap-aanleverformaat"></p>
+
+            <p>Gebruik de juiste werktekening voor jouw offertemap.</p>
+
+            <p>
+              Volg de afloop, vouwlijnen en stanslijnen
+              zoals aangegeven in de werktekening.
+              Verander de stansvorm niet.
+            </p>
+
+            <p>Resolutie: bij voorkeur 300 DPI.</p>
+
+            <p>Bestandstype: PDF, JPG, JPEG of PNG.</p>
+
+            <p>Kleurmodus: CMYK.</p>
+
+          </div>
+
+        </details>
+
+        <div class="offertemappen-price-box" aria-live="polite">
+
+          <div class="offertemappen-price-line">
+            <span>Productprijs excl. btw</span>
+            <strong id="offertemap-prijs-ex">–</strong>
+          </div>
+
+          <div
+            class="offertemappen-price-line"
+            id="offertemap-controle-prijsregel"
+            hidden
+          >
+            <span>Bestandscontrole excl. btw</span>
+            <strong>€ 9,90</strong>
+          </div>
+
+          <div class="offertemappen-price-line">
+            <span>BTW (21%)</span>
+            <strong id="offertemap-btw">–</strong>
+          </div>
+
+          <div class="offertemappen-price-line offertemappen-total-line">
+            <span>Totaal incl. btw</span>
+            <strong id="offertemap-prijs-in">–</strong>
+          </div>
+
+          <small>
+            Verzendkosten worden apart berekend.
+          </small>
+
+        </div>
+
+        <div class="offertemappen-order-summary">
+
+          <h3>Je bestelling</h3>
+
+          <p id="offertemap-samenvatting"></p>
+
+        </div>
+
+        <button
+          type="button"
+          class="offertemappen-cart-button"
+          id="offertemap-winkelwagen-knop"
+          disabled
+        >
+          Toevoegen aan winkelwagen
+        </button>
+
+        <p
+          id="offertemap-melding"
+          class="offertemappen-message"
+          role="status"
+        ></p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script type="module">
+
+    const MAP_CATALOG = {
+      map_1mm: {
+        50: 149.50,
+        100: 179.50,
+        250: 229.50,
+        500: 299.50
+      },
+
+      map_5mm: {
+        50: 149.50,
+        100: 179.50,
+        250: 229.50,
+        500: 299.50
+      }
+    };
+
+    const MAP_TYPES = {
+      map_1mm: {
+        label: "1 mm vulhoogte",
+        info: "Ca. 10 vellen",
+        tijd: "5 tot 6 werkdagen"
+      },
+
+      map_5mm: {
+        label: "5 mm vulhoogte",
+        info: "Ca. 50 vellen",
+        tijd: "5 tot 6 werkdagen"
+      }
+    };
+
+    const BESTANDSCONTROLE_PRIJS = 9.90;
+
+    const $ = id => document.getElementById(id);
+
+    const typeSelect = $("offertemap-type");
+    const oplageSelect = $("offertemap-oplage");
+
+    const passendMaken = $("offertemap-passend-maken");
+    const bestandscontrole = $("offertemap-bestandscontrole");
+    const akkoord = $("offertemap-akkoord");
+    const winkelwagenKnop = $("offertemap-winkelwagen-knop");
+
+    const bestand = {
+      url: "",
+      naam: "",
+      bezig: false,
+      previewUrl: "",
+      versie: 0
+    };
+
+    let bestellen = false;
+
+    function euro(bedrag) {
+      return new Intl.NumberFormat("nl-NL", {
+        style: "currency",
+        currency: "EUR"
+      }).format(bedrag);
+    }
+
+    function gekozenType() {
+      return MAP_TYPES[typeSelect.value];
+    }
+
+    function gekozenPrijs() {
+      return MAP_CATALOG[typeSelect.value]?.[oplageSelect.value];
+    }
+
+    function controlePrijs() {
+      return bestandscontrole.checked
+        ? BESTANDSCONTROLE_PRIJS
+        : 0;
+    }
+
+    function werkProductBij() {
+
+      $("offertemap-type-info").textContent =
+        gekozenType().info;
+
+      $("offertemap-aanleverformaat").textContent =
+        "A3 gevouwen naar A4 – " + gekozenType().label + ".";
+
+      const slider = $("offertemap-slider");
+
+      window.initProductSlider?.(slider);
+
+      slider?.productSlider?.select(typeSelect.value);
+
+      werkPrijsBij();
+
+    }
+
+    function werkPrijsBij() {
+
+      const prijs = gekozenPrijs();
+
+      const totaalEx = Math.round(
+        (prijs + controlePrijs()) * 100
+      ) / 100;
+
+      const btw = Math.round(totaalEx * 21) / 100;
+
+      $("offertemap-controle-prijsregel").hidden =
+        !bestandscontrole.checked;
+
+      $("offertemap-prijs-ex").textContent = euro(prijs);
+
+      $("offertemap-btw").textContent = euro(btw);
+
+      $("offertemap-prijs-in").textContent =
+        euro(totaalEx + btw);
+
+      $("offertemap-samenvatting").textContent =
+        `A3 gevouwen naar A4 · ${gekozenType().label} · ` +
+        `300 grams karton · ${gekozenType().tijd} · ` +
+        `Enkelzijdig · ${oplageSelect.value} stuks` +
+
+        (passendMaken.checked
+          ? " · Aanpassen aan formaat"
+          : "") +
+
+        (bestandscontrole.checked
+          ? " · Technische bestandscontrole (+ € 9,90 excl. btw)"
+          : " · Geen bestandscontrole");
+
+      controleerBestelling();
+
+    }
+
+    function controleerBestelling() {
+
+      winkelwagenKnop.disabled = !(
+        gekozenPrijs() !== undefined &&
+        bestand.url &&
+        !bestand.bezig &&
+        akkoord.checked &&
+        !bestellen
+      );
+
+    }
+
+    async function uploadOffertemapBestand() {
+
+      const input = $("offertemap-bestand-voor");
+
+      const status = $("offertemap-voor-status");
+
+      const preview = $("offertemap-voor-preview");
+
+      const frame = preview.parentElement;
+
+      const versie = ++bestand.versie;
+
+      if (bestand.previewUrl) {
+        URL.revokeObjectURL(bestand.previewUrl);
+      }
+
+      bestand.previewUrl = "";
+      bestand.url = "";
+      bestand.naam = "";
+      bestand.bezig = false;
+
+      frame.hidden = true;
+
+      preview.removeAttribute("src");
+
+      const file = input.files[0];
+
+      if (!file) {
+
+        status.textContent =
+          "Nog geen bestand geselecteerd.";
+
+        controleerBestelling();
+        return;
+
+      }
+
+      const toegestaneTypes = [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+      ];
+
+      if (!toegestaneTypes.includes(file.type)) {
+
+        status.textContent =
+          "Alleen PDF, JPG en PNG zijn toegestaan.";
+
+        input.value = "";
+
+        controleerBestelling();
+        return;
+
+      }
+
+      bestand.naam = file.name;
+      bestand.bezig = true;
+
+      status.textContent = "Bestand wordt geüpload...";
+
+      controleerBestelling();
+
+      if (file.type.startsWith("image/")) {
+
+        bestand.previewUrl = URL.createObjectURL(file);
+
+        preview.src = bestand.previewUrl;
+
+        frame.hidden = false;
+
+      }
+
+      try {
+
+        const safeName = file.name.replace(
+          /[^a-zA-Z0-9._-]/g,
+          "_"
+        );
+
+        const pathname =
+          `bestellingen/${Date.now()}-offertemap-${safeName}`;
+
+        const { upload } = await import(
+          "https://esm.sh/@vercel/blob/client"
+        );
+
+        const blob = await upload(pathname, file, {
+          access: "public",
+          handleUploadUrl: "/api/upload"
+        });
+
+        if (versie !== bestand.versie) return;
+
+        if (!blob?.url) {
+          throw new Error("Geen bestandslink ontvangen");
+        }
+
+        bestand.url = blob.url;
+
+        status.textContent = `Geüpload: ${file.name}`;
+
+      } catch (error) {
+
+        if (versie !== bestand.versie) return;
+
+        bestand.url = "";
+
+        status.textContent =
+          "Upload mislukt. Kies het bestand opnieuw.";
+
+        input.value = "";
+
+        console.error(error);
+
+      } finally {
+
+        if (versie === bestand.versie) {
+
+          bestand.bezig = false;
+
+          controleerBestelling();
+
+        }
+
+      }
+
+    }
+
+    typeSelect.addEventListener("change", werkProductBij);
+
+    oplageSelect.addEventListener("change", werkPrijsBij);
+
+    bestandscontrole.addEventListener("change", werkPrijsBij);
+
+    passendMaken.addEventListener("change", werkPrijsBij);
+
+    akkoord.addEventListener("change", controleerBestelling);
+
+    $("offertemap-bestand-voor").addEventListener(
+      "change",
+      uploadOffertemapBestand
+    );
+
+    winkelwagenKnop.addEventListener("click", async () => {
+
+      const melding = $("offertemap-melding");
+
+      melding.textContent = "";
+
+      if (bestellen || bestand.bezig) return;
+
+      if (!bestand.url || !akkoord.checked) {
+
+        melding.textContent =
+          "Upload eerst je bestand en ga akkoord met de bestelgegevens.";
+
+        return;
+
+      }
+
+      if (
+        typeof window.addToCart !== "function" ||
+        typeof window.openCartModal !== "function"
+      ) {
+
+        melding.textContent =
+          "De winkelwagen is momenteel niet beschikbaar.";
+
+        return;
+
+      }
+
+      const uitvoering = gekozenType();
+
+      const oplage = Number(oplageSelect.value);
+
+      const fitNote = passendMaken.checked
+        ? " | Pas aan op formaat (Fit to size)"
+        : "";
+
+      const controleNote = bestandscontrole.checked
+        ? " | Technische bestandscontrole (+ € 9,90 excl. btw)"
+        : " | Geen bestandscontrole";
+
+      const product = {
+
+        type: "offertemappen",
+
+        variantKey: typeSelect.value,
+
+        title:
+          `Offertemap - ${uitvoering.label} - ${oplage} stuks`,
+
+        aantal: 1,
+
+        oplage: oplage,
+
+        formaat: "A3 gevouwen naar A4",
+
+        productTotalEx: Math.round(
+          (gekozenPrijs() + controlePrijs()) * 100
+        ) / 100,
+
+        details:
+          `A3 gevouwen naar A4 | ${uitvoering.label} | ` +
+          `300 grams karton | Enkelzijdig | ${uitvoering.tijd}` +
+          fitNote + controleNote,
+
+        fileUrl: bestand.url,
+
+        bestandscontrole: bestandscontrole.checked,
+
+        bestandscontrolePrijsEx: controlePrijs()
+
+      };
+
+      bestellen = true;
+
+      controleerBestelling();
+
+      try {
+
+        await window.addToCart(product);
+
+        window.openCartModal();
+
+      } catch (error) {
+
+        melding.textContent =
+          "Toevoegen aan de winkelwagen is niet gelukt.";
+
+        console.error(error);
+
+      } finally {
+
+        bestellen = false;
+
+        controleerBestelling();
+
+      }
+
+    });
+
+    werkProductBij();
+
+  </script>
+
+</body>
+</html>
