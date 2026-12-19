@@ -1,1 +1,944 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>Posters bestellen | SpotReclame</title>
+  <meta name="description" content="Bestel posters op papier of watervast PVC doek. Ook A3 spoedposters.">
+
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/products/posters.css">
+
+  <script src="/js/header.js" defer></script>
+  <script src="/js/footer.js" defer></script>
+  <script src="/js/product-slider.js" defer></script>
+</head>
+
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="category-page posters-page">
+
+    <h1>Posters bestellen</h1>
+
+    <section class="product-detail posters-product-detail">
+
+      <div class="product-image-column">
+
+        <div class="product-slider" id="poster-slider">
+
+          <div class="product-slider-track">
+
+            <img
+              src="/images/a2-poster.jpg"
+              data-key="a2"
+              alt="A2 Poster"
+            >
+
+            <img
+              src="/images/a1-poster.jpg"
+              data-key="a1"
+              alt="A1 Poster"
+            >
+
+            <img
+              src="/images/a0-poster.jpg"
+              data-key="a0"
+              alt="A0 Poster"
+            >
+
+            <img
+              src="/images/a3-poster.jpg"
+              data-key="a3"
+              alt="A3 Poster formaat"
+            >
+
+            <img
+              src="/images/a3-poster-spoed.jpg"
+              data-key="a3_spoed"
+              alt="A3 Poster Spoed"
+            >
+
+          </div>
+
+          <button
+            type="button"
+            class="product-slider-arrow product-slider-prev"
+            aria-label="Vorige afbeelding"
+          >‹</button>
+
+          <button
+            type="button"
+            class="product-slider-arrow product-slider-next"
+            aria-label="Volgende afbeelding"
+          >›</button>
+
+          <div class="product-slider-dots"></div>
+
+        </div>
+
+        <small id="poster-afbeelding-melding" hidden></small>
+
+        <div class="product-spec-box">
+
+          <h3>Productspecificaties</h3>
+
+          <ul>
+            <li>Formaten: A0, A1, A2, A3, B1 en B2</li>
+            <li>Enkelzijdig full-color bedrukking</li>
+            <li>Posterpapier of watervast PVC doek</li>
+            <li>Normale productietijd: 3 tot 4 werkdagen</li>
+            <li>A3 spoed: 1 tot 2 werkdagen</li>
+            <li>3 mm afloop rondom</li>
+            <li>Veiligheidsmarge: 3 mm</li>
+            <li>Bestanden: PDF, JPG, JPEG of PNG</li>
+            <li>Resolutie: bij voorkeur 300 DPI</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+      <div class="product-detail-content posters-order-content">
+
+        <h2>Stel je posters samen</h2>
+
+        <div class="posters-field">
+
+          <label for="poster-type">1. Uitvoering</label>
+
+          <select id="poster-type">
+            <option value="papier">Posterpapier</option>
+            <option value="pvc">PVC doek – Watervast</option>
+            <option value="a3_spoed">A3 Posterpapier – Spoed</option>
+          </select>
+
+          <small id="poster-type-info"></small>
+
+        </div>
+
+        <div class="posters-field">
+
+          <label for="poster-formaat">2. Formaat</label>
+
+          <select id="poster-formaat"></select>
+
+        </div>
+
+        <div class="posters-field">
+
+          <label for="poster-productietijd">3. Productietijd</label>
+
+          <select id="poster-productietijd">
+            <option>Normaal – 3 tot 4 werkdagen</option>
+          </select>
+
+        </div>
+
+        <div class="posters-field">
+
+          <label for="poster-oplage">4. Oplage</label>
+
+          <select id="poster-oplage"></select>
+
+        </div>
+
+        <div class="posters-field">
+
+          <label for="poster-bedrukking">5. Bedrukking</label>
+
+          <select id="poster-bedrukking">
+            <option value="Enkelzijdig">Enkelzijdig full-color</option>
+          </select>
+
+        </div>
+
+        <div class="product-upload-grid">
+
+          <div class="posters-field">
+
+            <label for="poster-bestand-voor">
+              6. Bestand voorkant
+            </label>
+
+            <input
+              type="file"
+              id="poster-bestand-voor"
+              class="flyer-file-input"
+              accept=".pdf,.jpg,.jpeg,.png"
+            >
+
+            <label
+              for="poster-bestand-voor"
+              class="flyer-file-button"
+            >
+              Bestand kiezen
+            </label>
+
+            <small id="poster-voor-status" aria-live="polite">
+              Nog geen bestand geselecteerd.
+            </small>
+
+            <div class="poster-preview-frame" hidden>
+
+              <img
+                id="poster-voor-preview"
+                alt="Voorbeeld voorkant"
+              >
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="posters-checkbox-field">
+
+          <label>
+            <input
+              type="checkbox"
+              id="poster-passend-maken"
+            >
+            Aanpassen aan formaat
+          </label>
+
+        </div>
+
+        <div class="posters-checkbox-field">
+
+          <label>
+            <input
+              type="checkbox"
+              id="poster-bestandscontrole"
+            >
+            Technische bestandscontrole (+ € 9,90 excl. btw)
+          </label>
+
+          <small>
+            Wij controleren afmetingen, bestandsformaat, afloop,
+            resolutie en direct zichtbare technische fouten.
+            Bij geconstateerde technische problemen nemen wij
+            contact met je op voordat de productie start.
+            Controle op spelling, inhoud, kleuren en ontwerp
+            is niet inbegrepen. Correcties zijn niet inbegrepen.
+          </small>
+
+        </div>
+
+        <div class="posters-checkbox-field">
+
+          <label>
+            <input
+              type="checkbox"
+              id="poster-akkoord"
+            >
+            Ik ga akkoord met de aangeleverde bestanden en bestelgegevens.
+            Zonder aanvullende bestandscontrole worden mijn bestanden
+            zonder voorafgaande bestandscontrole of terugkoppeling
+            in productie genomen, voor zover technisch uitvoerbaar.
+          </label>
+
+        </div>
+
+        <details class="product-dropdown">
+
+          <summary>Aanleverspecificaties</summary>
+
+          <div class="product-dropdown-content">
+
+            <p id="poster-aanleverformaat"></p>
+
+            <p>3 mm afloop rondom.</p>
+
+            <p>Veiligheidsmarge: 3 mm.</p>
+
+            <p>Resolutie: bij voorkeur 300 DPI.</p>
+
+            <p>Bestandstype: PDF, JPG, JPEG of PNG.</p>
+
+            <p>Kleurmodus: CMYK.</p>
+
+          </div>
+
+        </details>
+
+        <div class="posters-price-box">
+
+          <div class="posters-price-line">
+            <span>Productprijs excl. btw</span>
+            <strong id="poster-prijs-ex">–</strong>
+          </div>
+
+          <div
+            class="posters-price-line"
+            id="poster-controle-prijsregel"
+            hidden
+            style="display: none;"
+          >
+            <span>Bestandscontrole excl. btw</span>
+            <strong>€ 9,90</strong>
+          </div>
+
+          <div class="posters-price-line">
+            <span>BTW (21%)</span>
+            <strong id="poster-btw">–</strong>
+          </div>
+
+          <div class="posters-price-line posters-total-line">
+            <span>Totaal incl. btw</span>
+            <strong id="poster-prijs-in">–</strong>
+          </div>
+
+          <small>
+            Verzendkosten worden apart berekend.
+          </small>
+
+        </div>
+
+        <div class="posters-order-summary">
+
+          <h3>Je bestelling</h3>
+
+          <p id="poster-samenvatting"></p>
+
+        </div>
+
+        <button
+          type="button"
+          class="posters-cart-button"
+          id="poster-winkelwagen-knop"
+          disabled
+        >
+          Toevoegen aan winkelwagen
+        </button>
+
+        <p
+          id="poster-melding"
+          class="posters-message"
+          role="status"
+        ></p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script type="module">
+
+    import { upload } from 'https://esm.sh/@vercel/blob/client';
+
+    const POSTER_CATALOG = {
+
+      papier: {
+        a2: 8.90,
+        b2: 9.90,
+        a1: 10.90,
+        b1: 12.90,
+        a0: 15.90
+      },
+
+      pvc: {
+        a2: 9.90,
+        b2: 11.90,
+        a1: 12.90,
+        b1: 13.90,
+        a0: 16.90
+      },
+
+      a3_spoed: {
+        a3_spoed: 1.99
+      }
+
+    };
+
+    const POSTER_META = {
+
+      a2: {
+        label: "A2 (420 × 594 mm)",
+        breedte: 420,
+        hoogte: 594
+      },
+
+      b2: {
+        label: "B2 (500 × 700 mm)",
+        breedte: 500,
+        hoogte: 700
+      },
+
+      a1: {
+        label: "A1 (594 × 841 mm)",
+        breedte: 594,
+        hoogte: 841
+      },
+
+      b1: {
+        label: "B1 (700 × 1000 mm)",
+        breedte: 700,
+        hoogte: 1000
+      },
+
+      a0: {
+        label: "A0 (841 × 1189 mm)",
+        breedte: 841,
+        hoogte: 1189
+      },
+
+      a3_spoed: {
+        label: "A3 (297 × 420 mm)",
+        breedte: 297,
+        hoogte: 420
+      }
+
+    };
+
+    const POSTER_TYPES = {
+
+      papier: {
+        label: "Posterpapier",
+        info: "Hoge kwaliteit posterpapier · Binnen en stoepborden",
+        tijd: "Normaal – 3 tot 4 werkdagen"
+      },
+
+      pvc: {
+        label: "PVC doek – Watervast",
+        info: "Scheurvast en weerbestendig · Ideaal voor buiten",
+        tijd: "Normaal – 3 tot 4 werkdagen"
+      },
+
+      a3_spoed: {
+        label: "A3 Posterpapier – Spoed",
+        info: "Extra snelle productie",
+        tijd: "Spoed – 1 tot 2 werkdagen"
+      }
+
+    };
+
+    const BESTANDSCONTROLE_PRIJS = 9.90;
+
+    const $ = id => document.getElementById(id);
+
+    const typeSelect = $("poster-type");
+    const formaatSelect = $("poster-formaat");
+    const tijdSelect = $("poster-productietijd");
+    const oplageSelect = $("poster-oplage");
+
+    const passendMaken = $("poster-passend-maken");
+    const bestandscontrole = $("poster-bestandscontrole");
+    const akkoord = $("poster-akkoord");
+    const winkelwagenKnop = $("poster-winkelwagen-knop");
+
+    const bestand = {
+      url: "",
+      naam: "",
+      bezig: false,
+      previewUrl: "",
+      versie: 0
+    };
+
+    let bestellen = false;
+
+    function euro(bedrag) {
+
+      return new Intl.NumberFormat("nl-NL", {
+        style: "currency",
+        currency: "EUR"
+      }).format(bedrag);
+
+    }
+
+    function gekozenMeta() {
+      return POSTER_META[formaatSelect.value];
+    }
+
+    function gekozenType() {
+      return POSTER_TYPES[typeSelect.value];
+    }
+
+    function gekozenStukPrijs() {
+
+      return POSTER_CATALOG[typeSelect.value]?.[
+        formaatSelect.value
+      ];
+
+    }
+
+    function gekozenPrijs() {
+
+      return Math.round(
+        gekozenStukPrijs() * Number(oplageSelect.value) * 100
+      ) / 100;
+
+    }
+
+    function controlePrijs() {
+
+      return bestandscontrole.checked
+        ? BESTANDSCONTROLE_PRIJS
+        : 0;
+
+    }
+
+    function vulOplages() {
+
+      for (let i = 1; i <= 25; i++) {
+
+        const optie = document.createElement("option");
+
+        optie.value = String(i);
+
+        optie.textContent =
+          i === 1 ? "1 stuk" : `${i} stuks`;
+
+        oplageSelect.appendChild(optie);
+
+      }
+
+    }
+
+    function werkFormatenBij() {
+
+      const vorige = formaatSelect.value;
+
+      const catalogus = POSTER_CATALOG[typeSelect.value];
+
+      formaatSelect.innerHTML = "";
+
+      Object.keys(catalogus).forEach(key => {
+
+        const optie = document.createElement("option");
+
+        optie.value = key;
+
+        optie.textContent = POSTER_META[key].label;
+
+        formaatSelect.appendChild(optie);
+
+      });
+
+      if (catalogus[vorige] !== undefined) {
+        formaatSelect.value = vorige;
+      }
+
+      tijdSelect.options[0].textContent =
+        gekozenType().tijd;
+
+      $("poster-type-info").textContent =
+        gekozenType().info;
+
+      werkProductBij();
+
+    }
+
+    function werkAfbeeldingBij() {
+
+      const key = formaatSelect.value;
+
+      const slider = $("poster-slider");
+
+      const melding = $("poster-afbeelding-melding");
+
+      window.initProductSlider?.(slider);
+
+      if (key === "b1" || key === "b2") {
+
+        melding.hidden = false;
+
+        melding.textContent =
+          `Voor ${key.toUpperCase()} is nog geen aparte productafbeelding beschikbaar.`;
+
+        return;
+
+      }
+
+      melding.hidden = true;
+
+      slider?.productSlider?.select(key);
+
+    }
+
+    function werkProductBij() {
+
+      const meta = gekozenMeta();
+
+      $("poster-aanleverformaat").textContent =
+        `Netto formaat: ${meta.breedte} × ${meta.hoogte} mm. ` +
+        `PDF-formaat: ${meta.breedte + 6} × ${meta.hoogte + 6} mm.`;
+
+      werkAfbeeldingBij();
+
+      werkPreviewBij();
+
+      werkPrijsBij();
+
+    }
+
+    function werkPrijsBij() {
+
+      const prijs = gekozenPrijs();
+
+      const totaalEx = Math.round(
+        (prijs + controlePrijs()) * 100
+      ) / 100;
+
+      const btw = Math.round(
+        totaalEx * 21
+      ) / 100;
+
+      const controlePrijsregel =
+        $("poster-controle-prijsregel");
+
+      controlePrijsregel.hidden =
+        !bestandscontrole.checked;
+
+      controlePrijsregel.style.display =
+        bestandscontrole.checked ? "flex" : "none";
+
+      $("poster-prijs-ex").textContent =
+        euro(prijs);
+
+      $("poster-btw").textContent =
+        euro(btw);
+
+      $("poster-prijs-in").textContent =
+        euro(totaalEx + btw);
+
+      $("poster-samenvatting").textContent =
+        `${gekozenMeta().label} · ${gekozenType().label} · ` +
+        `${gekozenType().tijd} · Enkelzijdig · ` +
+        `${oplageSelect.options[oplageSelect.selectedIndex].textContent}` +
+        (passendMaken.checked
+          ? " · Aangepast aan formaat"
+          : "") +
+        (bestandscontrole.checked
+          ? " · Technische bestandscontrole (+ € 9,90 excl. btw)"
+          : " · Geen bestandscontrole");
+
+      controleerBestelling();
+
+    }
+
+    function werkPreviewBij() {
+
+      const meta = gekozenMeta();
+
+      const preview = $("poster-voor-preview");
+
+      const frame = preview.parentElement;
+
+      const breedte = meta.breedte + 6;
+      const hoogte = meta.hoogte + 6;
+
+      frame.style.aspectRatio =
+        `${breedte} / ${hoogte}`;
+
+      preview.style.objectFit =
+        passendMaken.checked ? "fill" : "contain";
+
+      frame.style.setProperty(
+        "--bleed-x",
+        `${3 / breedte * 100}%`
+      );
+
+      frame.style.setProperty(
+        "--bleed-y",
+        `${3 / hoogte * 100}%`
+      );
+
+    }
+
+    function controleerBestelling() {
+
+      winkelwagenKnop.disabled = !(
+        gekozenStukPrijs() !== undefined &&
+        bestand.url &&
+        !bestand.bezig &&
+        akkoord.checked &&
+        !bestellen
+      );
+
+    }
+
+    async function uploadPosterBestand() {
+
+      const input = $("poster-bestand-voor");
+
+      const status = $("poster-voor-status");
+
+      const preview = $("poster-voor-preview");
+
+      const frame = preview.parentElement;
+
+      const versie = ++bestand.versie;
+
+      if (bestand.previewUrl) {
+        URL.revokeObjectURL(bestand.previewUrl);
+      }
+
+      bestand.previewUrl = "";
+      bestand.url = "";
+      bestand.naam = "";
+      bestand.bezig = false;
+
+      frame.hidden = true;
+
+      preview.removeAttribute("src");
+
+      const file = input.files[0];
+
+      if (!file) {
+
+        status.textContent =
+          "Nog geen bestand geselecteerd.";
+
+        controleerBestelling();
+
+        return;
+
+      }
+
+      const toegestaneTypes = [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+      ];
+
+      if (!toegestaneTypes.includes(file.type)) {
+
+        status.textContent =
+          "Alleen PDF, JPG en PNG zijn toegestaan.";
+
+        input.value = "";
+
+        controleerBestelling();
+
+        return;
+
+      }
+
+      bestand.naam = file.name;
+      bestand.bezig = true;
+
+      status.textContent =
+        "Bestand wordt geüpload...";
+
+      controleerBestelling();
+
+      if (file.type.startsWith("image/")) {
+
+        bestand.previewUrl = URL.createObjectURL(file);
+
+        preview.src = bestand.previewUrl;
+
+        frame.hidden = false;
+
+        werkPreviewBij();
+
+      }
+
+      try {
+
+        const safeName = file.name.replace(
+          /[^a-zA-Z0-9._-]/g,
+          "_"
+        );
+
+        const pathname =
+          `bestellingen/${Date.now()}-poster-${safeName}`;
+
+        const blob = await upload(pathname, file, {
+          access: "public",
+          handleUploadUrl: "/api/upload"
+        });
+
+        if (versie !== bestand.versie) return;
+
+        if (!blob?.url) {
+          throw new Error("Geen bestandslink ontvangen");
+        }
+
+        bestand.url = blob.url;
+
+        status.textContent =
+          `Geüpload: ${file.name}`;
+
+      } catch (error) {
+
+        if (versie !== bestand.versie) return;
+
+        bestand.url = "";
+
+        status.textContent =
+          "Upload mislukt. Kies het bestand opnieuw.";
+
+        input.value = "";
+
+        console.error(error);
+
+      } finally {
+
+        if (versie === bestand.versie) {
+
+          bestand.bezig = false;
+
+          controleerBestelling();
+
+        }
+
+      }
+
+    }
+
+    typeSelect.addEventListener(
+      "change",
+      werkFormatenBij
+    );
+
+    formaatSelect.addEventListener(
+      "change",
+      werkProductBij
+    );
+
+    oplageSelect.addEventListener(
+      "change",
+      werkPrijsBij
+    );
+
+    bestandscontrole.addEventListener(
+      "change",
+      werkPrijsBij
+    );
+
+    passendMaken.addEventListener("change", () => {
+
+      werkPreviewBij();
+
+      werkPrijsBij();
+
+    });
+
+    akkoord.addEventListener(
+      "change",
+      controleerBestelling
+    );
+
+    $("poster-bestand-voor").addEventListener(
+      "change",
+      uploadPosterBestand
+    );
+
+    winkelwagenKnop.addEventListener("click", async () => {
+
+      const melding = $("poster-melding");
+
+      melding.textContent = "";
+
+      if (bestellen) return;
+
+      if (!bestand.url || !akkoord.checked) {
+
+        melding.textContent =
+          "Upload eerst je bestand en ga akkoord met de bestelgegevens.";
+
+        return;
+
+      }
+
+      if (
+        typeof window.addToCart !== "function" ||
+        typeof window.openCartModal !== "function"
+      ) {
+
+        melding.textContent =
+          "De winkelwagen is momenteel niet beschikbaar.";
+
+        return;
+
+      }
+
+      const meta = gekozenMeta();
+
+      const uitvoering = gekozenType();
+
+      const oplage = Number(oplageSelect.value);
+
+      const fitNote = passendMaken.checked
+        ? " | Pas aan op formaat (Fit to size)"
+        : "";
+
+      const controleNote = bestandscontrole.checked
+        ? " | Technische bestandscontrole (+ € 9,90 excl. btw)"
+        : " | Geen bestandscontrole";
+
+      const product = {
+
+        type: "posters",
+
+        variantKey: typeSelect.value,
+
+        title:
+          `Poster ${meta.label} - ${uitvoering.label} - ` +
+          `${oplage} ${oplage === 1 ? "stuk" : "stuks"}`,
+
+        aantal: 1,
+
+        oplage: oplage,
+
+        formaat: meta.label,
+
+        productTotalEx: Math.round(
+          (gekozenPrijs() + controlePrijs()) * 100
+        ) / 100,
+
+        details:
+          `${meta.label} | ${uitvoering.label} | ` +
+          `Enkelzijdig | ${uitvoering.tijd}` +
+          fitNote + controleNote,
+
+        fileUrl: bestand.url,
+
+        bestandscontrole: bestandscontrole.checked,
+
+        bestandscontrolePrijsEx: controlePrijs()
+
+      };
+
+      bestellen = true;
+
+      controleerBestelling();
+
+      try {
+
+        await window.addToCart(product);
+
+        window.openCartModal();
+
+      } catch (error) {
+
+        melding.textContent =
+          "Toevoegen aan de winkelwagen is niet gelukt.";
+
+        console.error(error);
+
+      } finally {
+
+        bestellen = false;
+
+        controleerBestelling();
+
+      }
+
+    });
+
+    vulOplages();
+
+    werkFormatenBij();
+
+  </script>
+
+</body>
+</html>
