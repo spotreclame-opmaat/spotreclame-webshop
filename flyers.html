@@ -494,17 +494,18 @@ function gekozenWaarde(naam) {
       controleerBestelling();
     }
 
-    function werkAfbeeldingBij() {
-      const formaat = formaatSelect.value;
-      const tijd = tijdSelect.value;
+function werkAfbeeldingBij() {
 
-      if (formaat && flyerAfbeeldingen[formaat]) {
-        afbeelding.src = flyerAfbeeldingen[formaat][tijd];
+  const formaat = formaatSelect.value;
+  const tijd = tijdSelect.value;
 
-        afbeelding.alt =
-          `${formaat.toUpperCase()} flyers - ${tijd}`;
-      }
-    }
+  const slider = document.getElementById("flyer-slider");
+
+  if (slider?.productSlider) {
+    slider.productSlider.select(formaat, tijd);
+  }
+
+}
 
     function werkBedrukkingBij() {
       const dubbelzijdig =
