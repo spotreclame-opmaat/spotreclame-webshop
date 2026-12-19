@@ -1222,3 +1222,13 @@ body * {
 .vk-file-button:hover {
   background: #ea580c !important;
 }
+/* Productspecificaties - mobiele weergave */
+@media (max-width: 600px) {
+  .product-image-column .product-spec-box {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #f97316 !important;
+    border-radius: 8px;
+  }
+}
