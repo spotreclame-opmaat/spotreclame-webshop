@@ -347,13 +347,10 @@
       }).format(bedrag);
     }
 
-    function gekozenWaarde(naam) {
-      const keuze = document.querySelector(
-        `input[name="${naam}"]:checked`
-      );
-
-      return keuze ? keuze.value : "";
-    }
+function gekozenWaarde(naam) {
+  const keuze = document.getElementById(naam);
+  return keuze ? keuze.value : "";
+}
 
     function gekozenPrijsSleutel() {
       const formaat = formaatSelect.value;
