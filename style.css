@@ -1331,12 +1331,25 @@ body * {
   border: none;
   border-radius: 50%;
   background: #f97316;
-  color: #fff;
-  font-size: 30px;
-  font-weight: 800;
-  line-height: 1;
+  font-size: 0 !important;
   cursor: pointer;
   z-index: 3;
+}
+
+.product-slider-arrow::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-top: 3px solid #fff;
+  border-right: 3px solid #fff;
+}
+
+.product-slider-prev::before {
+  transform: translateX(2px) rotate(-135deg);
+}
+
+.product-slider-next::before {
+  transform: translateX(-2px) rotate(45deg);
 }
 
 .product-slider-prev {
