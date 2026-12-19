@@ -1244,3 +1244,28 @@ body * {
   margin-left: 0 !important;
   padding-left: 0 !important;
 }
+/* Bestandsupload naast elkaar */
+
+.product-upload-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  align-items: start;
+}
+
+.product-upload-grid:has(> [hidden]) {
+  grid-template-columns: 1fr;
+}
+
+.product-upload-grid > [hidden] {
+  display: none !important;
+}
+
+.product-upload-grid .flyer-file-button {
+  width: 100%;
+  max-width: 190px;
+  box-sizing: border-box;
+  padding-left: 8px;
+  padding-right: 8px;
+}
