@@ -1364,9 +1364,10 @@ body * {
 
 @media (max-width: 760px) {
 
-  .product-slider-track img {
-    height: 260px;
-  }
+.product-slider-track img {
+  height: auto;
+  max-height: 260px;
+}
 
   .product-slider-arrow {
     width: 28px;
