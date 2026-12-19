@@ -1,4 +1,7 @@
-/* Flyers bestelpagina */
+/* =========================================
+   PRODUCT BESTELPAGINA'S - GEZAMENLIJKE BASIS
+   Flyers is het ontwerpvoorbeeld
+========================================= */
 
 .flyers-page {
   padding-bottom: 40px;
@@ -11,11 +14,17 @@
   max-width: 700px;
 }
 
-.flyers-product-detail {
+/* =========================================
+   PRODUCT FRAME EN KOLOMMEN
+========================================= */
+
+.flyers-product-detail,
+.vk-product-detail {
   align-items: start;
 }
 
-.flyers-product-detail .product-image-column > img {
+.flyers-product-detail .product-image-column > img,
+.vk-product-detail .product-image-column > img {
   display: block;
   width: 100%;
   height: auto;
@@ -34,7 +43,12 @@
   font-size: 24px;
 }
 
-.flyers-field {
+/* =========================================
+   GEZAMENLIJKE FORMULIERVELDEN
+========================================= */
+
+.flyers-field,
+.vk-field {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -42,35 +56,61 @@
 }
 
 .flyers-field > label,
-.flyers-label {
+.flyers-label,
+.vk-field > label {
   display: block;
   font-weight: 600;
   color: #292929;
 }
 
 .flyers-field select,
-.flyers-field input[type="file"] {
+.vk-field select,
+.flyers-field input[type="file"],
+.vk-field input[type="file"] {
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;
   border: 1px solid #d1d5db;
   border-radius: 7px;
-  background: #fff;
+  background-color: #fff;
   color: #292929;
   font: inherit;
   box-sizing: border-box;
 }
 
 .flyers-field select:focus,
-.flyers-field input:focus {
+.flyers-field input:focus,
+.vk-field select:focus,
+.vk-field input:focus {
   outline: 2px solid #f97316;
   outline-offset: 1px;
 }
 
-.flyers-field select:disabled {
-  background: #f3f4f6;
+.flyers-field select:disabled,
+.vk-field select:disabled {
+  background-color: #f3f4f6;
   cursor: not-allowed;
 }
+
+/* Grote oranje dropdown pijlen */
+
+.flyers-page .flyers-order-content .flyers-field select,
+.flyers-page .flyers-order-content .vk-field select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+
+  background-color: #ffffff !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M7 12 L18 24 L29 12' fill='none' stroke='%23f97316' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 14px center !important;
+  background-size: 32px 32px !important;
+  padding-right: 58px !important;
+}
+
+/* =========================================
+   RADIO EN CHECKBOX
+========================================= */
 
 .flyers-radio-group {
   display: flex;
@@ -97,6 +137,60 @@
   line-height: 1.5;
 }
 
+/* =========================================
+   BESTAND KIEZEN - GEZAMENLIJKE KNOP
+========================================= */
+
+.flyer-file-input,
+.vk-file-input {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
+}
+
+.flyer-file-button,
+.vk-file-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 190px !important;
+  min-height: 52px !important;
+  box-sizing: border-box !important;
+  padding: 12px 24px !important;
+  margin: 10px 0 !important;
+  background: #f97316 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-family: "Barlow", sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+}
+
+.flyer-file-button:hover,
+.vk-file-button:hover {
+  background: #ea580c !important;
+}
+
+.flyer-file-input:focus + .flyer-file-button,
+.vk-file-input:focus + .vk-file-button {
+  outline: 3px solid rgba(249, 115, 22, 0.3) !important;
+  outline-offset: 3px !important;
+}
+
+/* =========================================
+   BESTANDSVOORBEELD
+========================================= */
+
 .flyer-upload-preview {
   display: none;
   width: 100%;
@@ -107,6 +201,10 @@
   padding: 6px;
   box-sizing: border-box;
 }
+
+/* =========================================
+   CHECKBOX VELDEN
+========================================= */
 
 .flyers-checkbox-field {
   display: flex;
@@ -132,6 +230,10 @@
   margin-top: 4px;
   flex-shrink: 0;
 }
+
+/* =========================================
+   PRIJS
+========================================= */
 
 .flyers-price-box {
   padding: 16px;
@@ -173,6 +275,10 @@
   color: #666;
 }
 
+/* =========================================
+   BESTEL SAMENVATTING
+========================================= */
+
 .flyers-order-summary {
   padding: 14px;
   border: 1px solid #e5e7eb;
@@ -191,6 +297,10 @@
   color: #555;
   line-height: 1.6;
 }
+
+/* =========================================
+   WINKELWAGEN KNOP
+========================================= */
 
 .flyers-cart-button {
   width: 100%;
@@ -236,59 +346,10 @@
   color: #292929;
 }
 
-/* Mobiele weergave */
+/* =========================================
+   FLYER PREVIEW - 3 MM AFLOOP
+========================================= */
 
-@media (max-width: 600px) {
-  .flyers-page {
-    padding-bottom: 24px;
-  }
-
-  .flyers-intro {
-    padding: 0 12px;
-    font-size: 14px;
-  }
-
-  .flyers-product-detail {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding: 14px;
-  }
-
-  .flyers-product-detail .product-image-column,
-  .flyers-product-detail .product-detail-content {
-    width: 100%;
-    padding-top: 15px;
-  }
-
-  .flyers-product-detail .product-image-column > img {
-    max-height: 260px;
-  }
-
-  .flyers-order-content h2 {
-    font-size: 21px;
-  }
-
-  .flyers-radio-group {
-    gap: 12px;
-  }
-
-  .flyers-price-line {
-    font-size: 14px;
-  }
-
-  .flyers-total-line {
-    font-size: 15px;
-  }
-
-  .flyers-total-line strong {
-    font-size: 18px;
-  }
-}
-/* Verberg achterkant bij enkelzijdige bedrukking */
-#flyer-achterkant-veld[hidden] {
-  display: none !important;
-}
 .flyer-preview-frame {
   position: relative;
   width: 100%;
@@ -323,60 +384,65 @@
   box-sizing: border-box;
   z-index: 2;
 }
-/* Bestand kiezen - aangepaste oranje knop */
-.flyer-file-input {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
-  opacity: 0 !important;
-}
 
-.flyer-file-button {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 190px !important;
-  min-height: 52px !important;
-  box-sizing: border-box !important;
-  padding: 12px 24px !important;
-  margin: 10px 0 !important;
-  background: #f97316 !important;
-  color: #ffffff !important;
-  border: none !important;
-  border-radius: 8px !important;
-  font-size: 17px !important;
-  font-weight: 700 !important;
-  cursor: pointer !important;
-}
+/* Verberg achterkant bij enkelzijdige bedrukking */
 
-.flyer-file-button:hover {
-  background: #ea580c !important;
-}
-
-.flyer-file-input:focus + .flyer-file-button {
-  outline: 3px solid rgba(249, 115, 22, 0.3) !important;
-  outline-offset: 3px !important;
-}
-
-/* Dropdown - grote oranje pijlen */
-.flyers-page .flyers-order-content .flyers-field select {
-  appearance: none !important;
-  -webkit-appearance: none !important;
-  -moz-appearance: none !important;
-
-  background-color: #ffffff !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M7 12 L18 24 L29 12' fill='none' stroke='%23f97316' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
-  background-repeat: no-repeat !important;
-  background-position: right 14px center !important;
-  background-size: 32px 32px !important;
-  padding-right: 58px !important;
-}
 #flyer-achterkant-veld[hidden] {
   display: none !important;
+}
+
+/* =========================================
+   MOBIELE WEERGAVE
+========================================= */
+
+@media (max-width: 600px) {
+  .flyers-page {
+    padding-bottom: 24px;
+  }
+
+  .flyers-intro {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .flyers-product-detail,
+  .vk-product-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 14px;
+  }
+
+  .flyers-product-detail .product-image-column,
+  .flyers-product-detail .product-detail-content,
+  .vk-product-detail .product-image-column,
+  .vk-product-detail .product-detail-content {
+    width: 100%;
+    padding-top: 15px;
+  }
+
+  .flyers-product-detail .product-image-column > img,
+  .vk-product-detail .product-image-column > img {
+    max-height: 260px;
+  }
+
+  .flyers-order-content h2 {
+    font-size: 21px;
+  }
+
+  .flyers-radio-group {
+    gap: 12px;
+  }
+
+  .flyers-price-line {
+    font-size: 14px;
+  }
+
+  .flyers-total-line {
+    font-size: 15px;
+  }
+
+  .flyers-total-line strong {
+    font-size: 18px;
+  }
 }
