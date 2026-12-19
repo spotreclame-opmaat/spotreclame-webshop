@@ -13,172 +13,32 @@
   <script src="/js/header.js" defer></script>
   <script src="/js/footer.js" defer></script>
 
-  <style>
-    .vk-preview-frame {
-      display: none;
-      width: 100%;
-      max-width: 420px;
-      aspect-ratio: 85 / 55;
-      margin-top: 15px;
-      padding: 8px;
-      box-sizing: border-box;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
+ <style>
+  .vk-preview-frame {
+    display: none;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 85 / 55;
+    margin-top: 15px;
+    padding: 8px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
 
-    .vk-preview-frame img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
+  .vk-preview-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
 
-    .vk-file-input {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-    }
-
-    .vk-file-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 190px;
-      min-height: 52px;
-      margin: 8px 0;
-      padding: 10px 18px;
-      box-sizing: border-box;
-      border: 0;
-      border-radius: 6px;
-      background: #f97316;
-      color: #fff;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .vk-file-button:hover {
-      background: #ea580c;
-    }
-
-    .vk-file-status {
-      display: block;
-      margin-top: 5px;
-    }
-
-    .vk-hidden {
-      display: none !important;
-    }
-
-    .vk-price-box {
-      margin-top: 22px;
-      padding: 16px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    .vk-price-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 8px 0;
-    }
-
-    .vk-total-line {
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      font-size: 1.1em;
-      font-weight: 700;
-    }
-
-    .vk-summary {
-      margin-top: 20px;
-      padding: 15px;
-      background: #f5f5f5;
-      border-radius: 8px;
-    }
-
-    .vk-summary h3 {
-      margin-top: 0;
-    }
-
-    .vk-field {
-      margin-bottom: 18px;
-    }
-
-    .vk-field > label,
-    .vk-field > .vk-label {
-      display: block;
-      margin-bottom: 7px;
-      font-weight: 600;
-    }
-
-    .vk-radio-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .vk-radio-group label,
-    .vk-checkbox-field label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .vk-checkbox-field {
-      margin: 14px 0;
-    }
-
-    .vk-cart-button {
-      width: 100%;
-      min-height: 52px;
-      margin-top: 18px;
-      border: 0;
-      border-radius: 6px;
-      background: #f97316;
-      color: #fff;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .vk-cart-button:hover:not(:disabled) {
-      background: #ea580c;
-    }
-
-    .vk-cart-button:disabled {
-      opacity: .5;
-      cursor: not-allowed;
-    }
-
-    .vk-message {
-      margin-top: 12px;
-    }
-
-    .vk-product-detail {
-      align-items: flex-start;
-    }
-
-    .vk-product-detail .product-image-column > img {
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-    }
-
-    @media (min-width: 601px) {
-      .vk-product-detail .product-image-column {
-        position: sticky;
-        top: 20px;
-        align-self: start;
-        height: fit-content;
-      }
-    }
-  </style>
+  .vk-hidden {
+    display: none !important;
+  }
+</style>
 </head>
 
 <body>
