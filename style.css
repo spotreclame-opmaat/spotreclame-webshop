@@ -1343,7 +1343,7 @@ body * {
   display: flex;
   justify-content: center;
   gap: 8px;
-  padding: 14px 0 4px;
+  padding: 4px 0 0;
 }
 
 .product-slider-dots button {
