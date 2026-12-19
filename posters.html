@@ -546,24 +546,14 @@
 
     }
 
-    function werkAfbeeldingBij() {
+function werkAfbeeldingBij() {
 
-      const key = formaatSelect.value;
+  const key = formaatSelect.value;
+  const slider = $("poster-slider");
 
-      const slider = $("poster-slider");
+  window.initProductSlider?.(slider);
 
-      const melding = $("poster-afbeelding-melding");
-
-      window.initProductSlider?.(slider);
-
-      if (key === "b1" || key === "b2") {
-
-        melding.hidden = false;
-
-        melding.textContent =
-          `Voor ${key.toUpperCase()} is nog geen aparte productafbeelding beschikbaar.`;
-
-        return;
+  slider?.productSlider?.select(key);
 
       }
 
