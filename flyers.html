@@ -760,15 +760,11 @@ function gekozenWaarde(naam) {
 
     oplageSelect.addEventListener("change", werkPrijsBij);
 
-    document.querySelectorAll('input[name="flyer-orientatie"]')
-      .forEach((input) => {
-        input.addEventListener("change", toonFormaatPreview);
-      });
+document.getElementById("flyer-orientatie")
+  .addEventListener("change", toonFormaatPreview);
 
-    document.querySelectorAll('input[name="flyer-bedrukking"]')
-      .forEach((input) => {
-        input.addEventListener("change", werkBedrukkingBij);
-      });
+document.getElementById("flyer-bedrukking")
+  .addEventListener("change", werkBedrukkingBij);
 
     passendMaken.addEventListener(
       "change",
