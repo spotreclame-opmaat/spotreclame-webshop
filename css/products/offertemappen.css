@@ -1,1 +1,333 @@
+/* =========================================
+   OFFERTEMAPPEN
+========================================= */
 
+.offertemappen-page {
+  padding-bottom: 40px;
+}
+
+.offertemappen-page .offertemappen-product-detail {
+  align-items: start;
+}
+
+.offertemappen-page .product-image-column,
+.offertemappen-page .product-image-column > img {
+  position: static;
+}
+
+.offertemappen-page .product-image-column > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 430px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.offertemappen-order-content {
+  gap: 16px;
+  min-width: 0;
+}
+
+.offertemappen-order-content h2 {
+  margin: 0 0 4px;
+  color: #292929;
+  font-size: 24px;
+}
+
+/* =========================================
+   FORMULIERVELDEN
+========================================= */
+
+.offertemappen-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.offertemappen-field > label {
+  display: block;
+  color: #292929;
+  font-weight: 600;
+}
+
+.offertemappen-page .offertemappen-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 58px 10px 12px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+
+  background-color: #ffffff;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M7 12 L18 24 L29 12' fill='none' stroke='%23f97316' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 32px 32px;
+
+  color: #292929;
+  font: inherit;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.offertemappen-field select:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 1px;
+}
+
+.offertemappen-field small,
+.offertemappen-checkbox-field small {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   WERKTEKENINGEN DOWNLOADEN
+========================================= */
+
+.offertemappen-downloads {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.offertemappen-downloads a {
+  color: #c2410c;
+  text-decoration: underline;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   BESTAND UPLOADEN
+========================================= */
+
+.offertemappen-page .product-upload-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Uploadknoppen gebruiken de algemene style.css */
+
+.offertemap-preview-frame {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+  padding: 6px;
+  background: #ffffff;
+}
+
+.offertemap-preview-frame[hidden] {
+  display: none !important;
+}
+
+.offertemap-preview-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+}
+
+/* =========================================
+   CHECKBOX VELDEN
+========================================= */
+
+.offertemappen-checkbox-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.offertemappen-checkbox-field label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #292929;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.offertemappen-checkbox-field input {
+  margin-top: 4px;
+  flex-shrink: 0;
+  accent-color: #f97316;
+}
+
+/* =========================================
+   PRIJS
+========================================= */
+
+.offertemappen-price-box {
+  padding: 16px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 9px;
+}
+
+.offertemappen-price-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  color: #444;
+}
+
+.offertemappen-price-line[hidden] {
+  display: none !important;
+}
+
+.offertemappen-price-line strong {
+  color: #292929;
+  white-space: nowrap;
+}
+
+.offertemappen-total-line {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #fdba74;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.offertemappen-total-line strong {
+  color: #ea580c;
+  font-size: 20px;
+}
+
+.offertemappen-price-box > small {
+  display: block;
+  margin-top: 10px;
+  color: #666;
+}
+
+/* =========================================
+   BESTEL SAMENVATTING
+========================================= */
+
+.offertemappen-order-summary {
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.offertemappen-order-summary h3 {
+  margin: 0 0 8px;
+  color: #292929;
+  font-size: 17px;
+}
+
+.offertemappen-order-summary p {
+  margin: 0;
+  color: #555;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   WINKELWAGEN KNOP
+========================================= */
+
+.offertemappen-cart-button {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #f97316;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.offertemappen-cart-button:hover:not(:disabled) {
+  background: #ea580c;
+}
+
+.offertemappen-cart-button:disabled {
+  background: #bdbdbd;
+  cursor: not-allowed;
+}
+
+.offertemappen-message {
+  margin: 0;
+  color: #b45309;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   MOBIELE WEERGAVE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .offertemappen-page {
+    padding-bottom: 24px;
+  }
+
+  .offertemappen-page .offertemappen-product-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 14px;
+  }
+
+  .offertemappen-page .product-image-column,
+  .offertemappen-page .product-detail-content {
+    width: 100%;
+    min-width: 0;
+    padding-top: 15px;
+  }
+
+  .offertemappen-page .product-image-column > img {
+    max-height: 260px;
+  }
+
+  .offertemappen-order-content h2 {
+    font-size: 21px;
+  }
+
+  .offertemappen-price-line {
+    font-size: 14px;
+  }
+
+  .offertemappen-total-line {
+    font-size: 15px;
+  }
+
+  .offertemappen-total-line strong {
+    font-size: 18px;
+  }
+
+  .offertemappen-page .flyer-file-button {
+    max-width: 100% !important;
+  }
+
+}
