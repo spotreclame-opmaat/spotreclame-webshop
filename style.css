@@ -1206,3 +1206,66 @@ body * {
     padding: 0 8px !important;
   }
 }
+/* =========================================
+   ALLE PRODUCTEN - GEZAMENLIJKE FORMULIERSTIJL
+========================================= */
+
+/* ORANJE PIJLEN VOOR PRODUCT DROPDOWNS */
+
+.product-detail select,
+.product-detail .vk-field select,
+.product-detail .flyers-field select,
+.product-detail .product-price-selection select,
+.product-detail .product-dropdown-content select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+
+  background-color: #ffffff !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M7 12 L18 24 L29 12' fill='none' stroke='%23f97316' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 14px center !important;
+  background-size: 32px 32px !important;
+  padding-right: 58px !important;
+  cursor: pointer;
+}
+
+/* GEZAMENLIJKE SELECT VELDEN */
+
+.product-detail select {
+  font-family: "Barlow", sans-serif;
+  border-radius: 8px;
+}
+
+/* ORANJE BESTAND KIEZEN KNOPPEN */
+
+.product-file-button,
+.flyer-file-button,
+.vk-file-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 190px !important;
+  min-height: 52px !important;
+  padding: 12px 24px !important;
+  margin: 10px 0 !important;
+
+  background: #f97316 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+
+  font-family: "Barlow", sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+
+  cursor: pointer !important;
+  text-decoration: none !important;
+}
+
+.product-file-button:hover,
+.flyer-file-button:hover,
+.vk-file-button:hover {
+  background: #ea580c !important;
+}
