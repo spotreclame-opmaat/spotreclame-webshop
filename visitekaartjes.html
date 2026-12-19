@@ -14,43 +14,23 @@
   <script src="/js/footer.js" defer></script>
 
   <style>
-    .vk-preview-frame {
-      display: none;
-      width: 100%;
-      max-width: 420px;
-      aspect-ratio: 85 / 55;
-      margin-top: 15px;
-      padding: 8px;
-      box-sizing: border-box;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .vk-preview-frame img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
     .vk-hidden {
+      display: none !important;
+    }
+
+    .product-upload-grid > .vk-hidden {
       display: none !important;
     }
   </style>
 </head>
 
 <body>
+
   <div id="site-header"></div>
 
   <main class="category-page flyers-page">
 
     <h1>Visitekaartjes bestellen</h1>
-
-    <p class="flyers-intro">
-      Stel je visitekaartjes eenvoudig samen en kies de gewenste uitvoering.
-    </p>
 
     <section class="product-detail flyers-product-detail">
 
@@ -101,7 +81,9 @@
 
         <div class="flyers-field">
 
-          <label for="vk-oplage" id="vk-oplage-label">2. Oplage</label>
+          <label for="vk-oplage" id="vk-oplage-label">
+            2. Oplage
+          </label>
 
           <select id="vk-oplage">
             <option value="100">100 stuks</option>
@@ -113,104 +95,101 @@
 
         <div class="flyers-field">
 
-          <label for="vk-orientatie">3. Kaartoriëntatie</label>
+          <label for="vk-orientatie" id="vk-orientatie-label">
+            3. Oriëntatie
+          </label>
 
           <select id="vk-orientatie">
-            <option value="Horizontaal">Horizontaal (85 x 55 mm)</option>
-            <option value="Verticaal">Verticaal (55 x 85 mm)</option>
+            <option value="Horizontaal">Horizontaal</option>
+            <option value="Verticaal">Verticaal</option>
           </select>
 
         </div>
 
         <div class="flyers-field">
 
-          <span class="flyers-label">4. Bedrukking</span>
+          <label for="vk-bedrukking" id="vk-bedrukking-label">
+            4. Bedrukking
+          </label>
 
-          <div class="flyers-radio-group">
-
-            <label>
-              <input
-                type="radio"
-                name="vk-bedrukking"
-                value="Enkelzijdig"
-              >
-              Enkelzijdig (1 zijde)
-            </label>
-
-            <label>
-              <input
-                type="radio"
-                name="vk-bedrukking"
-                value="Dubbelzijdig"
-              >
-              Dubbelzijdig (2 zijden)
-            </label>
-
-          </div>
+          <select id="vk-bedrukking">
+            <option value="Enkelzijdig">Enkelzijdig</option>
+            <option value="Dubbelzijdig">Dubbelzijdig</option>
+          </select>
 
         </div>
 
-        <div class="flyers-field">
+        <div class="product-upload-grid">
 
-          <label for="vk-bestand-voor">5. Bestand voorkant</label>
+          <div class="flyers-field">
 
-          <input
-            type="file"
-            id="vk-bestand-voor"
-            class="flyer-file-input"
-            accept=".pdf,.jpg,.jpeg,.png"
-          >
+            <label for="vk-bestand-voor" id="vk-voor-label">
+              5. Bestand voorkant
+            </label>
 
-          <label
-            for="vk-bestand-voor"
-            class="flyer-file-button"
-          >
-            Bestand kiezen
-          </label>
-
-          <small id="vk-voor-status">
-            Nog geen bestand geselecteerd.
-          </small>
-
-          <div class="vk-preview-frame" id="vk-voor-frame">
-
-            <img
-              id="vk-voor-preview"
-              alt="Voorbeeld voorkant"
+            <input
+              type="file"
+              id="vk-bestand-voor"
+              class="flyer-file-input"
+              accept=".pdf,.jpg,.jpeg,.png"
             >
+
+            <label
+              for="vk-bestand-voor"
+              class="flyer-file-button"
+            >
+              Bestand kiezen
+            </label>
+
+            <small id="vk-voor-status">
+              Nog geen bestand geselecteerd.
+            </small>
+
+            <div class="flyer-preview-frame" id="vk-voor-frame">
+
+              <img
+                id="vk-voor-preview"
+                class="flyer-upload-preview"
+                alt="Voorbeeld voorkant"
+              >
+
+            </div>
 
           </div>
 
-        </div>
+          <div class="flyers-field" id="vk-achter-veld" hidden>
 
-        <div class="flyers-field vk-hidden" id="vk-achter-veld">
+            <label for="vk-bestand-achter">
+              Bestand achterkant
+            </label>
 
-          <label for="vk-bestand-achter">6. Bestand achterkant</label>
-
-          <input
-            type="file"
-            id="vk-bestand-achter"
-            class="flyer-file-input"
-            accept=".pdf,.jpg,.jpeg,.png"
-          >
-
-          <label
-            for="vk-bestand-achter"
-            class="flyer-file-button"
-          >
-            Bestand kiezen
-          </label>
-
-          <small id="vk-achter-status">
-            Nog geen bestand geselecteerd.
-          </small>
-
-          <div class="vk-preview-frame" id="vk-achter-frame">
-
-            <img
-              id="vk-achter-preview"
-              alt="Voorbeeld achterkant"
+            <input
+              type="file"
+              id="vk-bestand-achter"
+              class="flyer-file-input"
+              accept=".pdf,.jpg,.jpeg,.png"
             >
+
+            <label
+              for="vk-bestand-achter"
+              class="flyer-file-button"
+            >
+              Bestand kiezen
+            </label>
+
+            <small id="vk-achter-status">
+              Nog geen bestand geselecteerd.
+            </small>
+
+            <div class="flyer-preview-frame" id="vk-achter-frame">
+
+              <img
+                id="vk-achter-preview"
+                class="flyer-upload-preview"
+                alt="Voorbeeld achterkant"
+              >
+
+            </div>
 
           </div>
 
@@ -228,8 +207,29 @@
         <div class="flyers-checkbox-field">
 
           <label>
+            <input type="checkbox" id="vk-bestandscontrole">
+            Technische bestandscontrole (+ € 9,90 excl. btw)
+          </label>
+
+          <small>
+            Wij controleren afmetingen, bestandsformaat, afloop,
+            resolutie en direct zichtbare technische fouten.
+            Bij geconstateerde technische problemen nemen wij
+            contact met je op voordat de productie start.
+            Controle op spelling, inhoud, kleuren en ontwerp
+            is niet inbegrepen. Correcties zijn niet inbegrepen.
+          </small>
+
+        </div>
+
+        <div class="flyers-checkbox-field">
+
+          <label>
             <input type="checkbox" id="vk-akkoord">
-            Ik ga akkoord met de aanleverspecificaties.
+            Ik ga akkoord met de aangeleverde bestanden en bestelgegevens.
+            Zonder aanvullende bestandscontrole worden mijn bestanden
+            zonder voorafgaande bestandscontrole of terugkoppeling
+            in productie genomen, voor zover technisch uitvoerbaar.
           </label>
 
         </div>
@@ -241,18 +241,29 @@
           <div class="product-dropdown-content">
             <p>Formaat: 85 x 55 mm.</p>
             <p>PDF-bestand: 91 x 61 mm inclusief 3 mm afloop.</p>
+            <p>Veiligheidsmarge: 3 mm.</p>
             <p>Minimaal 300 DPI.</p>
-            <p>Bestandstype: PDF, JPG of PNG.</p>
+            <p>Bestandstype: PDF, JPG, JPEG of PNG.</p>
             <p>Kleurmodus: CMYK.</p>
           </div>
 
         </details>
 
-<div class="flyers-price-box">
-  
+        <div class="flyers-price-box">
+
           <div class="flyers-price-line">
             <span>Productprijs excl. btw</span>
             <strong id="vk-prijs-ex">€ 15,90</strong>
+          </div>
+
+          <div
+            class="flyers-price-line"
+            id="vk-controle-prijsregel"
+            hidden
+            style="display: none;"
+          >
+            <span>Bestandscontrole excl. btw</span>
+            <strong>€ 9,90</strong>
           </div>
 
           <div class="flyers-price-line">
@@ -266,7 +277,7 @@
           </div>
 
           <small>
-            Prijzen zijn excl. btw. Verzendkosten worden apart berekend.
+            Verzendkosten worden apart berekend.
           </small>
 
         </div>
@@ -293,14 +304,7 @@
           class="flyers-message"
           role="status"
         ></p>
-        <div class="flyers-file-check">
-  <strong>Gratis bestandscontrole</strong>
-  <p>
-    Wij controleren je bestand op formaat, aantal pagina's
-    en eventuele direct zichtbare fouten. Wijzigingen aan
-    teksten, afbeeldingen of het ontwerp zijn niet inbegrepen.
-  </p>
-</div>
+
       </div>
 
     </section>
@@ -312,6 +316,7 @@
   <script>
 
     const VK_PRijzen = {
+
       standaard: {
         100: 15.90,
         250: 25.90,
@@ -323,6 +328,7 @@
         250: 42.60,
         500: 59.80
       }
+
     };
 
     const VK_PRODUCTEN = {
@@ -354,15 +360,19 @@
 
     };
 
+    const BESTANDSCONTROLE_PRIJS = 9.90;
+
     const vkType = document.getElementById("vk-type");
     const vkLaminaat = document.getElementById("vk-laminaat");
     const vkLaminaatVeld = document.getElementById("vk-laminaat-veld");
     const vkOplage = document.getElementById("vk-oplage");
     const vkOrientatie = document.getElementById("vk-orientatie");
+    const vkBedrukking = document.getElementById("vk-bedrukking");
     const vkBestandVoor = document.getElementById("vk-bestand-voor");
     const vkBestandAchter = document.getElementById("vk-bestand-achter");
     const vkAchterVeld = document.getElementById("vk-achter-veld");
     const vkPassendMaken = document.getElementById("vk-passend-maken");
+    const vkBestandscontrole = document.getElementById("vk-bestandscontrole");
     const vkAkkoord = document.getElementById("vk-akkoord");
     const vkKnop = document.getElementById("vk-winkelwagen-knop");
     const vkMelding = document.getElementById("vk-melding");
@@ -381,11 +391,15 @@
 
     function vkGekozenBedrukking() {
 
-      const keuze = document.querySelector(
-        'input[name="vk-bedrukking"]:checked'
-      );
+      return vkBedrukking.value;
 
-      return keuze ? keuze.value : "";
+    }
+
+    function vkControlePrijs() {
+
+      return vkBestandscontrole.checked
+        ? BESTANDSCONTROLE_PRIJS
+        : 0;
 
     }
 
@@ -414,13 +428,24 @@
 
       });
 
+      const gelamineerd = type === "gelamineerd";
+
       vkLaminaatVeld.classList.toggle(
         "vk-hidden",
-        type !== "gelamineerd"
+        !gelamineerd
       );
 
       document.getElementById("vk-oplage-label").textContent =
-        type === "gelamineerd" ? "3. Oplage" : "2. Oplage";
+        gelamineerd ? "3. Oplage" : "2. Oplage";
+
+      document.getElementById("vk-orientatie-label").textContent =
+        gelamineerd ? "4. Oriëntatie" : "3. Oriëntatie";
+
+      document.getElementById("vk-bedrukking-label").textContent =
+        gelamineerd ? "5. Bedrukking" : "4. Bedrukking";
+
+      document.getElementById("vk-voor-label").textContent =
+        gelamineerd ? "6. Bestand voorkant" : "5. Bestand voorkant";
 
       vkWerkPrijsBij();
       vkWerkSamenvattingBij();
@@ -432,9 +457,28 @@
 
       const type = vkType.value;
       const oplage = Number(vkOplage.value);
+
       const prijs = VK_PRijzen[type][oplage];
-      const btw = prijs * 0.21;
-      const totaal = prijs + btw;
+
+      const controlePrijs = vkControlePrijs();
+
+      const totaalEx = Math.round(
+        (prijs + controlePrijs) * 100
+      ) / 100;
+
+      const btw = Math.round(totaalEx * 21) / 100;
+
+      const totaal = totaalEx + btw;
+
+      const controlePrijsregel = document.getElementById(
+        "vk-controle-prijsregel"
+      );
+
+      controlePrijsregel.hidden = !vkBestandscontrole.checked;
+
+      controlePrijsregel.style.display = vkBestandscontrole.checked
+        ? "flex"
+        : "none";
 
       document.getElementById("vk-prijs-ex").textContent =
         vkEuro(prijs);
@@ -446,6 +490,7 @@
         vkEuro(totaal);
 
       vkWerkSamenvattingBij();
+      vkControleerBestelling();
 
     }
 
@@ -470,14 +515,17 @@
 
       }
 
-      tekst += " · " +
-        (bedrukking || "Bedrukking nog niet gekozen");
+      tekst += " · " + bedrukking;
 
       if (vkPassendMaken.checked) {
 
         tekst += " · Aangepast aan formaat";
 
       }
+
+      tekst += vkBestandscontrole.checked
+        ? " · Technische bestandscontrole (+ € 9,90 excl. btw)"
+        : " · Geen bestandscontrole";
 
       document.getElementById("vk-samenvatting").textContent =
         tekst;
@@ -489,6 +537,7 @@
       if (!bestand || !bestand.type.startsWith("image/")) {
 
         frame.style.display = "none";
+        preview.style.display = "none";
 
         preview.removeAttribute("src");
 
@@ -498,18 +547,33 @@
 
       const url = URL.createObjectURL(bestand);
 
-      preview.src = url;
-
-      frame.style.display = "block";
-
       const horizontaal =
         vkOrientatie.value === "Horizontaal";
 
-      frame.style.aspectRatio =
-        horizontaal ? "85 / 55" : "55 / 85";
+      const breedteMm = horizontaal ? 91 : 61;
+      const hoogteMm = horizontaal ? 61 : 91;
 
-      frame.style.maxWidth =
-        horizontaal ? "420px" : "271.8px";
+      frame.style.display = "block";
+      frame.style.width = "100%";
+
+      frame.style.aspectRatio =
+        `${breedteMm} / ${hoogteMm}`;
+
+      frame.style.setProperty(
+        "--bleed-x",
+        `${(3 / breedteMm) * 100}%`
+      );
+
+      frame.style.setProperty(
+        "--bleed-y",
+        `${(3 / hoogteMm) * 100}%`
+      );
+
+      preview.style.display = "block";
+      preview.style.width = "100%";
+      preview.style.height = "100%";
+      preview.style.maxHeight = "none";
+      preview.style.aspectRatio = "auto";
 
       preview.style.objectFit =
         vkPassendMaken.checked ? "fill" : "contain";
@@ -519,6 +583,17 @@
         URL.revokeObjectURL(url);
 
       };
+
+      preview.onerror = function () {
+
+        URL.revokeObjectURL(url);
+
+        frame.style.display = "none";
+        preview.style.display = "none";
+
+      };
+
+      preview.src = url;
 
     }
 
@@ -545,10 +620,7 @@
       const dubbelzijdig =
         vkGekozenBedrukking() === "Dubbelzijdig";
 
-      vkAchterVeld.classList.toggle(
-        "vk-hidden",
-        !dubbelzijdig
-      );
+      vkAchterVeld.hidden = !dubbelzijdig;
 
       if (!dubbelzijdig) {
 
@@ -559,6 +631,9 @@
           "Nog geen bestand geselecteerd.";
 
         document.getElementById("vk-achter-frame").style.display =
+          "none";
+
+        document.getElementById("vk-achter-preview").style.display =
           "none";
 
         document.getElementById("vk-achter-preview")
@@ -619,15 +694,29 @@
 
     });
 
-    vkType.addEventListener("change", vkWerkProductBij);
+    vkType.addEventListener(
+      "change",
+      vkWerkProductBij
+    );
 
-    vkOplage.addEventListener("change", vkWerkPrijsBij);
+    vkOplage.addEventListener(
+      "change",
+      vkWerkPrijsBij
+    );
 
-    vkLaminaat.addEventListener("change", vkWerkSamenvattingBij);
+    vkLaminaat.addEventListener(
+      "change",
+      vkWerkSamenvattingBij
+    );
 
     vkOrientatie.addEventListener(
       "change",
       vkWerkAlleVoorbeeldenBij
+    );
+
+    vkBedrukking.addEventListener(
+      "change",
+      vkWerkBedrukkingBij
     );
 
     vkPassendMaken.addEventListener(
@@ -635,16 +724,10 @@
       vkWerkAlleVoorbeeldenBij
     );
 
-    document.querySelectorAll(
-      'input[name="vk-bedrukking"]'
-    ).forEach(function (input) {
-
-      input.addEventListener(
-        "change",
-        vkWerkBedrukkingBij
-      );
-
-    });
+    vkBestandscontrole.addEventListener(
+      "change",
+      vkWerkPrijsBij
+    );
 
     vkAkkoord.addEventListener(
       "change",
@@ -660,13 +743,15 @@
       const bedrukking = vkGekozenBedrukking();
       const orientatie = vkOrientatie.value;
 
+      const controlePrijs = vkControlePrijs();
+
       const dubbelzijdig =
         bedrukking === "Dubbelzijdig";
 
       if (!vkBestandVoor.files.length) {
 
         vkMelding.textContent =
-          "Upload eerst een bestand voor de voorzijde.";
+          "Selecteer eerst een bestand voor de voorzijde.";
 
         return;
 
@@ -675,7 +760,7 @@
       if (dubbelzijdig && !vkBestandAchter.files.length) {
 
         vkMelding.textContent =
-          "Upload ook een bestand voor de achterzijde.";
+          "Selecteer ook een bestand voor de achterzijde.";
 
         return;
 
@@ -684,7 +769,7 @@
       if (!vkAkkoord.checked) {
 
         vkMelding.textContent =
-          "Ga akkoord met de aanleverspecificaties.";
+          "Ga akkoord met de aangeleverde bestanden en bestelgegevens.";
 
         return;
 
@@ -722,20 +807,37 @@
 
       }
 
+      details.push(
+        vkBestandscontrole.checked
+          ? "Technische bestandscontrole (+ € 9,90 excl. btw)"
+          : "Geen bestandscontrole"
+      );
+
       const product = {
 
         type: "visitekaartjes",
-        variantKey: type,
+
+        variantKey:
+          `${type}_${type === "gelamineerd" ? vkLaminaat.value : "geenlaminaat"}_${vkBestandscontrole.checked ? "controle" : "geencontrole"}`,
+
         title: productInfo.titel,
+
         aantal: 1,
+
         oplage: oplage,
-        productTotalEx: prijs,
+
+        productTotalEx:
+          Math.round((prijs + controlePrijs) * 100) / 100,
+
         details: details.join(" · "),
 
         fileUrl: JSON.stringify({
 
           voorkant: vkVoorUrl,
-          achterkant: vkAchterUrl,
+
+          achterkant: dubbelzijdig
+            ? vkAchterUrl
+            : "",
 
           voorkantNaam:
             vkBestandVoor.files[0].name,
@@ -747,6 +849,12 @@
 
           passendMaken:
             vkPassendMaken.checked,
+
+          bestandscontrole:
+            vkBestandscontrole.checked,
+
+          bestandscontrolePrijsEx:
+            controlePrijs,
 
           formaat: "85 x 55 mm",
 
