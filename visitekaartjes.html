@@ -480,11 +480,11 @@
       const type = vkType.value;
       const product = VK_PRODUCTEN[type];
 
-      document.getElementById("vk-hoofdafbeelding").src =
-        product.afbeelding;
+const slider = document.getElementById("vk-slider");
 
-      document.getElementById("vk-hoofdafbeelding").alt =
-        product.titel;
+if (slider?.productSlider) {
+  slider.productSlider.select(type);
+}
 
       const lijst = document.getElementById("vk-specificaties");
 
