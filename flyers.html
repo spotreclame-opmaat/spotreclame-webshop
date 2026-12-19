@@ -21,11 +21,52 @@
     <section class="product-detail flyers-product-detail">
 
       <div class="product-image-column">
-        <img
-          id="flyer-hoofdafbeelding"
-          src="/images/a6flyernormaal.webp"
-          alt="Flyers drukken"
-        >
+<div class="product-slider" id="flyer-slider">
+
+  <div class="product-slider-track">
+
+    <img
+      id="flyer-hoofdafbeelding"
+      src="/images/a6flyernormaal.webp"
+      data-key="a6"
+      data-normaal="/images/a6flyernormaal.webp"
+      data-spoed="/images/a6flyerspoed.webp"
+      alt="A6 Flyers"
+    >
+
+    <img
+      src="/images/a5flyernormaal.webp"
+      data-key="a5"
+      data-normaal="/images/a5flyernormaal.webp"
+      data-spoed="/images/a5flyerspoed.webp"
+      alt="A5 Flyers"
+    >
+
+    <img
+      src="/images/a4flyernormaal.webp"
+      data-key="a4"
+      data-normaal="/images/a4flyernormaal.webp"
+      data-spoed="/images/a4flyerspoed.webp"
+      alt="A4 Flyers"
+    >
+
+  </div>
+
+  <button
+    type="button"
+    class="product-slider-arrow product-slider-prev"
+    aria-label="Vorige afbeelding"
+  >‹</button>
+
+  <button
+    type="button"
+    class="product-slider-arrow product-slider-next"
+    aria-label="Volgende afbeelding"
+  >›</button>
+
+  <div class="product-slider-dots"></div>
+
+</div>
 
         <div class="product-spec-box">
           <h3>Productspecificaties</h3>
