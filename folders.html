@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Folders bestellen | SpotReclame</title>
-  <meta name="description" content="Bestel A5, DL en 1/3 A3 folders bij SpotReclame. Full-color bedrukt en gevouwen geleverd.">
+  <meta name="description" content="Bestel A5, DL en 1/3 A3 folders bij SpotReclame.">
 
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/css/products/folders.css">
@@ -78,6 +78,7 @@
             <li>Dubbelzijdige full-color bedrukking</li>
             <li>Gevouwen geleverd</li>
             <li>Productietijd: 5 tot 6 werkdagen</li>
+            <li>3 mm afloop rondom</li>
             <li>Bestanden: PDF, JPG, JPEG of PNG</li>
           </ul>
 
@@ -96,13 +97,9 @@
           </label>
 
           <select id="folder-formaat">
-
             <option value="a5">A5 – 1-slag vouw</option>
-
             <option value="dl">DL (1/3 A4) – Wikkelvouw</option>
-
             <option value="a3d">1/3 A3 – Wikkelvouw</option>
-
           </select>
 
           <small id="folder-formaat-info"></small>
@@ -156,7 +153,7 @@
           <div class="folders-field">
 
             <label for="folder-bestand-voor">
-              6. Bestand voorkant
+              6. Bestand buitenzijde
             </label>
 
             <input
@@ -181,7 +178,7 @@
 
               <img
                 id="folder-voor-preview"
-                alt="Voorbeeld achterkant"
+                alt="Voorbeeld buitenzijde"
               >
 
             </div>
@@ -191,7 +188,7 @@
           <div class="folders-field">
 
             <label for="folder-bestand-achter">
-              Bestand achterkant
+              Bestand binnenzijde
             </label>
 
             <input
@@ -242,9 +239,33 @@
           <label>
             <input
               type="checkbox"
+              id="folder-bestandscontrole"
+            >
+            Technische bestandscontrole (+ € 9,90 excl. btw)
+          </label>
+
+          <small>
+            Wij controleren afmetingen, bestandsformaat, afloop,
+            resolutie en direct zichtbare technische fouten.
+            Bij geconstateerde technische problemen nemen wij
+            contact met je op voordat de productie start.
+            Controle op spelling, inhoud, kleuren en ontwerp
+            is niet inbegrepen. Correcties zijn niet inbegrepen.
+          </small>
+
+        </div>
+
+        <div class="folders-checkbox-field">
+
+          <label>
+            <input
+              type="checkbox"
               id="folder-akkoord"
             >
             Ik ga akkoord met de aangeleverde bestanden en bestelgegevens.
+            Zonder aanvullende bestandscontrole worden mijn bestanden
+            zonder voorafgaande bestandscontrole of terugkoppeling
+            in productie genomen, voor zover technisch uitvoerbaar.
           </label>
 
         </div>
@@ -280,6 +301,16 @@
           <div class="folders-price-line">
             <span>Productprijs excl. btw</span>
             <strong id="folder-prijs-ex">–</strong>
+          </div>
+
+          <div
+            class="folders-price-line"
+            id="folder-controle-prijsregel"
+            hidden
+            style="display: none;"
+          >
+            <span>Bestandscontrole excl. btw</span>
+            <strong>€ 9,90</strong>
           </div>
 
           <div class="folders-price-line">
@@ -389,11 +420,14 @@
 
     };
 
+    const BESTANDSCONTROLE_PRIJS = 9.90;
+
     const $ = id => document.getElementById(id);
 
     const formaatSelect = $("folder-formaat");
     const oplageSelect = $("folder-oplage");
     const passendMaken = $("folder-passend-maken");
+    const bestandscontrole = $("folder-bestandscontrole");
     const akkoord = $("folder-akkoord");
     const winkelwagenKnop = $("folder-winkelwagen-knop");
 
@@ -442,12 +476,17 @@
 
     }
 
+    function controlePrijs() {
+
+      return bestandscontrole.checked
+        ? BESTANDSCONTROLE_PRIJS
+        : 0;
+
+    }
+
     function werkProductBij() {
 
       const meta = gekozenMeta();
-      const prijs = gekozenPrijs();
-
-      const btw = Math.round(prijs * 21) / 100;
 
       const slider = $("folder-slider");
 
@@ -461,19 +500,47 @@
       $("folder-aanleverformaat").textContent =
         `${meta.label}: PDF-formaat ${meta.pdf}.`;
 
+      werkPrijsBij();
+      werkPreviewsBij();
+
+    }
+
+    function werkPrijsBij() {
+
+      const meta = gekozenMeta();
+      const prijs = gekozenPrijs();
+
+      const totaalEx = Math.round(
+        (prijs + controlePrijs()) * 100
+      ) / 100;
+
+      const btw = Math.round(totaalEx * 21) / 100;
+
+      const totaal = totaalEx + btw;
+
+      const controlePrijsregel =
+        $("folder-controle-prijsregel");
+
+      controlePrijsregel.hidden =
+        !bestandscontrole.checked;
+
+      controlePrijsregel.style.display =
+        bestandscontrole.checked ? "flex" : "none";
+
       $("folder-prijs-ex").textContent = euro(prijs);
 
       $("folder-btw").textContent = euro(btw);
 
-      $("folder-prijs-in").textContent = euro(prijs + btw);
+      $("folder-prijs-in").textContent = euro(totaal);
 
       $("folder-samenvatting").textContent =
         `${meta.label} · ${meta.formaat} · ${meta.vouw} · ` +
         `130 grams glans · Dubbelzijdig · 5-6 werkdagen · ` +
         `${Number(oplageSelect.value).toLocaleString("nl-NL")} stuks` +
-        (passendMaken.checked ? " · Aangepast aan formaat" : "");
-
-      werkPreviewsBij();
+        (passendMaken.checked ? " · Aangepast aan formaat" : "") +
+        (bestandscontrole.checked
+          ? " · Technische bestandscontrole (+ € 9,90 excl. btw)"
+          : " · Geen bestandscontrole");
 
       controleerBestelling();
 
@@ -688,13 +755,21 @@
 
     oplageSelect.addEventListener(
       "change",
-      werkProductBij
+      werkPrijsBij
     );
 
-    passendMaken.addEventListener(
+    bestandscontrole.addEventListener(
       "change",
-      werkProductBij
+      werkPrijsBij
     );
+
+    passendMaken.addEventListener("change", () => {
+
+      werkPreviewsBij();
+
+      werkPrijsBij();
+
+    });
 
     akkoord.addEventListener(
       "change",
@@ -740,11 +815,16 @@
       }
 
       const meta = gekozenMeta();
+
       const oplage = Number(oplageSelect.value);
 
       const fitNote = passendMaken.checked
         ? " | Pas aan op formaat (Fit to size)"
         : "";
+
+      const controleNote = bestandscontrole.checked
+        ? " | Technische bestandscontrole (+ € 9,90 excl. btw)"
+        : " | Geen bestandscontrole";
 
       const files = bestanden.achter.url
         ? bestanden.voor.url +
@@ -767,14 +847,19 @@
 
         oplage: oplage,
 
-        productTotalEx: gekozenPrijs(),
+        productTotalEx:
+          Math.round((gekozenPrijs() + controlePrijs()) * 100) / 100,
 
         details:
           `${meta.formaat} gevouwen | ` +
           `${meta.vouw} | 130 gr. glans | ` +
-          `5-6 werkdagen${fitNote}`,
+          `5-6 werkdagen${fitNote}${controleNote}`,
 
-        fileUrl: files
+        fileUrl: files,
+
+        bestandscontrole: bestandscontrole.checked,
+
+        bestandscontrolePrijsEx: controlePrijs()
 
       };
 
