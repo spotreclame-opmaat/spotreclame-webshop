@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="nl">
-  <script src="/js/product-slider.js" defer></script>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,6 +12,7 @@
 
   <script src="/js/header.js" defer></script>
   <script src="/js/footer.js" defer></script>
+  <script src="/js/product-slider.js" defer></script>
 </head>
 
 <body>
@@ -27,46 +27,46 @@
 
       <div class="product-image-column">
 
-<div class="product-slider" id="folder-slider">
+        <div class="product-slider" id="folder-slider">
 
-  <div class="product-slider-track">
+          <div class="product-slider-track">
 
-    <img
-      id="folder-hoofdafbeelding"
-      src="/images/a5-folder.jpg"
-      data-key="a5"
-      alt="Folder A5"
-    >
+            <img
+              id="folder-hoofdafbeelding"
+              src="/images/a5-folder.jpg"
+              data-key="a5"
+              alt="Folder A5"
+            >
 
-    <img
-      src="/images/dl-folder.jpg"
-      data-key="dl"
-      alt="Folder DL"
-    >
+            <img
+              src="/images/dl-folder.jpg"
+              data-key="dl"
+              alt="Folder DL"
+            >
 
-    <img
-      src="/images/1-3-a3-folder.jpg"
-      data-key="a3d"
-      alt="Folder 1/3 A3"
-    >
+            <img
+              src="/images/1-3-a3-folder.jpg"
+              data-key="a3d"
+              alt="Folder 1/3 A3"
+            >
 
-  </div>
+          </div>
 
-  <button
-    type="button"
-    class="product-slider-arrow product-slider-prev"
-    aria-label="Vorige afbeelding"
-  >‹</button>
+          <button
+            type="button"
+            class="product-slider-arrow product-slider-prev"
+            aria-label="Vorige afbeelding"
+          >‹</button>
 
-  <button
-    type="button"
-    class="product-slider-arrow product-slider-next"
-    aria-label="Volgende afbeelding"
-  >›</button>
+          <button
+            type="button"
+            class="product-slider-arrow product-slider-next"
+            aria-label="Volgende afbeelding"
+          >›</button>
 
-  <div class="product-slider-dots"></div>
+          <div class="product-slider-dots"></div>
 
-</div>
+        </div>
 
         <div class="product-spec-box">
 
@@ -91,7 +91,9 @@
 
         <div class="folders-field">
 
-          <label for="folder-formaat">1. Uitvoering en vouwwijze</label>
+          <label for="folder-formaat">
+            1. Uitvoering en vouwwijze
+          </label>
 
           <select id="folder-formaat">
 
@@ -149,6 +151,104 @@
 
         </div>
 
+        <div class="product-upload-grid">
+
+          <div class="folders-field">
+
+            <label for="folder-bestand-voor">
+              6. Bestand buitenzijde
+            </label>
+
+            <input
+              type="file"
+              id="folder-bestand-voor"
+              class="flyer-file-input"
+              accept=".pdf,.jpg,.jpeg,.png"
+            >
+
+            <label
+              for="folder-bestand-voor"
+              class="flyer-file-button"
+            >
+              Bestand kiezen
+            </label>
+
+            <small id="folder-voor-status" aria-live="polite">
+              Nog geen bestand geselecteerd.
+            </small>
+
+            <div class="folder-preview-frame" hidden>
+
+              <img
+                id="folder-voor-preview"
+                alt="Voorbeeld buitenzijde"
+              >
+
+            </div>
+
+          </div>
+
+          <div class="folders-field">
+
+            <label for="folder-bestand-achter">
+              Bestand binnenzijde
+            </label>
+
+            <input
+              type="file"
+              id="folder-bestand-achter"
+              class="flyer-file-input"
+              accept=".pdf,.jpg,.jpeg,.png"
+            >
+
+            <label
+              for="folder-bestand-achter"
+              class="flyer-file-button"
+            >
+              Bestand kiezen
+            </label>
+
+            <small id="folder-achter-status" aria-live="polite">
+              Nog geen bestand geselecteerd.
+            </small>
+
+            <div class="folder-preview-frame" hidden>
+
+              <img
+                id="folder-achter-preview"
+                alt="Voorbeeld binnenzijde"
+              >
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="folders-checkbox-field">
+
+          <label>
+            <input
+              type="checkbox"
+              id="folder-passend-maken"
+            >
+            Aanpassen aan formaat
+          </label>
+
+        </div>
+
+        <div class="folders-checkbox-field">
+
+          <label>
+            <input
+              type="checkbox"
+              id="folder-akkoord"
+            >
+            Ik ga akkoord met de aangeleverde bestanden en bestelgegevens.
+          </label>
+
+        </div>
+
         <details class="product-dropdown">
 
           <summary>Aanleverspecificaties</summary>
@@ -157,119 +257,19 @@
 
             <p id="folder-aanleverformaat"></p>
 
+            <p>3 mm afloop rondom.</p>
+
             <p>Bestandstype: PDF, JPG, JPEG of PNG.</p>
 
-            <p>Heb je een PDF met twee pagina's? Upload deze dan bij de buitenzijde.</p>
+            <p>
+              Heb je een PDF met twee pagina's?
+              Upload deze dan bij de buitenzijde.
+            </p>
 
-            <p>Gebruik je afzonderlijke bestanden? Upload dan zowel de buitenzijde als de binnenzijde.</p>
-
-          </div>
-
-        </details>
-
-        <details class="product-dropdown" id="folder-upload-details">
-
-          <summary>Bestanden uploaden</summary>
-
-          <div class="product-dropdown-content">
-
-            <div class="product-upload-grid">
-
-              <div class="folders-field">
-
-                <label for="folder-bestand-voor">
-                  Buitenzijde
-                </label>
-
-                <input
-                  type="file"
-                  id="folder-bestand-voor"
-                  class="flyer-file-input"
-                  accept=".pdf,.jpg,.jpeg,.png"
-                >
-
-                <label
-                  for="folder-bestand-voor"
-                  class="flyer-file-button"
-                >
-                  Bestand kiezen
-                </label>
-
-                <small id="folder-voor-status" aria-live="polite">
-                  Nog geen bestand geselecteerd.
-                </small>
-
-                <div class="folder-preview-frame" hidden>
-
-                  <img
-                    id="folder-voor-preview"
-                    alt="Voorbeeld buitenzijde"
-                  >
-
-                </div>
-
-              </div>
-
-              <div class="folders-field">
-
-                <label for="folder-bestand-achter">
-                  Binnenzijde
-                </label>
-
-                <input
-                  type="file"
-                  id="folder-bestand-achter"
-                  class="flyer-file-input"
-                  accept=".pdf,.jpg,.jpeg,.png"
-                >
-
-                <label
-                  for="folder-bestand-achter"
-                  class="flyer-file-button"
-                >
-                  Bestand kiezen
-                </label>
-
-                <small id="folder-achter-status" aria-live="polite">
-                  Nog geen bestand geselecteerd.
-                </small>
-
-                <div class="folder-preview-frame" hidden>
-
-                  <img
-                    id="folder-achter-preview"
-                    alt="Voorbeeld binnenzijde"
-                  >
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <div class="folders-checkbox-field">
-
-              <label>
-                <input
-                  type="checkbox"
-                  id="folder-passend-maken"
-                >
-                Aanpassen aan formaat
-              </label>
-
-            </div>
-
-            <div class="folders-checkbox-field">
-
-              <label>
-                <input
-                  type="checkbox"
-                  id="folder-akkoord"
-                >
-                Ik ga akkoord met de aangeleverde bestanden en bestelgegevens.
-              </label>
-
-            </div>
+            <p>
+              Gebruik je afzonderlijke bestanden?
+              Upload dan zowel de buitenzijde als de binnenzijde.
+            </p>
 
           </div>
 
@@ -449,11 +449,11 @@
 
       const btw = Math.round(prijs * 21) / 100;
 
-const slider = $("folder-slider");
+      const slider = $("folder-slider");
 
-if (slider?.productSlider) {
-  slider.productSlider.select(formaatSelect.value);
-}
+      if (slider?.productSlider) {
+        slider.productSlider.select(formaatSelect.value);
+      }
 
       $("folder-formaat-info").textContent =
         `${meta.formaat} gevouwen · ${meta.vouw}`;
@@ -462,7 +462,9 @@ if (slider?.productSlider) {
         `${meta.label}: PDF-formaat ${meta.pdf}.`;
 
       $("folder-prijs-ex").textContent = euro(prijs);
+
       $("folder-btw").textContent = euro(btw);
+
       $("folder-prijs-in").textContent = euro(prijs + btw);
 
       $("folder-samenvatting").textContent =
@@ -472,6 +474,7 @@ if (slider?.productSlider) {
         (passendMaken.checked ? " · Aangepast aan formaat" : "");
 
       werkPreviewsBij();
+
       controleerBestelling();
 
     }
@@ -483,6 +486,7 @@ if (slider?.productSlider) {
       ["voor", "achter"].forEach(side => {
 
         const preview = $(`folder-${side}-preview`);
+
         const frame = preview.parentElement;
 
         frame.style.aspectRatio =
@@ -588,6 +592,7 @@ if (slider?.productSlider) {
           "Alleen PDF, JPG en PNG zijn toegestaan.";
 
         input.value = "";
+
         controleerBestelling();
         return;
 
@@ -606,6 +611,7 @@ if (slider?.productSlider) {
         bestand.previewUrl = URL.createObjectURL(file);
 
         preview.src = bestand.previewUrl;
+
         frame.hidden = false;
 
         werkPreviewsBij();
@@ -656,6 +662,7 @@ if (slider?.productSlider) {
         if (versie === bestand.versie) {
 
           bestand.bezig = false;
+
           controleerBestelling();
 
         }
@@ -703,15 +710,21 @@ if (slider?.productSlider) {
       if (bestellen) return;
 
       if (!bestandenGeldig()) {
+
         melding.textContent =
           "Upload eerst de benodigde drukbestanden.";
+
         return;
+
       }
 
       if (!akkoord.checked) {
+
         melding.textContent =
           "Ga eerst akkoord met de bestelgegevens.";
+
         return;
+
       }
 
       if (
@@ -766,6 +779,7 @@ if (slider?.productSlider) {
       };
 
       bestellen = true;
+
       controleerBestelling();
 
       try {
@@ -784,6 +798,7 @@ if (slider?.productSlider) {
       } finally {
 
         bestellen = false;
+
         controleerBestelling();
 
       }
