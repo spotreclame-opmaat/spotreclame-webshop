@@ -449,8 +449,11 @@
 
       const btw = Math.round(prijs * 21) / 100;
 
-      $("folder-hoofdafbeelding").src = meta.afbeelding;
-      $("folder-hoofdafbeelding").alt = meta.label;
+const slider = $("folder-slider");
+
+if (slider?.productSlider) {
+  slider.productSlider.select(formaatSelect.value);
+}
 
       $("folder-formaat-info").textContent =
         `${meta.formaat} gevouwen · ${meta.vouw}`;
