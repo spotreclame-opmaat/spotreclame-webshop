@@ -553,6 +553,66 @@ function werkAfbeeldingBij() {
 
 }
 
+function werkProductBij() {
+
+  const meta = gekozenMeta();
+
+  $("poster-aanleverformaat").textContent =
+    `Netto formaat: ${meta.breedte} × ${meta.hoogte} mm. ` +
+    `PDF-formaat: ${meta.breedte + 6} × ${meta.hoogte + 6} mm.`;
+
+  werkAfbeeldingBij();
+
+  werkPreviewBij();
+
+  werkPrijsBij();
+
+}
+
+function werkPrijsBij() {
+
+  const prijs = gekozenPrijs();
+
+  const totaalEx = Math.round(
+    (prijs + controlePrijs()) * 100
+  ) / 100;
+
+  const btw = Math.round(
+    totaalEx * 21
+  ) / 100;
+
+  const controlePrijsregel =
+    $("poster-controle-prijsregel");
+
+  controlePrijsregel.hidden =
+    !bestandscontrole.checked;
+
+  controlePrijsregel.style.display =
+    bestandscontrole.checked ? "flex" : "none";
+
+  $("poster-prijs-ex").textContent =
+    euro(prijs);
+
+  $("poster-btw").textContent =
+    euro(btw);
+
+  $("poster-prijs-in").textContent =
+    euro(totaalEx + btw);
+
+  $("poster-samenvatting").textContent =
+    `${gekozenMeta().label} · ${gekozenType().label} · ` +
+    `${gekozenType().tijd} · Enkelzijdig · ` +
+    `${oplageSelect.options[oplageSelect.selectedIndex].textContent}` +
+    (passendMaken.checked
+      ? " · Aangepast aan formaat"
+      : "") +
+    (bestandscontrole.checked
+      ? " · Technische bestandscontrole (+ € 9,90 excl. btw)"
+      : " · Geen bestandscontrole");
+
+  controleerBestelling();
+
+}
     function werkPreviewBij() {
 
       const meta = gekozenMeta();
