@@ -748,10 +748,14 @@ function werkAfbeeldingBij() {
         const pathname =
           `bestellingen/${Date.now()}-poster-${safeName}`;
 
-        const blob = await upload(pathname, file, {
-          access: "public",
-          handleUploadUrl: "/api/upload"
-        });
+const { upload } = await import(
+  'https://esm.sh/@vercel/blob/client'
+);
+
+const blob = await upload(pathname, file, {
+  access: "public",
+  handleUploadUrl: "/api/upload"
+});
 
         if (versie !== bestand.versie) return;
 
