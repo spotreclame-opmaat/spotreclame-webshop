@@ -583,10 +583,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 12px;
 }
-.product-detail-content {
-  padding-top: 15px;
-  box-sizing: border-box;
-}
+
 .product-image-column {
   display: flex;
   flex-direction: column;
@@ -599,6 +596,7 @@ body {
 .product-image-column > img {
   display: block;
   width: 100%;
+  height: auto;
   max-height: 420px;
   object-fit: contain;
 }
@@ -1038,21 +1036,8 @@ body {
 }
 
 /* =========================================
-   PRODUCT IMAGE COLUMN
+   PRODUCT IMAGE SPECIFICATIONS
 ========================================= */
-
-.product-image-column {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  min-width: 0;
-}
-
-.product-image-column > img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
 
 .product-image-column .product-spec-box {
   width: 100%;
@@ -1069,21 +1054,6 @@ body {
 
 .product-image-column .product-spec-box p {
   margin: 5px 0;
-}
-
-@media (max-width: 600px) {
-  .product-detail {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .product-image-column {
-    width: 100%;
-  }
-
-  .product-detail-content {
-    width: 100%;
-  }
 }
 
 /* =========================================
@@ -1125,7 +1095,9 @@ body,
 body * {
   font-family: 'Barlow', sans-serif !important;
 }
+
 /* Aantal dropdown - duidelijke pijl */
+
 .product-price-selection select {
   appearance: none;
   -webkit-appearance: none;
@@ -1136,7 +1108,9 @@ body * {
   padding-right: 45px;
   cursor: pointer;
 }
+
 /* PC - zoekbalk exact in het midden */
+
 @media (min-width: 769px) {
   .header-tools-row {
     position: relative;
@@ -1158,7 +1132,9 @@ body * {
     margin-left: auto;
   }
 }
+
 /* Kaartoriëntatie - duidelijke oranje pijl */
+
 #kaartformaat {
   appearance: none;
   -webkit-appearance: none;
@@ -1169,7 +1145,9 @@ body * {
   padding-right: 45px;
   cursor: pointer;
 }
+
 /* HERSTEL PRODUCTKAARTEN */
+
 .vk-products {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -1206,6 +1184,7 @@ body * {
     padding: 0 8px !important;
   }
 }
+
 /* =========================================
    ALLE PRODUCTEN - GEZAMENLIJKE FORMULIERSTIJL
 ========================================= */
