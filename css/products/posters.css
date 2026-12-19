@@ -1,1 +1,355 @@
+/* =========================================
+   POSTERS - PRODUCT BESTELPAGINA
+========================================= */
 
+.posters-page {
+  padding-bottom: 40px;
+}
+
+/* PRODUCT FRAME EN KOLOMMEN */
+
+.posters-product-detail {
+  align-items: start;
+}
+
+.posters-product-detail .product-image-column {
+  position: static !important;
+  min-width: 0;
+}
+
+.posters-order-content {
+  gap: 16px;
+  min-width: 0;
+}
+
+.posters-order-content h2 {
+  margin: 0 0 4px;
+  color: #292929;
+  font-size: 24px;
+}
+
+/* FORMULIERVELDEN */
+
+.posters-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.posters-field > label {
+  display: block;
+  font-weight: 600;
+  color: #292929;
+}
+
+.posters-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background-color: #fff;
+  color: #292929;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.posters-field select:focus {
+  outline: 2px solid #f97316;
+  outline-offset: 1px;
+}
+
+.posters-field small,
+.posters-checkbox-field small,
+#poster-afbeelding-melding {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#poster-afbeelding-melding[hidden] {
+  display: none !important;
+}
+
+/* GROTE ORANJE DROPDOWN PIJLEN */
+
+.posters-page .posters-field select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-color: #fff !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M7 12 L18 24 L29 12' fill='none' stroke='%23f97316' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 14px center !important;
+  background-size: 32px 32px !important;
+  padding-right: 58px !important;
+}
+
+/* BESTANDEN UPLOADEN */
+
+.posters-page .product-upload-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+.posters-page .product-upload-grid > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.flyer-file-input {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0 !important;
+}
+
+.flyer-file-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 190px !important;
+  max-width: 100% !important;
+  min-height: 52px !important;
+  box-sizing: border-box !important;
+  padding: 12px 24px !important;
+  margin: 10px 0 !important;
+  background: #f97316 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-family: "Barlow", sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  text-align: center;
+}
+
+.flyer-file-button:hover {
+  background: #ea580c !important;
+}
+
+.flyer-file-input:focus + .flyer-file-button {
+  outline: 3px solid rgba(249, 115, 22, 0.3) !important;
+  outline-offset: 3px !important;
+}
+
+/* BESTANDSVOORBEELD */
+
+.poster-preview-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+}
+
+.poster-preview-frame[hidden] {
+  display: none !important;
+}
+
+.poster-preview-frame img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+
+.poster-preview-frame::after {
+  content: "";
+  position: absolute;
+  top: var(--bleed-y, 0%);
+  right: var(--bleed-x, 0%);
+  bottom: var(--bleed-y, 0%);
+  left: var(--bleed-x, 0%);
+  border: 2px dotted red;
+  pointer-events: none;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+/* CHECKBOX VELDEN */
+
+.posters-checkbox-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.posters-checkbox-field label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #292929;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.posters-checkbox-field input {
+  margin-top: 4px;
+  flex-shrink: 0;
+  accent-color: #f97316;
+}
+
+/* PRIJS */
+
+.posters-price-box {
+  padding: 16px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 9px;
+}
+
+.posters-price-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  color: #444;
+}
+
+.posters-price-line strong {
+  color: #292929;
+  white-space: nowrap;
+}
+
+.posters-total-line {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #fdba74;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.posters-total-line strong {
+  color: #ea580c;
+  font-size: 20px;
+}
+
+.posters-price-box > small {
+  display: block;
+  margin-top: 10px;
+  color: #666;
+}
+
+/* BESTEL SAMENVATTING */
+
+.posters-order-summary {
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.posters-order-summary h3 {
+  margin: 0 0 8px;
+  color: #292929;
+  font-size: 17px;
+}
+
+.posters-order-summary p {
+  margin: 0;
+  color: #555;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* WINKELWAGEN KNOP */
+
+.posters-cart-button {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #f97316;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.posters-cart-button:hover:not(:disabled) {
+  background: #ea580c;
+}
+
+.posters-cart-button:disabled {
+  background: #bdbdbd;
+  cursor: not-allowed;
+}
+
+.posters-message {
+  margin: 0;
+  color: #b45309;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* MOBIELE WEERGAVE */
+
+@media (max-width: 760px) {
+
+  .posters-page {
+    padding-bottom: 24px;
+  }
+
+  .posters-page .posters-product-detail {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px;
+    padding: 14px;
+  }
+
+  .posters-product-detail .product-image-column,
+  .posters-product-detail .product-detail-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-top: 15px;
+  }
+
+  .posters-order-content h2 {
+    font-size: 21px;
+  }
+
+  .posters-price-line {
+    font-size: 14px;
+  }
+
+  .posters-total-line {
+    font-size: 15px;
+  }
+
+  .posters-total-line strong {
+    font-size: 18px;
+  }
+
+}
