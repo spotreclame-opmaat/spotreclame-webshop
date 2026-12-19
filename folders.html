@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Folders bestellen | SpotReclame</title>
+  <meta name="description" content="Bestel A5, DL en 1/3 A3 folders bij SpotReclame. Full-color bedrukt en gevouwen geleverd.">
+
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/products/folders.css">
+
+  <script src="/js/header.js" defer></script>
+  <script src="/js/footer.js" defer></script>
+</head>
+
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="category-page folders-page">
+
+    <h1>Folders bestellen</h1>
+
+    <section class="product-detail folders-product-detail">
+
+      <div class="product-image-column">
+
+        <img
+          id="folder-hoofdafbeelding"
+          src="/images/a5-folder.jpg"
+          alt="Folders drukken"
+        >
+
+        <div class="product-spec-box">
+
+          <h3>Productspecificaties</h3>
+
+          <ul>
+            <li>Formaten: A5, DL en 1/3 A3</li>
+            <li>130 grams glans papier</li>
+            <li>Dubbelzijdige full-color bedrukking</li>
+            <li>Gevouwen geleverd</li>
+            <li>Productietijd: 5 tot 6 werkdagen</li>
+            <li>Bestanden: PDF, JPG, JPEG of PNG</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+      <div class="product-detail-content folders-order-content">
+
+        <h2>Stel je folders samen</h2>
+
+        <div class="folders-field">
+
+          <label for="folder-formaat">1. Uitvoering en vouwwijze</label>
+
+          <select id="folder-formaat">
+
+            <option value="a5">A5 – 1-slag vouw</option>
+
+            <option value="dl">DL (1/3 A4) – Wikkelvouw</option>
+
+            <option value="a3d">1/3 A3 – Wikkelvouw</option>
+
+          </select>
+
+          <small id="folder-formaat-info"></small>
+
+        </div>
+
+        <div class="folders-field">
+
+          <label for="folder-papier">2. Papiersoort</label>
+
+          <select id="folder-papier">
+            <option value="130">130 grams glans</option>
+          </select>
+
+        </div>
+
+        <div class="folders-field">
+
+          <label for="folder-productietijd">3. Productietijd</label>
+
+          <select id="folder-productietijd">
+            <option value="normaal">Normaal – 5 tot 6 werkdagen</option>
+          </select>
+
+        </div>
+
+        <div class="folders-field">
+
+          <label for="folder-oplage">4. Oplage</label>
+
+          <select id="folder-oplage">
+            <option value="250">250 stuks</option>
+            <option value="500">500 stuks</option>
+            <option value="1000">1.000 stuks</option>
+          </select>
+
+        </div>
+
+        <div class="folders-field">
+
+          <label for="folder-bedrukking">5. Bedrukking</label>
+
+          <select id="folder-bedrukking">
+            <option value="dubbelzijdig">Dubbelzijdig full-color</option>
+          </select>
+
+        </div>
+
+        <details class="product-dropdown">
+
+          <summary>Aanleverspecificaties</summary>
+
+          <div class="product-dropdown-content">
+
+            <p id="folder-aanleverformaat"></p>
+
+            <p>Bestandstype: PDF, JPG, JPEG of PNG.</p>
+
+            <p>Heb je een PDF met twee pagina's? Upload deze dan bij de buitenzijde.</p>
+
+            <p>Gebruik je afzonderlijke bestanden? Upload dan zowel de buitenzijde als de binnenzijde.</p>
+
+          </div>
+
+        </details>
+
+        <details class="product-dropdown" id="folder-upload-details">
+
+          <summary>Bestanden uploaden</summary>
+
+          <div class="product-dropdown-content">
+
+            <div class="product-upload-grid">
+
+              <div class="folders-field">
+
+                <label for="folder-bestand-voor">
+                  Buitenzijde
+                </label>
+
+                <input
+                  type="file"
+                  id="folder-bestand-voor"
+                  class="flyer-file-input"
+                  accept=".pdf,.jpg,.jpeg,.png"
+                >
+
+                <label
+                  for="folder-bestand-voor"
+                  class="flyer-file-button"
+                >
+                  Bestand kiezen
+                </label>
+
+                <small id="folder-voor-status" aria-live="polite">
+                  Nog geen bestand geselecteerd.
+                </small>
+
+                <div class="folder-preview-frame" hidden>
+
+                  <img
+                    id="folder-voor-preview"
+                    alt="Voorbeeld buitenzijde"
+                  >
+
+                </div>
+
+              </div>
+
+              <div class="folders-field">
+
+                <label for="folder-bestand-achter">
+                  Binnenzijde
+                </label>
+
+                <input
+                  type="file"
+                  id="folder-bestand-achter"
+                  class="flyer-file-input"
+                  accept=".pdf,.jpg,.jpeg,.png"
+                >
+
+                <label
+                  for="folder-bestand-achter"
+                  class="flyer-file-button"
+                >
+                  Bestand kiezen
+                </label>
+
+                <small id="folder-achter-status" aria-live="polite">
+                  Nog geen bestand geselecteerd.
+                </small>
+
+                <div class="folder-preview-frame" hidden>
+
+                  <img
+                    id="folder-achter-preview"
+                    alt="Voorbeeld binnenzijde"
+                  >
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="folders-checkbox-field">
+
+              <label>
+                <input
+                  type="checkbox"
+                  id="folder-passend-maken"
+                >
+                Aanpassen aan formaat
+              </label>
+
+            </div>
+
+            <div class="folders-checkbox-field">
+
+              <label>
+                <input
+                  type="checkbox"
+                  id="folder-akkoord"
+                >
+                Ik ga akkoord met de aangeleverde bestanden en bestelgegevens.
+              </label>
+
+            </div>
+
+          </div>
+
+        </details>
+
+        <div class="folders-price-box">
+
+          <div class="folders-price-line">
+            <span>Productprijs excl. btw</span>
+            <strong id="folder-prijs-ex">–</strong>
+          </div>
+
+          <div class="folders-price-line">
+            <span>BTW (21%)</span>
+            <strong id="folder-btw">–</strong>
+          </div>
+
+          <div class="folders-price-line folders-total-line">
+            <span>Totaal incl. btw</span>
+            <strong id="folder-prijs-in">–</strong>
+          </div>
+
+          <small>
+            Verzendkosten worden apart berekend.
+          </small>
+
+        </div>
+
+        <div class="folders-order-summary">
+
+          <h3>Je bestelling</h3>
+
+          <p id="folder-samenvatting"></p>
+
+        </div>
+
+        <button
+          type="button"
+          class="folders-cart-button"
+          id="folder-winkelwagen-knop"
+          disabled
+        >
+          Toevoegen aan winkelwagen
+        </button>
+
+        <p
+          id="folder-melding"
+          class="folders-message"
+          role="status"
+        ></p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script type="module">
+
+    import { upload } from 'https://esm.sh/@vercel/blob/client';
+
+    const FOLDER_CATALOG = {
+
+      a5: {
+        250: 60.90,
+        500: 70.80,
+        1000: 81.60
+      },
+
+      dl: {
+        250: 62.40,
+        500: 83.20,
+        1000: 108.80
+      },
+
+      a3d: {
+        250: 106.80,
+        500: 118.90,
+        1000: 149.80
+      }
+
+    };
+
+    const FOLDER_META = {
+
+      a5: {
+        label: "Folder A5",
+        vouw: "1-slag vouw",
+        formaat: "148 × 210 mm",
+        pdf: "216 × 303 mm",
+        breedte: 303,
+        hoogte: 216,
+        afbeelding: "/images/a5-folder.jpg"
+      },
+
+      dl: {
+        label: "Folder DL (1/3 A4)",
+        vouw: "Wikkelvouw",
+        formaat: "100 × 210 mm",
+        pdf: "216 × 303 mm",
+        breedte: 303,
+        hoogte: 216,
+        afbeelding: "/images/dl-folder.jpg"
+      },
+
+      a3d: {
+        label: "Folder 1/3 A3",
+        vouw: "Wikkelvouw",
+        formaat: "140 × 297 mm",
+        pdf: "303 × 426 mm",
+        breedte: 426,
+        hoogte: 303,
+        afbeelding: "/images/1-3-a3-folder.jpg"
+      }
+
+    };
+
+    const $ = id => document.getElementById(id);
+
+    const formaatSelect = $("folder-formaat");
+    const oplageSelect = $("folder-oplage");
+    const passendMaken = $("folder-passend-maken");
+    const akkoord = $("folder-akkoord");
+    const winkelwagenKnop = $("folder-winkelwagen-knop");
+
+    const bestanden = {
+
+      voor: {
+        url: "",
+        naam: "",
+        type: "",
+        bezig: false,
+        previewUrl: "",
+        versie: 0
+      },
+
+      achter: {
+        url: "",
+        naam: "",
+        type: "",
+        bezig: false,
+        previewUrl: "",
+        versie: 0
+      }
+
+    };
+
+    let bestellen = false;
+
+    function euro(bedrag) {
+
+      return new Intl.NumberFormat("nl-NL", {
+        style: "currency",
+        currency: "EUR"
+      }).format(bedrag);
+
+    }
+
+    function gekozenMeta() {
+      return FOLDER_META[formaatSelect.value];
+    }
+
+    function gekozenPrijs() {
+
+      return FOLDER_CATALOG[formaatSelect.value]?.[
+        oplageSelect.value
+      ];
+
+    }
+
+    function werkProductBij() {
+
+      const meta = gekozenMeta();
+      const prijs = gekozenPrijs();
+
+      const btw = Math.round(prijs * 21) / 100;
+
+      $("folder-hoofdafbeelding").src = meta.afbeelding;
+      $("folder-hoofdafbeelding").alt = meta.label;
+
+      $("folder-formaat-info").textContent =
+        `${meta.formaat} gevouwen · ${meta.vouw}`;
+
+      $("folder-aanleverformaat").textContent =
+        `${meta.label}: PDF-formaat ${meta.pdf}.`;
+
+      $("folder-prijs-ex").textContent = euro(prijs);
+      $("folder-btw").textContent = euro(btw);
+      $("folder-prijs-in").textContent = euro(prijs + btw);
+
+      $("folder-samenvatting").textContent =
+        `${meta.label} · ${meta.formaat} · ${meta.vouw} · ` +
+        `130 grams glans · Dubbelzijdig · 5-6 werkdagen · ` +
+        `${Number(oplageSelect.value).toLocaleString("nl-NL")} stuks` +
+        (passendMaken.checked ? " · Aangepast aan formaat" : "");
+
+      werkPreviewsBij();
+      controleerBestelling();
+
+    }
+
+    function werkPreviewsBij() {
+
+      const meta = gekozenMeta();
+
+      ["voor", "achter"].forEach(side => {
+
+        const preview = $(`folder-${side}-preview`);
+        const frame = preview.parentElement;
+
+        frame.style.aspectRatio =
+          `${meta.breedte} / ${meta.hoogte}`;
+
+        preview.style.objectFit =
+          passendMaken.checked ? "fill" : "contain";
+
+        frame.style.setProperty(
+          "--bleed-x",
+          `${3 / meta.breedte * 100}%`
+        );
+
+        frame.style.setProperty(
+          "--bleed-y",
+          `${3 / meta.hoogte * 100}%`
+        );
+
+      });
+
+    }
+
+    function bestandenGeldig() {
+
+      const voor = bestanden.voor;
+      const achter = bestanden.achter;
+
+      if (!voor.url || voor.bezig || achter.bezig) {
+        return false;
+      }
+
+      if ($("folder-bestand-achter").files.length && !achter.url) {
+        return false;
+      }
+
+      const isPDF =
+        voor.type === "application/pdf" ||
+        voor.naam.toLowerCase().endsWith(".pdf");
+
+      return Boolean(isPDF || achter.url);
+
+    }
+
+    function controleerBestelling() {
+
+      winkelwagenKnop.disabled = !(
+        gekozenPrijs() !== undefined &&
+        bestandenGeldig() &&
+        akkoord.checked &&
+        !bestellen
+      );
+
+    }
+
+    async function uploadFolderBestand(side) {
+
+      const input = $(side === "voor"
+        ? "folder-bestand-voor"
+        : "folder-bestand-achter"
+      );
+
+      const status = $(`folder-${side}-status`);
+      const preview = $(`folder-${side}-preview`);
+      const frame = preview.parentElement;
+      const bestand = bestanden[side];
+
+      const versie = ++bestand.versie;
+
+      if (bestand.previewUrl) {
+        URL.revokeObjectURL(bestand.previewUrl);
+      }
+
+      bestand.previewUrl = "";
+      bestand.url = "";
+      bestand.naam = "";
+      bestand.type = "";
+      bestand.bezig = false;
+
+      frame.hidden = true;
+      preview.removeAttribute("src");
+
+      const file = input.files[0];
+
+      if (!file) {
+
+        status.textContent =
+          "Nog geen bestand geselecteerd.";
+
+        controleerBestelling();
+        return;
+
+      }
+
+      const toegestaneTypes = [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+      ];
+
+      if (!toegestaneTypes.includes(file.type)) {
+
+        status.textContent =
+          "Alleen PDF, JPG en PNG zijn toegestaan.";
+
+        input.value = "";
+        controleerBestelling();
+        return;
+
+      }
+
+      bestand.naam = file.name;
+      bestand.type = file.type;
+      bestand.bezig = true;
+
+      status.textContent = "Bestand wordt geüpload...";
+
+      controleerBestelling();
+
+      if (file.type.startsWith("image/")) {
+
+        bestand.previewUrl = URL.createObjectURL(file);
+
+        preview.src = bestand.previewUrl;
+        frame.hidden = false;
+
+        werkPreviewsBij();
+
+      }
+
+      try {
+
+        const safeName = file.name.replace(
+          /[^a-zA-Z0-9._-]/g,
+          "_"
+        );
+
+        const pathname =
+          `bestellingen/${Date.now()}-${side}-${safeName}`;
+
+        const blob = await upload(pathname, file, {
+          access: "public",
+          handleUploadUrl: "/api/upload"
+        });
+
+        if (versie !== bestand.versie) return;
+
+        if (!blob?.url) {
+          throw new Error("Geen bestandslink ontvangen");
+        }
+
+        bestand.url = blob.url;
+
+        status.textContent =
+          `Geüpload: ${file.name}`;
+
+      } catch (error) {
+
+        if (versie !== bestand.versie) return;
+
+        bestand.url = "";
+
+        status.textContent =
+          "Upload mislukt. Kies het bestand opnieuw.";
+
+        input.value = "";
+
+        console.error(error);
+
+      } finally {
+
+        if (versie === bestand.versie) {
+
+          bestand.bezig = false;
+          controleerBestelling();
+
+        }
+
+      }
+
+    }
+
+    $("folder-bestand-voor")
+      .addEventListener("change", () => {
+        uploadFolderBestand("voor");
+      });
+
+    $("folder-bestand-achter")
+      .addEventListener("change", () => {
+        uploadFolderBestand("achter");
+      });
+
+    formaatSelect.addEventListener(
+      "change",
+      werkProductBij
+    );
+
+    oplageSelect.addEventListener(
+      "change",
+      werkProductBij
+    );
+
+    passendMaken.addEventListener(
+      "change",
+      werkProductBij
+    );
+
+    akkoord.addEventListener(
+      "change",
+      controleerBestelling
+    );
+
+    winkelwagenKnop.addEventListener("click", async () => {
+
+      const melding = $("folder-melding");
+
+      melding.textContent = "";
+
+      if (bestellen) return;
+
+      if (!bestandenGeldig()) {
+        melding.textContent =
+          "Upload eerst de benodigde drukbestanden.";
+        return;
+      }
+
+      if (!akkoord.checked) {
+        melding.textContent =
+          "Ga eerst akkoord met de bestelgegevens.";
+        return;
+      }
+
+      if (
+        typeof window.addToCart !== "function" ||
+        typeof window.openCartModal !== "function"
+      ) {
+
+        melding.textContent =
+          "De winkelwagen is momenteel niet beschikbaar.";
+
+        return;
+
+      }
+
+      const meta = gekozenMeta();
+      const oplage = Number(oplageSelect.value);
+
+      const fitNote = passendMaken.checked
+        ? " | Pas aan op formaat (Fit to size)"
+        : "";
+
+      const files = bestanden.achter.url
+        ? bestanden.voor.url +
+          " | Binnenzijde: " + bestanden.achter.url
+        : bestanden.voor.url;
+
+      const product = {
+
+        type: "folders",
+
+        variantKey: formaatSelect.value,
+
+        titel: meta.label,
+
+        title:
+          `${meta.label} (${meta.vouw}) - ` +
+          `${oplage.toLocaleString("nl-NL")} stuks`,
+
+        aantal: 1,
+
+        oplage: oplage,
+
+        productTotalEx: gekozenPrijs(),
+
+        details:
+          `${meta.formaat} gevouwen | ` +
+          `${meta.vouw} | 130 gr. glans | ` +
+          `5-6 werkdagen${fitNote}`,
+
+        fileUrl: files
+
+      };
+
+      bestellen = true;
+      controleerBestelling();
+
+      try {
+
+        await window.addToCart(product);
+
+        window.openCartModal();
+
+      } catch (error) {
+
+        melding.textContent =
+          "Toevoegen aan de winkelwagen is niet gelukt.";
+
+        console.error(error);
+
+      } finally {
+
+        bestellen = false;
+        controleerBestelling();
+
+      }
+
+    });
+
+    werkProductBij();
+
+  </script>
+
+</body>
+</html>
