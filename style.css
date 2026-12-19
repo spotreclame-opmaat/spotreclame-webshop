@@ -1232,3 +1232,15 @@ body * {
     border-radius: 8px;
   }
 }
+/* Productlijsten zonder onnodige inspringing */
+.product-detail ul {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  list-style-type: disc;
+  list-style-position: inside;
+}
+
+.product-detail ul li {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
