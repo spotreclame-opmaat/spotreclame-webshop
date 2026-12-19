@@ -78,11 +78,40 @@
 
       <div class="product-image-column">
 
-        <img
-          id="vk-hoofdafbeelding"
-          src="/images/standaard-visitekaart.webp"
-          alt="Visitekaartjes"
-        >
+        <div class="product-slider" id="vk-slider">
+
+  <div class="product-slider-track">
+
+    <img
+      id="vk-hoofdafbeelding"
+      src="/images/standaard-visitekaart.jpg"
+      data-key="standaard"
+      alt="Standaard visitekaartjes"
+    >
+
+    <img
+      src="/images/gelamineerd-visitekaart.jpg"
+      data-key="gelamineerd"
+      alt="Gelamineerde visitekaartjes"
+    >
+
+  </div>
+
+  <button
+    type="button"
+    class="product-slider-arrow product-slider-prev"
+    aria-label="Vorige afbeelding"
+  >‹</button>
+
+  <button
+    type="button"
+    class="product-slider-arrow product-slider-next"
+    aria-label="Volgende afbeelding"
+  >›</button>
+
+  <div class="product-slider-dots"></div>
+
+</div>
 
         <div class="product-spec-box">
           <h3>Productspecificaties</h3>
