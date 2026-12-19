@@ -1269,3 +1269,16 @@ body * {
   padding-left: 8px;
   padding-right: 8px;
 }
+/* Uploadknoppen op mobiel */
+@media (max-width: 760px) {
+  .product-upload-grid .flyer-file-button {
+    font-size: 12px !important;
+    padding: 8px 10px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    white-space: normal;
+    text-align: center;
+  }
+}
